@@ -27,6 +27,11 @@ import {
   type DeleteEventDestinationCommandOutput,
   DeleteEventDestinationCommand,
 } from "./commands/DeleteEventDestinationCommand";
+import {
+  type GetBillingEntityCommandInput,
+  type GetBillingEntityCommandOutput,
+  GetBillingEntityCommand,
+} from "./commands/GetBillingEntityCommand";
 import { type GetClaimCommandInput, type GetClaimCommandOutput, GetClaimCommand } from "./commands/GetClaimCommand";
 import {
   type GetClaimTimelineCommandInput,
@@ -49,6 +54,12 @@ import {
   GetEventDestinationSecretCommand,
 } from "./commands/GetEventDestinationSecretCommand";
 import {
+  type GetPaymentCommandInput,
+  type GetPaymentCommandOutput,
+  GetPaymentCommand,
+} from "./commands/GetPaymentCommand";
+import { type GetPayoutCommandInput, type GetPayoutCommandOutput, GetPayoutCommand } from "./commands/GetPayoutCommand";
+import {
   type GetProfessionalClaimSubmissionCommandInput,
   type GetProfessionalClaimSubmissionCommandOutput,
   GetProfessionalClaimSubmissionCommand,
@@ -69,10 +80,25 @@ import {
   ListEventDestinationsCommand,
 } from "./commands/ListEventDestinationsCommand";
 import {
+  type ListPaymentsCommandInput,
+  type ListPaymentsCommandOutput,
+  ListPaymentsCommand,
+} from "./commands/ListPaymentsCommand";
+import {
+  type ListPayoutsCommandInput,
+  type ListPayoutsCommandOutput,
+  ListPayoutsCommand,
+} from "./commands/ListPayoutsCommand";
+import {
   type RotateEventDestinationSecretCommandInput,
   type RotateEventDestinationSecretCommandOutput,
   RotateEventDestinationSecretCommand,
 } from "./commands/RotateEventDestinationSecretCommand";
+import {
+  type SearchBillingEntitiesCommandInput,
+  type SearchBillingEntitiesCommandOutput,
+  SearchBillingEntitiesCommand,
+} from "./commands/SearchBillingEntitiesCommand";
 import {
   type UpdateEventDestinationCommandInput,
   type UpdateEventDestinationCommandOutput,
@@ -87,6 +113,9 @@ import { paginateGetClaimTimeline } from "./pagination/GetClaimTimelinePaginator
 import { paginateListClaims } from "./pagination/ListClaimsPaginator";
 import { paginateListEventDestinationEvents } from "./pagination/ListEventDestinationEventsPaginator";
 import { paginateListEventDestinations } from "./pagination/ListEventDestinationsPaginator";
+import { paginateListPayments } from "./pagination/ListPaymentsPaginator";
+import { paginateListPayouts } from "./pagination/ListPayoutsPaginator";
+import { paginateSearchBillingEntities } from "./pagination/SearchBillingEntitiesPaginator";
 import { StediClient } from "./StediClient";
 
 const commands = {
@@ -106,12 +135,21 @@ const commands = {
   ListEventDestinationsCommand,
   RotateEventDestinationSecretCommand,
   UpdateEventDestinationCommand,
+  GetBillingEntityCommand,
+  GetPaymentCommand,
+  GetPayoutCommand,
+  ListPaymentsCommand,
+  ListPayoutsCommand,
+  SearchBillingEntitiesCommand,
 };
 const paginators = {
   paginateGetClaimTimeline,
   paginateListClaims,
   paginateListEventDestinationEvents,
   paginateListEventDestinations,
+  paginateListPayments,
+  paginateListPayouts,
+  paginateSearchBillingEntities,
 };
 
 /**
@@ -398,6 +436,111 @@ export interface Stedi {
   ): void;
 
   /**
+   * @see {@link GetBillingEntityCommand}
+   */
+  getBillingEntity(
+    args: GetBillingEntityCommandInput,
+    options?: StediRequestOptions
+  ): Promise<GetBillingEntityCommandOutput>;
+  getBillingEntity(
+    args: GetBillingEntityCommandInput,
+    cb: (err: any, data?: GetBillingEntityCommandOutput) => void
+  ): void;
+  getBillingEntity(
+    args: GetBillingEntityCommandInput,
+    options: StediRequestOptions,
+    cb: (err: any, data?: GetBillingEntityCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetPaymentCommand}
+   */
+  getPayment(
+    args: GetPaymentCommandInput,
+    options?: StediRequestOptions
+  ): Promise<GetPaymentCommandOutput>;
+  getPayment(
+    args: GetPaymentCommandInput,
+    cb: (err: any, data?: GetPaymentCommandOutput) => void
+  ): void;
+  getPayment(
+    args: GetPaymentCommandInput,
+    options: StediRequestOptions,
+    cb: (err: any, data?: GetPaymentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetPayoutCommand}
+   */
+  getPayout(
+    args: GetPayoutCommandInput,
+    options?: StediRequestOptions
+  ): Promise<GetPayoutCommandOutput>;
+  getPayout(
+    args: GetPayoutCommandInput,
+    cb: (err: any, data?: GetPayoutCommandOutput) => void
+  ): void;
+  getPayout(
+    args: GetPayoutCommandInput,
+    options: StediRequestOptions,
+    cb: (err: any, data?: GetPayoutCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListPaymentsCommand}
+   */
+  listPayments(): Promise<ListPaymentsCommandOutput>;
+  listPayments(
+    args: ListPaymentsCommandInput,
+    options?: StediRequestOptions
+  ): Promise<ListPaymentsCommandOutput>;
+  listPayments(
+    args: ListPaymentsCommandInput,
+    cb: (err: any, data?: ListPaymentsCommandOutput) => void
+  ): void;
+  listPayments(
+    args: ListPaymentsCommandInput,
+    options: StediRequestOptions,
+    cb: (err: any, data?: ListPaymentsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListPayoutsCommand}
+   */
+  listPayouts(): Promise<ListPayoutsCommandOutput>;
+  listPayouts(
+    args: ListPayoutsCommandInput,
+    options?: StediRequestOptions
+  ): Promise<ListPayoutsCommandOutput>;
+  listPayouts(
+    args: ListPayoutsCommandInput,
+    cb: (err: any, data?: ListPayoutsCommandOutput) => void
+  ): void;
+  listPayouts(
+    args: ListPayoutsCommandInput,
+    options: StediRequestOptions,
+    cb: (err: any, data?: ListPayoutsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link SearchBillingEntitiesCommand}
+   */
+  searchBillingEntities(): Promise<SearchBillingEntitiesCommandOutput>;
+  searchBillingEntities(
+    args: SearchBillingEntitiesCommandInput,
+    options?: StediRequestOptions
+  ): Promise<SearchBillingEntitiesCommandOutput>;
+  searchBillingEntities(
+    args: SearchBillingEntitiesCommandInput,
+    cb: (err: any, data?: SearchBillingEntitiesCommandOutput) => void
+  ): void;
+  searchBillingEntities(
+    args: SearchBillingEntitiesCommandInput,
+    options: StediRequestOptions,
+    cb: (err: any, data?: SearchBillingEntitiesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetClaimTimelineCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -440,6 +583,39 @@ export interface Stedi {
     args?: ListEventDestinationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListEventDestinationsCommandOutput>;
+
+  /**
+   * @see {@link ListPaymentsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListPaymentsCommandOutput}.
+   */
+  paginateListPayments(
+    args?: ListPaymentsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListPaymentsCommandOutput>;
+
+  /**
+   * @see {@link ListPayoutsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListPayoutsCommandOutput}.
+   */
+  paginateListPayouts(
+    args?: ListPayoutsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListPayoutsCommandOutput>;
+
+  /**
+   * @see {@link SearchBillingEntitiesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link SearchBillingEntitiesCommandOutput}.
+   */
+  paginateSearchBillingEntities(
+    args?: SearchBillingEntitiesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<SearchBillingEntitiesCommandOutput>;
 }
 
 /**

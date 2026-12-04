@@ -2,6 +2,17 @@
 
 All notable changes to the Stedi SDK are documented here.
 
+## [1.2.0](https://github.com/Stedi/sdk/compare/v1.1.0...v1.2.0) — 2026-12-04
+
+### Added
+
+#### Treasury
+
+- Adds the Treasury read operations, so you can look up your account's billing entities, payments, and payouts from the SDK. The search and list operations are paginated and return the newest records first.
+  - [`SearchBillingEntities`](https://www.stedi.com/docs/healthcare/api-reference/post-treasury-search-billing-entities) and [`GetBillingEntity`](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-billing-entity): Retrieve billing entities, each with its legal structure and name and what it can do so far. `taxId` contains an EIN, or a sole proprietor's SSN with all but the last 4 digits masked. To find a billing entity by its full tax ID, send `taxId` in the `SearchBillingEntities` request body.
+  - [`ListPayments`](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payments) and [`GetPayment`](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-payment): Retrieve payments, each with its status, amount, and audit timestamps. `ListPayments` excludes `VERIFICATION` transactions unless you set the `transactionPurpose` filter.
+  - [`ListPayouts`](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payouts) and [`GetPayout`](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-payout): Retrieve payouts, each with its status, amount, and audit timestamps.
+
 ## 1.1.0 — 2026-11-18
 
 ### Added

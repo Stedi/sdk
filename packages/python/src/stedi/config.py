@@ -40,6 +40,8 @@ from .models import (
     CreateProfessionalClaimSubmissionOutput,
     DeleteEventDestinationInput,
     DeleteEventDestinationOutput,
+    GetBillingEntityInput,
+    GetBillingEntityOutput,
     GetClaimInput,
     GetClaimOutput,
     GetClaimTimelineInput,
@@ -50,6 +52,10 @@ from .models import (
     GetEventDestinationOutput,
     GetEventDestinationSecretInput,
     GetEventDestinationSecretOutput,
+    GetPaymentInput,
+    GetPaymentOutput,
+    GetPayoutInput,
+    GetPayoutOutput,
     GetProfessionalClaimSubmissionInput,
     GetProfessionalClaimSubmissionOutput,
     ListClaimsInput,
@@ -58,8 +64,14 @@ from .models import (
     ListEventDestinationEventsOutput,
     ListEventDestinationsInput,
     ListEventDestinationsOutput,
+    ListPaymentsInput,
+    ListPaymentsOutput,
+    ListPayoutsInput,
+    ListPayoutsOutput,
     RotateEventDestinationSecretInput,
     RotateEventDestinationSecretOutput,
+    SearchBillingEntitiesInput,
+    SearchBillingEntitiesOutput,
     UpdateEventDestinationInput,
     UpdateEventDestinationOutput,
     ValidateProfessionalClaimSubmissionInput,
@@ -67,7 +79,7 @@ from .models import (
 )
 
 
-_ServiceInterceptor = Union[Interceptor[CreateProfessionalClaimSubmissionInput, CreateProfessionalClaimSubmissionOutput, Any, Any], Interceptor[GetProfessionalClaimSubmissionInput, GetProfessionalClaimSubmissionOutput, Any, Any], Interceptor[ValidateProfessionalClaimSubmissionInput, ValidateProfessionalClaimSubmissionOutput, Any, Any], Interceptor[GetClaimInput, GetClaimOutput, Any, Any], Interceptor[GetClaimTimelineInput, GetClaimTimelineOutput, Any, Any], Interceptor[ListClaimsInput, ListClaimsOutput, Any, Any], Interceptor[CreateEligibilityCheckInput, CreateEligibilityCheckOutput, Any, Any], Interceptor[CreateEventDestinationInput, CreateEventDestinationOutput, Any, Any], Interceptor[DeleteEventDestinationInput, DeleteEventDestinationOutput, Any, Any], Interceptor[GetEventDestinationInput, GetEventDestinationOutput, Any, Any], Interceptor[GetEventDestinationEventInput, GetEventDestinationEventOutput, Any, Any], Interceptor[GetEventDestinationSecretInput, GetEventDestinationSecretOutput, Any, Any], Interceptor[ListEventDestinationEventsInput, ListEventDestinationEventsOutput, Any, Any], Interceptor[ListEventDestinationsInput, ListEventDestinationsOutput, Any, Any], Interceptor[RotateEventDestinationSecretInput, RotateEventDestinationSecretOutput, Any, Any], Interceptor[UpdateEventDestinationInput, UpdateEventDestinationOutput, Any, Any]]
+_ServiceInterceptor = Union[Interceptor[CreateProfessionalClaimSubmissionInput, CreateProfessionalClaimSubmissionOutput, Any, Any], Interceptor[GetProfessionalClaimSubmissionInput, GetProfessionalClaimSubmissionOutput, Any, Any], Interceptor[ValidateProfessionalClaimSubmissionInput, ValidateProfessionalClaimSubmissionOutput, Any, Any], Interceptor[GetClaimInput, GetClaimOutput, Any, Any], Interceptor[GetClaimTimelineInput, GetClaimTimelineOutput, Any, Any], Interceptor[ListClaimsInput, ListClaimsOutput, Any, Any], Interceptor[CreateEligibilityCheckInput, CreateEligibilityCheckOutput, Any, Any], Interceptor[CreateEventDestinationInput, CreateEventDestinationOutput, Any, Any], Interceptor[DeleteEventDestinationInput, DeleteEventDestinationOutput, Any, Any], Interceptor[GetEventDestinationInput, GetEventDestinationOutput, Any, Any], Interceptor[GetEventDestinationEventInput, GetEventDestinationEventOutput, Any, Any], Interceptor[GetEventDestinationSecretInput, GetEventDestinationSecretOutput, Any, Any], Interceptor[ListEventDestinationEventsInput, ListEventDestinationEventsOutput, Any, Any], Interceptor[ListEventDestinationsInput, ListEventDestinationsOutput, Any, Any], Interceptor[RotateEventDestinationSecretInput, RotateEventDestinationSecretOutput, Any, Any], Interceptor[UpdateEventDestinationInput, UpdateEventDestinationOutput, Any, Any], Interceptor[GetBillingEntityInput, GetBillingEntityOutput, Any, Any], Interceptor[GetPaymentInput, GetPaymentOutput, Any, Any], Interceptor[GetPayoutInput, GetPayoutOutput, Any, Any], Interceptor[ListPaymentsInput, ListPaymentsOutput, Any, Any], Interceptor[ListPayoutsInput, ListPayoutsOutput, Any, Any], Interceptor[SearchBillingEntitiesInput, SearchBillingEntitiesOutput, Any, Any]]
 @dataclass(init=False)
 class Config:
     """Configuration for Stedi."""

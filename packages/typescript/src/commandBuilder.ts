@@ -36,5 +36,12 @@ export const _ep2: EndpointParameterInstructions = {
 /**
  * @internal
  */
+export const _ep3: EndpointParameterInstructions = {
+  ServiceComponent: { type: "staticContextParams", value: `Treasury` },
+};
+
+/**
+ * @internal
+ */
 export const _mw0 = (Command: any, cs: any, config: any, o: any) => [
 ];

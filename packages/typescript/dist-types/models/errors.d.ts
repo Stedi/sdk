@@ -1,5 +1,5 @@
 import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/client";
-import type { EligibilityCheckDependent, EligibilityCheckMeta, EligibilityCheckPayer, EligibilityCheckPlan, EligibilityCheckProvider, EligibilityCheckResponseError, EligibilityCheckSubscriber, EligibilityCheckWarning, ValidationFailure } from "./models_0";
+import type { EligibilityCheckDependent, EligibilityCheckMeta, EligibilityCheckPayer, EligibilityCheckPlan, EligibilityCheckProvider, EligibilityCheckResponseError, EligibilityCheckSubscriber, EligibilityCheckWarning, ValidationExceptionField, ValidationFailure } from "./models_0";
 import { StediServiceException as __BaseException } from "./StediServiceException";
 /**
  * The request credentials are missing or not valid.
@@ -379,4 +379,25 @@ export declare class EventDestinationsLimitExceededException extends __BaseExcep
      * @internal
      */
     constructor(opts: __ExceptionOptionType<EventDestinationsLimitExceededException, __BaseException>);
+}
+/**
+ * A standard error for input validation failures.
+ * This should be thrown by services when a member of the input structure
+ * falls outside of the modeled or documented constraints.
+ * @public
+ */
+export declare class ValidationException extends __BaseException {
+    static readonly shapeId: string;
+    readonly name: "ValidationException";
+    readonly $fault: "client";
+    /**
+     * A list of specific failures encountered while validating the input.
+     * A member can appear in this list more than once if it failed to satisfy multiple constraints.
+     * @public
+     */
+    fieldList?: ValidationExceptionField[] | undefined;
+    /**
+     * @internal
+     */
+    constructor(opts: __ExceptionOptionType<ValidationException, __BaseException>);
 }

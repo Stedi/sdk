@@ -1,7 +1,6 @@
 {
   "payerId": "60054",
   "provider": {
-    "name": { "organization": "Provider Name" },
     "npi": "1999999984"
   },
   "subscriber": {

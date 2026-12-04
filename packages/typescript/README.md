@@ -122,6 +122,17 @@ await client.createProfessionalClaimSubmission(claim);
 | `rotateEventDestinationSecret` | Rotates the signing secret for a destination. The previous secret remains valid for the period specified by `previousSecretExpiryHours` (or `0` for immediate invalidation) to allow for a graceful transition. |
 | `updateEventDestination` | Updates an existing destination configuration. |
 
+### Treasury
+
+| Method | Description |
+| --- | --- |
+| `getBillingEntity` | Retrieves a billing entity, including its legal structure and name, tax ID, and capabilities |
+| `getPayment` | Retrieves a payment, including its status, amount, and transaction details |
+| `getPayout` | Retrieves a payout, including its status, amount, and ACH transfer details |
+| `listPayments` | Lists the payments to your account, with optional filtering and pagination |
+| `listPayouts` | Lists the payouts to your external bank accounts, with optional filtering and pagination |
+| `searchBillingEntities` | Lists the billing entities in your Stedi account, with an optional tax ID filter and pagination |
+
 This list grows as Stedi releases more APIs through the SDK.
 
 ## Configuration

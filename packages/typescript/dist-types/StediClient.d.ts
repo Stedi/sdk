@@ -9,16 +9,22 @@ import type { CreateEligibilityCheckCommandInput, CreateEligibilityCheckCommandO
 import type { CreateEventDestinationCommandInput, CreateEventDestinationCommandOutput } from "./commands/CreateEventDestinationCommand";
 import type { CreateProfessionalClaimSubmissionCommandInput, CreateProfessionalClaimSubmissionCommandOutput } from "./commands/CreateProfessionalClaimSubmissionCommand";
 import type { DeleteEventDestinationCommandInput, DeleteEventDestinationCommandOutput } from "./commands/DeleteEventDestinationCommand";
+import type { GetBillingEntityCommandInput, GetBillingEntityCommandOutput } from "./commands/GetBillingEntityCommand";
 import type { GetClaimCommandInput, GetClaimCommandOutput } from "./commands/GetClaimCommand";
 import type { GetClaimTimelineCommandInput, GetClaimTimelineCommandOutput } from "./commands/GetClaimTimelineCommand";
 import type { GetEventDestinationCommandInput, GetEventDestinationCommandOutput } from "./commands/GetEventDestinationCommand";
 import type { GetEventDestinationEventCommandInput, GetEventDestinationEventCommandOutput } from "./commands/GetEventDestinationEventCommand";
 import type { GetEventDestinationSecretCommandInput, GetEventDestinationSecretCommandOutput } from "./commands/GetEventDestinationSecretCommand";
+import type { GetPaymentCommandInput, GetPaymentCommandOutput } from "./commands/GetPaymentCommand";
+import type { GetPayoutCommandInput, GetPayoutCommandOutput } from "./commands/GetPayoutCommand";
 import type { GetProfessionalClaimSubmissionCommandInput, GetProfessionalClaimSubmissionCommandOutput } from "./commands/GetProfessionalClaimSubmissionCommand";
 import type { ListClaimsCommandInput, ListClaimsCommandOutput } from "./commands/ListClaimsCommand";
 import type { ListEventDestinationEventsCommandInput, ListEventDestinationEventsCommandOutput } from "./commands/ListEventDestinationEventsCommand";
 import type { ListEventDestinationsCommandInput, ListEventDestinationsCommandOutput } from "./commands/ListEventDestinationsCommand";
+import type { ListPaymentsCommandInput, ListPaymentsCommandOutput } from "./commands/ListPaymentsCommand";
+import type { ListPayoutsCommandInput, ListPayoutsCommandOutput } from "./commands/ListPayoutsCommand";
 import type { RotateEventDestinationSecretCommandInput, RotateEventDestinationSecretCommandOutput } from "./commands/RotateEventDestinationSecretCommand";
+import type { SearchBillingEntitiesCommandInput, SearchBillingEntitiesCommandOutput } from "./commands/SearchBillingEntitiesCommand";
 import type { UpdateEventDestinationCommandInput, UpdateEventDestinationCommandOutput } from "./commands/UpdateEventDestinationCommand";
 import type { ValidateProfessionalClaimSubmissionCommandInput, ValidateProfessionalClaimSubmissionCommandOutput } from "./commands/ValidateProfessionalClaimSubmissionCommand";
 import { type ClientInputEndpointParameters, type ClientResolvedEndpointParameters, type EndpointParameters } from "./endpoint/EndpointParameters";
@@ -27,11 +33,11 @@ export { __Client };
 /**
  * @public
  */
-export type ServiceInputTypes = CreateEligibilityCheckCommandInput | CreateEventDestinationCommandInput | CreateProfessionalClaimSubmissionCommandInput | DeleteEventDestinationCommandInput | GetClaimCommandInput | GetClaimTimelineCommandInput | GetEventDestinationCommandInput | GetEventDestinationEventCommandInput | GetEventDestinationSecretCommandInput | GetProfessionalClaimSubmissionCommandInput | ListClaimsCommandInput | ListEventDestinationEventsCommandInput | ListEventDestinationsCommandInput | RotateEventDestinationSecretCommandInput | UpdateEventDestinationCommandInput | ValidateProfessionalClaimSubmissionCommandInput;
+export type ServiceInputTypes = CreateEligibilityCheckCommandInput | CreateEventDestinationCommandInput | CreateProfessionalClaimSubmissionCommandInput | DeleteEventDestinationCommandInput | GetBillingEntityCommandInput | GetClaimCommandInput | GetClaimTimelineCommandInput | GetEventDestinationCommandInput | GetEventDestinationEventCommandInput | GetEventDestinationSecretCommandInput | GetPaymentCommandInput | GetPayoutCommandInput | GetProfessionalClaimSubmissionCommandInput | ListClaimsCommandInput | ListEventDestinationEventsCommandInput | ListEventDestinationsCommandInput | ListPaymentsCommandInput | ListPayoutsCommandInput | RotateEventDestinationSecretCommandInput | SearchBillingEntitiesCommandInput | UpdateEventDestinationCommandInput | ValidateProfessionalClaimSubmissionCommandInput;
 /**
  * @public
  */
-export type ServiceOutputTypes = CreateEligibilityCheckCommandOutput | CreateEventDestinationCommandOutput | CreateProfessionalClaimSubmissionCommandOutput | DeleteEventDestinationCommandOutput | GetClaimCommandOutput | GetClaimTimelineCommandOutput | GetEventDestinationCommandOutput | GetEventDestinationEventCommandOutput | GetEventDestinationSecretCommandOutput | GetProfessionalClaimSubmissionCommandOutput | ListClaimsCommandOutput | ListEventDestinationEventsCommandOutput | ListEventDestinationsCommandOutput | RotateEventDestinationSecretCommandOutput | UpdateEventDestinationCommandOutput | ValidateProfessionalClaimSubmissionCommandOutput;
+export type ServiceOutputTypes = CreateEligibilityCheckCommandOutput | CreateEventDestinationCommandOutput | CreateProfessionalClaimSubmissionCommandOutput | DeleteEventDestinationCommandOutput | GetBillingEntityCommandOutput | GetClaimCommandOutput | GetClaimTimelineCommandOutput | GetEventDestinationCommandOutput | GetEventDestinationEventCommandOutput | GetEventDestinationSecretCommandOutput | GetPaymentCommandOutput | GetPayoutCommandOutput | GetProfessionalClaimSubmissionCommandOutput | ListClaimsCommandOutput | ListEventDestinationEventsCommandOutput | ListEventDestinationsCommandOutput | ListPaymentsCommandOutput | ListPayoutsCommandOutput | RotateEventDestinationSecretCommandOutput | SearchBillingEntitiesCommandOutput | UpdateEventDestinationCommandOutput | ValidateProfessionalClaimSubmissionCommandOutput;
 /**
  * @public
  */

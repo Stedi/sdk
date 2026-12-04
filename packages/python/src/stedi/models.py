@@ -16,6 +16,8 @@ from smithy_core.types import UnknownEnumMixin
 
 from ._private.schemas import (
     AUTHENTICATION_FAILED_EXCEPTION as _SCHEMA_AUTHENTICATION_FAILED_EXCEPTION,
+    BILLING_ENTITY_SUMMARY as _SCHEMA_BILLING_ENTITY_SUMMARY,
+    BILLING_ENTITY_TAX_ID as _SCHEMA_BILLING_ENTITY_TAX_ID,
     CLAIM_ACKNOWLEDGMENT_SUMMARY as _SCHEMA_CLAIM_ACKNOWLEDGMENT_SUMMARY,
     CLAIM_DATE_RANGE as _SCHEMA_CLAIM_DATE_RANGE,
     CLAIM_PATIENT_NAME as _SCHEMA_CLAIM_PATIENT_NAME,
@@ -135,6 +137,7 @@ from ._private.schemas import (
     ELIGIBILITY_CHECK_THROTTLED_EXCEPTION as _SCHEMA_ELIGIBILITY_CHECK_THROTTLED_EXCEPTION,
     ELIGIBILITY_CHECK_UNLIMITED as _SCHEMA_ELIGIBILITY_CHECK_UNLIMITED,
     ELIGIBILITY_CHECK_WARNING as _SCHEMA_ELIGIBILITY_CHECK_WARNING,
+    ENTITY_STRUCTURE as _SCHEMA_ENTITY_STRUCTURE,
     EVENT_DESTINATIONS_DESTINATION_SUMMARY as _SCHEMA_EVENT_DESTINATIONS_DESTINATION_SUMMARY,
     EVENT_DESTINATIONS_EVENT_PAYLOAD as _SCHEMA_EVENT_DESTINATIONS_EVENT_PAYLOAD,
     EVENT_DESTINATIONS_EVENT_PAYLOAD_RESOURCE_REF as _SCHEMA_EVENT_DESTINATIONS_EVENT_PAYLOAD_RESOURCE_REF,
@@ -142,6 +145,9 @@ from ._private.schemas import (
     EVENT_DESTINATIONS_LIMIT_EXCEEDED_EXCEPTION as _SCHEMA_EVENT_DESTINATIONS_LIMIT_EXCEEDED_EXCEPTION,
     EVENT_DESTINATIONS_V1_EVENT_PAYLOAD as _SCHEMA_EVENT_DESTINATIONS_V1_EVENT_PAYLOAD,
     FORBIDDEN_EXCEPTION as _SCHEMA_FORBIDDEN_EXCEPTION,
+    GET_BILLING_ENTITY as _SCHEMA_GET_BILLING_ENTITY,
+    GET_BILLING_ENTITY_INPUT as _SCHEMA_GET_BILLING_ENTITY_INPUT,
+    GET_BILLING_ENTITY_OUTPUT as _SCHEMA_GET_BILLING_ENTITY_OUTPUT,
     GET_CLAIM as _SCHEMA_GET_CLAIM,
     GET_CLAIM_INPUT as _SCHEMA_GET_CLAIM_INPUT,
     GET_CLAIM_OUTPUT as _SCHEMA_GET_CLAIM_OUTPUT,
@@ -157,6 +163,12 @@ from ._private.schemas import (
     GET_EVENT_DESTINATION_SECRET as _SCHEMA_GET_EVENT_DESTINATION_SECRET,
     GET_EVENT_DESTINATION_SECRET_INPUT as _SCHEMA_GET_EVENT_DESTINATION_SECRET_INPUT,
     GET_EVENT_DESTINATION_SECRET_OUTPUT as _SCHEMA_GET_EVENT_DESTINATION_SECRET_OUTPUT,
+    GET_PAYMENT as _SCHEMA_GET_PAYMENT,
+    GET_PAYMENT_INPUT as _SCHEMA_GET_PAYMENT_INPUT,
+    GET_PAYMENT_OUTPUT as _SCHEMA_GET_PAYMENT_OUTPUT,
+    GET_PAYOUT as _SCHEMA_GET_PAYOUT,
+    GET_PAYOUT_INPUT as _SCHEMA_GET_PAYOUT_INPUT,
+    GET_PAYOUT_OUTPUT as _SCHEMA_GET_PAYOUT_OUTPUT,
     GET_PROFESSIONAL_CLAIM_SUBMISSION as _SCHEMA_GET_PROFESSIONAL_CLAIM_SUBMISSION,
     GET_PROFESSIONAL_CLAIM_SUBMISSION_INPUT as _SCHEMA_GET_PROFESSIONAL_CLAIM_SUBMISSION_INPUT,
     GET_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT as _SCHEMA_GET_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT,
@@ -171,7 +183,29 @@ from ._private.schemas import (
     LIST_EVENT_DESTINATION_EVENTS as _SCHEMA_LIST_EVENT_DESTINATION_EVENTS,
     LIST_EVENT_DESTINATION_EVENTS_INPUT as _SCHEMA_LIST_EVENT_DESTINATION_EVENTS_INPUT,
     LIST_EVENT_DESTINATION_EVENTS_OUTPUT as _SCHEMA_LIST_EVENT_DESTINATION_EVENTS_OUTPUT,
+    LIST_PAYMENTS as _SCHEMA_LIST_PAYMENTS,
+    LIST_PAYMENTS_INPUT as _SCHEMA_LIST_PAYMENTS_INPUT,
+    LIST_PAYMENTS_OUTPUT as _SCHEMA_LIST_PAYMENTS_OUTPUT,
+    LIST_PAYOUTS as _SCHEMA_LIST_PAYOUTS,
+    LIST_PAYOUTS_INPUT as _SCHEMA_LIST_PAYOUTS_INPUT,
+    LIST_PAYOUTS_OUTPUT as _SCHEMA_LIST_PAYOUTS_OUTPUT,
     NOT_FOUND_EXCEPTION as _SCHEMA_NOT_FOUND_EXCEPTION,
+    ORGANIZATION_NAME as _SCHEMA_ORGANIZATION_NAME,
+    PAYMENT as _SCHEMA_PAYMENT,
+    PAYMENT_ACH_ACCEPTANCE as _SCHEMA_PAYMENT_ACH_ACCEPTANCE,
+    PAYMENT_ACH_SETTLEMENT as _SCHEMA_PAYMENT_ACH_SETTLEMENT,
+    PAYMENT_ACH_TRANSACTION as _SCHEMA_PAYMENT_ACH_TRANSACTION,
+    PAYMENT_AUDIT as _SCHEMA_PAYMENT_AUDIT,
+    PAYMENT_CHECK_TRANSACTION as _SCHEMA_PAYMENT_CHECK_TRANSACTION,
+    PAYMENT_PAYER_SUMMARY as _SCHEMA_PAYMENT_PAYER_SUMMARY,
+    PAYMENT_TRANSACTION as _SCHEMA_PAYMENT_TRANSACTION,
+    PAYOUT as _SCHEMA_PAYOUT,
+    PAYOUT_ACH_ACKNOWLEDGMENT as _SCHEMA_PAYOUT_ACH_ACKNOWLEDGMENT,
+    PAYOUT_ACH_SETTLEMENT as _SCHEMA_PAYOUT_ACH_SETTLEMENT,
+    PAYOUT_ACH_SUBMISSION as _SCHEMA_PAYOUT_ACH_SUBMISSION,
+    PAYOUT_ACH_TRANSACTION as _SCHEMA_PAYOUT_ACH_TRANSACTION,
+    PAYOUT_AUDIT as _SCHEMA_PAYOUT_AUDIT,
+    PAYOUT_TRANSACTION as _SCHEMA_PAYOUT_TRANSACTION,
     PROFESSIONAL_CLAIM_SUBMISSION_ADDRESS as _SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_ADDRESS,
     PROFESSIONAL_CLAIM_SUBMISSION_ATTACHMENT as _SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_ATTACHMENT,
     PROFESSIONAL_CLAIM_SUBMISSION_AUTHORIZATION as _SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_AUTHORIZATION,
@@ -221,6 +255,10 @@ from ._private.schemas import (
     ROTATE_EVENT_DESTINATION_SECRET as _SCHEMA_ROTATE_EVENT_DESTINATION_SECRET,
     ROTATE_EVENT_DESTINATION_SECRET_INPUT as _SCHEMA_ROTATE_EVENT_DESTINATION_SECRET_INPUT,
     ROTATE_EVENT_DESTINATION_SECRET_OUTPUT as _SCHEMA_ROTATE_EVENT_DESTINATION_SECRET_OUTPUT,
+    SEARCH_BILLING_ENTITIES as _SCHEMA_SEARCH_BILLING_ENTITIES,
+    SEARCH_BILLING_ENTITIES_INPUT as _SCHEMA_SEARCH_BILLING_ENTITIES_INPUT,
+    SEARCH_BILLING_ENTITIES_OUTPUT as _SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT,
+    SOLE_PROPRIETOR_NAME as _SCHEMA_SOLE_PROPRIETOR_NAME,
     TOO_MANY_REQUESTS_EXCEPTION as _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
     UPDATE_EVENT_DESTINATION as _SCHEMA_UPDATE_EVENT_DESTINATION,
     UPDATE_EVENT_DESTINATION_INPUT as _SCHEMA_UPDATE_EVENT_DESTINATION_INPUT,
@@ -228,6 +266,8 @@ from ._private.schemas import (
     VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION as _SCHEMA_VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION,
     VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION_INPUT as _SCHEMA_VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION_INPUT,
     VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT as _SCHEMA_VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT,
+    VALIDATION_EXCEPTION as _SCHEMA_VALIDATION_EXCEPTION,
+    VALIDATION_EXCEPTION_FIELD as _SCHEMA_VALIDATION_EXCEPTION_FIELD,
     VALIDATION_FAILURE as _SCHEMA_VALIDATION_FAILURE,
 )
 
@@ -25044,5 +25084,3158 @@ _SCHEMA_INTERNAL_SERVER_EXCEPTION,
 _SCHEMA_INVALID_REQUEST_EXCEPTION,
 _SCHEMA_NOT_FOUND_EXCEPTION,
 _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
+        ]
+)
+
+@dataclass(kw_only=True)
+class ValidationExceptionField:
+    """Describes one specific validation failure for an input member."""
+
+    path: str
+    """
+    A JSONPointer expression to the structure member whose value failed to
+    satisfy the modeled constraints.
+    """
+
+    message: str
+    """A detailed description of the validation failure."""
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_VALIDATION_EXCEPTION_FIELD, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_VALIDATION_EXCEPTION_FIELD.members["path"], self.path)
+        serializer.write_string(_SCHEMA_VALIDATION_EXCEPTION_FIELD.members["message"], self.message)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["path"] = de.read_string(_SCHEMA_VALIDATION_EXCEPTION_FIELD.members["path"])
+
+                case 1:
+                    kwargs["message"] = de.read_string(_SCHEMA_VALIDATION_EXCEPTION_FIELD.members["message"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_VALIDATION_EXCEPTION_FIELD, consumer=_consumer)
+        if "path" not in kwargs:
+            kwargs["path"] = ""
+        if "message" not in kwargs:
+            kwargs["message"] = ""
+        return kwargs
+
+def _serialize_validation_exception_field_list(serializer: ShapeSerializer, schema: Schema, value: list[ValidationExceptionField]) -> None:
+    member_schema = schema.members["member"]
+    with serializer.begin_list(schema, len(value)) as ls:
+        for e in value:
+            ls.write_struct(member_schema, e)
+
+def _deserialize_validation_exception_field_list(deserializer: ShapeDeserializer, schema: Schema) -> list[ValidationExceptionField]:
+    result: list[ValidationExceptionField] = []
+    def _read_value(d: ShapeDeserializer):
+        if d.is_null():
+            d.read_null()
+
+        else:
+            result.append(ValidationExceptionField.deserialize(d))
+    deserializer.read_list(schema, _read_value)
+    return result
+
+@dataclass(kw_only=True)
+class ValidationException(ServiceError):
+    """
+    A standard error for input validation failures. This should be thrown by
+    services when a member of the input structure falls outside of the
+    modeled or documented constraints.
+    """
+
+    fault: Literal["client", "server"] | None = "client"
+
+    field_list: list[ValidationExceptionField] | None = None
+    """
+    A list of specific failures encountered while validating the input. A
+    member can appear in this list more than once if it failed to satisfy
+    multiple constraints.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_VALIDATION_EXCEPTION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_VALIDATION_EXCEPTION.members["message"], self.message)
+        if self.field_list is not None:
+            _serialize_validation_exception_field_list(serializer, _SCHEMA_VALIDATION_EXCEPTION.members["fieldList"], self.field_list)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["message"] = de.read_string(_SCHEMA_VALIDATION_EXCEPTION.members["message"])
+
+                case 1:
+                    kwargs["field_list"] = _deserialize_validation_exception_field_list(de, _SCHEMA_VALIDATION_EXCEPTION.members["fieldList"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_VALIDATION_EXCEPTION, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class GetBillingEntityInput:
+    """Input for GetBillingEntity."""
+
+    billing_entity_id: str | None = None
+    """
+    The unique identifier for the billing entity you want to retrieve, in
+    the format `bil_` followed by a UUID. You can retrieve billing entity
+    IDs with the [Search Billing
+    Entities](https://www.stedi.com/docs/healthcare/api-reference/post-treasury-search-billing-entities)
+    endpoint, or from the `billingEntityId` property of a payment or payout.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_GET_BILLING_ENTITY_INPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.billing_entity_id is not None:
+            serializer.write_string(_SCHEMA_GET_BILLING_ENTITY_INPUT.members["billingEntityId"], self.billing_entity_id)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["billing_entity_id"] = de.read_string(_SCHEMA_GET_BILLING_ENTITY_INPUT.members["billingEntityId"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_GET_BILLING_ENTITY_INPUT, consumer=_consumer)
+        return kwargs
+
+class BillingEntityCapability(UnknownEnumMixin, StrEnum):
+    """Something the billing entity is set up to receive.    """
+    PAYMENT = "PAYMENT"
+    """
+    The billing entity can receive payments. Stedi adds this capability once
+    the entity passes onboarding and verification.
+    """
+    PAYOUT = "PAYOUT"
+    """
+    The billing entity can receive payouts. Stedi adds this capability once
+    the entity has an active linked external bank account.
+    """
+
+def _serialize_billing_entity_capabilities(serializer: ShapeSerializer, schema: Schema, value: list[BillingEntityCapability]) -> None:
+    member_schema = schema.members["member"]
+    with serializer.begin_list(schema, len(value)) as ls:
+        for e in value:
+            ls.write_string(member_schema, e)
+
+def _deserialize_billing_entity_capabilities(deserializer: ShapeDeserializer, schema: Schema) -> list[BillingEntityCapability]:
+    result: list[BillingEntityCapability] = []
+    member_schema = schema.members["member"]
+    def _read_value(d: ShapeDeserializer):
+        if d.is_null():
+            d.read_null()
+
+        else:
+            result.append(BillingEntityCapability(d.read_string(member_schema)))
+    deserializer.read_list(schema, _read_value)
+    return result
+
+@dataclass(kw_only=True)
+class OrganizationName:
+    """The legal name of an organization."""
+
+    name: str
+    """The organization's legal name."""
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_ORGANIZATION_NAME, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_ORGANIZATION_NAME.members["name"], self.name)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["name"] = de.read_string(_SCHEMA_ORGANIZATION_NAME.members["name"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_ORGANIZATION_NAME, consumer=_consumer)
+        if "name" not in kwargs:
+            kwargs["name"] = ""
+        return kwargs
+
+@dataclass(kw_only=True)
+class SoleProprietorName:
+    """The legal name of a sole proprietor."""
+
+    first_name: str
+    """The individual's first name."""
+
+    last_name: str
+    """The individual's last name."""
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_SOLE_PROPRIETOR_NAME, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_SOLE_PROPRIETOR_NAME.members["firstName"], self.first_name)
+        serializer.write_string(_SCHEMA_SOLE_PROPRIETOR_NAME.members["lastName"], self.last_name)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["first_name"] = de.read_string(_SCHEMA_SOLE_PROPRIETOR_NAME.members["firstName"])
+
+                case 1:
+                    kwargs["last_name"] = de.read_string(_SCHEMA_SOLE_PROPRIETOR_NAME.members["lastName"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_SOLE_PROPRIETOR_NAME, consumer=_consumer)
+        if "first_name" not in kwargs:
+            kwargs["first_name"] = ""
+        if "last_name" not in kwargs:
+            kwargs["last_name"] = ""
+        return kwargs
+
+@dataclass
+class EntityStructureOrganization:
+    """
+    A business registered as a separate legal entity, such as an LLC,
+    corporation, or partnership.
+    """
+
+    value: OrganizationName
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_ENTITY_STRUCTURE, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_ENTITY_STRUCTURE.members["organization"], self.value)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(value=OrganizationName.deserialize(deserializer))
+
+@dataclass
+class EntityStructureSoleProprietor:
+    """
+    An individual who owns and runs a business that isn't registered as an
+    LLC, corporation, or partnership.
+    """
+
+    value: SoleProprietorName
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_ENTITY_STRUCTURE, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_ENTITY_STRUCTURE.members["soleProprietor"], self.value)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(value=SoleProprietorName.deserialize(deserializer))
+
+@dataclass
+class EntityStructureUnknown:
+    """
+    Represents an unknown variant.
+
+    If you receive this value, you will need to update your library to receive the
+    parsed value.
+
+    This value may not be deliberately sent.
+    """
+
+    tag: str
+
+    def serialize(self, serializer: ShapeSerializer):
+        raise SerializationError("Unknown union variants may not be serialized.")
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        raise SerializationError("Unknown union variants may not be serialized.")
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        raise NotImplementedError()
+
+EntityStructure = Union[EntityStructureOrganization | EntityStructureSoleProprietor | EntityStructureUnknown]
+"""
+The entity's legal structure and name. Contains exactly one of
+`organization` or `soleProprietor`.
+"""
+class _EntityStructureDeserializer:
+    _result: EntityStructure | None = None
+
+    def deserialize(self, deserializer: ShapeDeserializer) -> EntityStructure:
+        self._result = None
+        deserializer.read_struct(_SCHEMA_ENTITY_STRUCTURE, self._consumer)
+
+        if self._result is None:
+            raise SerializationError("Unions must have exactly one value, but found none.")
+
+        return self._result
+
+    def _consumer(self, schema: Schema, de: ShapeDeserializer) -> None:
+        match schema.expect_member_index():
+            case 0:
+                self._set_result(EntityStructureOrganization.deserialize(de))
+
+            case 1:
+                self._set_result(EntityStructureSoleProprietor.deserialize(de))
+
+            case _:
+                self._set_result(EntityStructureUnknown(tag=schema.expect_member_name()))
+
+    def _set_result(self, value: EntityStructure) -> None:
+        if self._result is not None:
+            raise SerializationError("Unions must have exactly one value, but found more than one.")
+        self._result = value
+
+@dataclass
+class BillingEntityTaxIdEin:
+    """An Employer Identification Number (EIN)."""
+
+    value: str
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_BILLING_ENTITY_TAX_ID, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_BILLING_ENTITY_TAX_ID.members["ein"], self.value)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(value=deserializer.read_string(_SCHEMA_BILLING_ENTITY_TAX_ID.members["ein"]))
+
+@dataclass
+class BillingEntityTaxIdSsn:
+    """A Social Security Number (SSN) with all but the last 4 digits masked."""
+
+    value: str
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_BILLING_ENTITY_TAX_ID, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_BILLING_ENTITY_TAX_ID.members["ssn"], self.value)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(value=deserializer.read_string(_SCHEMA_BILLING_ENTITY_TAX_ID.members["ssn"]))
+
+@dataclass
+class BillingEntityTaxIdUnknown:
+    """
+    Represents an unknown variant.
+
+    If you receive this value, you will need to update your library to receive the
+    parsed value.
+
+    This value may not be deliberately sent.
+    """
+
+    tag: str
+
+    def serialize(self, serializer: ShapeSerializer):
+        raise SerializationError("Unknown union variants may not be serialized.")
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        raise SerializationError("Unknown union variants may not be serialized.")
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        raise NotImplementedError()
+
+BillingEntityTaxId = Union[BillingEntityTaxIdEin | BillingEntityTaxIdSsn | BillingEntityTaxIdUnknown]
+"""
+A billing entity's tax identifier: an Employer Identification Number
+(EIN) or a masked Social Security Number (SSN).
+"""
+class _BillingEntityTaxIdDeserializer:
+    _result: BillingEntityTaxId | None = None
+
+    def deserialize(self, deserializer: ShapeDeserializer) -> BillingEntityTaxId:
+        self._result = None
+        deserializer.read_struct(_SCHEMA_BILLING_ENTITY_TAX_ID, self._consumer)
+
+        if self._result is None:
+            raise SerializationError("Unions must have exactly one value, but found none.")
+
+        return self._result
+
+    def _consumer(self, schema: Schema, de: ShapeDeserializer) -> None:
+        match schema.expect_member_index():
+            case 0:
+                self._set_result(BillingEntityTaxIdEin.deserialize(de))
+
+            case 1:
+                self._set_result(BillingEntityTaxIdSsn.deserialize(de))
+
+            case _:
+                self._set_result(BillingEntityTaxIdUnknown(tag=schema.expect_member_name()))
+
+    def _set_result(self, value: BillingEntityTaxId) -> None:
+        if self._result is not None:
+            raise SerializationError("Unions must have exactly one value, but found more than one.")
+        self._result = value
+
+@dataclass(kw_only=True)
+class GetBillingEntityOutput:
+    """The requested billing entity."""
+
+    id: str
+    """
+    The billing entity's identifier, in the format `bil_` followed by a
+    UUID. For example, `bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53`.
+    """
+
+    structure: EntityStructure
+    """
+    The entity's legal name, and whether it's an organization or a sole
+    proprietor. Contains exactly one of the following:
+
+    - `organization`: A business registered as a separate legal entity, such
+      as an LLC, corporation, or partnership. Contains the organization's
+      legal name.
+    - `soleProprietor`: An individual who owns and runs a business that
+      isn't registered as an LLC, corporation, or partnership. Contains the
+      individual's first and last name.
+    """
+
+    created_at: datetime
+    """
+    The date and time Stedi created the billing entity. For example,
+    `2026-03-01T10:00:00Z`.
+    """
+
+    updated_at: datetime
+    """
+    The date and time Stedi last updated the billing entity. For example,
+    `2026-03-01T10:00:00Z`.
+    """
+
+    capabilities: list[BillingEntityCapability]
+    """
+    Whether the billing entity can receive payments and payouts. Contains
+    `PAYMENT` once Stedi approves the entity's onboarding, and `PAYOUT`
+    once the entity has an active linked external bank account.
+    """
+
+    tax_id: BillingEntityTaxId
+    """
+    The entity's US tax identifier. Contains exactly one of the following:
+
+    - `ein`: An Employer Identification Number (EIN), as 9 digits without
+      dashes. Organizations provide an EIN when they apply for Stedi
+      Treasury.
+    - `ssn`: The sole proprietor's Social Security Number (SSN), with all
+      but the last 4 digits masked, such as `*****4321`. Sole proprietors
+      provide their SSN when they apply. To find a billing entity by its
+      full SSN, use the `taxId` filter on `SearchBillingEntities`.
+    """
+
+    tax_entity_id: str | None = None
+    """The tax entity identifier from the Providers service."""
+
+    dba_name: str | None = None
+    """
+    The entity's doing business as (DBA) name, if it operates under a name
+    other than its legal name.
+    """
+
+    onboarding_attempt_id: str | None = None
+    """
+    An identifier that allows Stedi to track how it created this billing
+    entity. Absent for billing entities that Stedi set up outside the
+    application process.
+
+    This property is for Stedi's internal use.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_GET_BILLING_ENTITY_OUTPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["id"], self.id)
+        if self.tax_entity_id is not None:
+            serializer.write_string(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["taxEntityId"], self.tax_entity_id)
+
+        if self.dba_name is not None:
+            serializer.write_string(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["dbaName"], self.dba_name)
+
+        serializer.write_struct(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["structure"], self.structure)
+        serializer.write_timestamp(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["createdAt"], self.created_at)
+        serializer.write_timestamp(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["updatedAt"], self.updated_at)
+        _serialize_billing_entity_capabilities(serializer, _SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["capabilities"], self.capabilities)
+        if self.onboarding_attempt_id is not None:
+            serializer.write_string(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["onboardingAttemptId"], self.onboarding_attempt_id)
+
+        serializer.write_struct(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["taxId"], self.tax_id)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["id"] = de.read_string(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["id"])
+
+                case 1:
+                    kwargs["tax_entity_id"] = de.read_string(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["taxEntityId"])
+
+                case 2:
+                    kwargs["dba_name"] = de.read_string(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["dbaName"])
+
+                case 3:
+                    kwargs["structure"] = _EntityStructureDeserializer().deserialize(de)
+
+                case 4:
+                    kwargs["created_at"] = de.read_timestamp(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["createdAt"])
+
+                case 5:
+                    kwargs["updated_at"] = de.read_timestamp(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["updatedAt"])
+
+                case 6:
+                    kwargs["capabilities"] = _deserialize_billing_entity_capabilities(de, _SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["capabilities"])
+
+                case 7:
+                    kwargs["onboarding_attempt_id"] = de.read_string(_SCHEMA_GET_BILLING_ENTITY_OUTPUT.members["onboardingAttemptId"])
+
+                case 8:
+                    kwargs["tax_id"] = _BillingEntityTaxIdDeserializer().deserialize(de)
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_GET_BILLING_ENTITY_OUTPUT, consumer=_consumer)
+        if "id" not in kwargs:
+            kwargs["id"] = ""
+        if "structure" not in kwargs:
+            kwargs["structure"] = EntityStructureUnknown(tag="")
+        if "created_at" not in kwargs:
+            kwargs["created_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "updated_at" not in kwargs:
+            kwargs["updated_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "capabilities" not in kwargs:
+            kwargs["capabilities"] = []
+        if "tax_id" not in kwargs:
+            kwargs["tax_id"] = BillingEntityTaxIdUnknown(tag="")
+        return kwargs
+
+GET_BILLING_ENTITY = APIOperation(
+        input = GetBillingEntityInput,
+        output = GetBillingEntityOutput,
+        schema = _SCHEMA_GET_BILLING_ENTITY,
+        input_schema = _SCHEMA_GET_BILLING_ENTITY_INPUT,
+        output_schema = _SCHEMA_GET_BILLING_ENTITY_OUTPUT,
+        error_registry = TypeRegistry({
+            ShapeID("com.stedi.smithy.model.errors#NotFoundException"): NotFoundException,
+ShapeID("smithy.framework#ValidationException"): ValidationException,
+        }),
+        effective_auth_schemes = [
+            ShapeID("smithy.api#httpApiKeyAuth"),
+ShapeID("smithy.api#httpBearerAuth"),
+        ],
+        error_schemas = [
+            _SCHEMA_NOT_FOUND_EXCEPTION,
+_SCHEMA_VALIDATION_EXCEPTION,
+        ]
+)
+
+@dataclass(kw_only=True)
+class GetPaymentInput:
+    """Input for GetPayment."""
+
+    payment_id: str | None = None
+    """
+    The unique identifier for the payment you want to retrieve, in the
+    format `pay_` followed by a UUID. You can retrieve payment IDs with the
+    [List
+    Payments](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payments)
+    endpoint.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_GET_PAYMENT_INPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.payment_id is not None:
+            serializer.write_string(_SCHEMA_GET_PAYMENT_INPUT.members["paymentId"], self.payment_id)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["payment_id"] = de.read_string(_SCHEMA_GET_PAYMENT_INPUT.members["paymentId"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_GET_PAYMENT_INPUT, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class PaymentAudit:
+    """
+    The date and time the payment reached each status. Each timestamp is
+    present only after the payment reaches that status.
+    """
+
+    pending_at: datetime
+    """
+    The date and time the payment moved to `PENDING` status. For example,
+    `2026-04-04T12:00:00Z`.
+    """
+
+    failed_at: datetime | None = None
+    """
+    The date and time the payment moved to `FAILED` status. For example,
+    `2026-04-02T16:10:00Z`.
+    """
+
+    settled_at: datetime | None = None
+    """
+    The date and time the payment moved to `SETTLED` status. For example,
+    `2026-04-04T12:05:00Z`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_AUDIT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.failed_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYMENT_AUDIT.members["failedAt"], self.failed_at)
+
+        serializer.write_timestamp(_SCHEMA_PAYMENT_AUDIT.members["pendingAt"], self.pending_at)
+        if self.settled_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYMENT_AUDIT.members["settledAt"], self.settled_at)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["failed_at"] = de.read_timestamp(_SCHEMA_PAYMENT_AUDIT.members["failedAt"])
+
+                case 1:
+                    kwargs["pending_at"] = de.read_timestamp(_SCHEMA_PAYMENT_AUDIT.members["pendingAt"])
+
+                case 2:
+                    kwargs["settled_at"] = de.read_timestamp(_SCHEMA_PAYMENT_AUDIT.members["settledAt"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYMENT_AUDIT, consumer=_consumer)
+        if "pending_at" not in kwargs:
+            kwargs["pending_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        return kwargs
+
+    @classmethod
+    def _smithy_default(cls) -> Self:
+        return cls(pending_at=datetime.fromtimestamp(0, tz=timezone.utc))
+
+@dataclass(kw_only=True)
+class PaymentPayerSummary:
+    """
+    The payer that sent the payment. Absent for check payments, and when
+    Stedi can't match the payment to a single payer.
+    """
+
+    name: str
+    """The payer's name."""
+
+    stedi_payer_id: str
+    """
+    The payer's [Stedi payer
+    ID](https://www.stedi.com/docs/healthcare/supported-payers#stedi-payer-id).
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_PAYER_SUMMARY, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_PAYMENT_PAYER_SUMMARY.members["name"], self.name)
+        serializer.write_string(_SCHEMA_PAYMENT_PAYER_SUMMARY.members["stediPayerId"], self.stedi_payer_id)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["name"] = de.read_string(_SCHEMA_PAYMENT_PAYER_SUMMARY.members["name"])
+
+                case 1:
+                    kwargs["stedi_payer_id"] = de.read_string(_SCHEMA_PAYMENT_PAYER_SUMMARY.members["stediPayerId"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYMENT_PAYER_SUMMARY, consumer=_consumer)
+        if "name" not in kwargs:
+            kwargs["name"] = ""
+        if "stedi_payer_id" not in kwargs:
+            kwargs["stedi_payer_id"] = ""
+        return kwargs
+
+class PaymentStatus(UnknownEnumMixin, StrEnum):
+    """
+    The payment's status. Can be:
+
+    - `PENDING`: Your Stedi Treasury account received the inbound ACH
+      transfer or check deposit and is waiting for the funds to settle.
+    - `SETTLED`: Your Stedi Treasury account received the inbound transfer
+      or check deposit, and the funds are available.
+    - `FAILED`: The bank returned, rejected, or canceled the transfer. This
+      status can occur at any point in the payment lifecycle.
+    """
+    FAILED = "FAILED"
+    """
+    The bank returned, rejected, or canceled the transfer. This status can
+    occur at any point in the payment lifecycle.
+    """
+    PENDING = "PENDING"
+    """
+    Your Stedi Treasury account received the inbound ACH transfer or check
+    deposit and is waiting for the funds to settle.
+    """
+    SETTLED = "SETTLED"
+    """
+    Your Stedi Treasury account received the inbound transfer or check
+    deposit, and the funds are available.
+    """
+
+@dataclass(kw_only=True)
+class PaymentAchAcceptance:
+    """Details about when the transfer was accepted."""
+
+    accepted_at: datetime
+    """
+    The date and time the transfer was accepted. For example,
+    `2026-04-04T12:05:00Z`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_ACH_ACCEPTANCE, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_timestamp(_SCHEMA_PAYMENT_ACH_ACCEPTANCE.members["acceptedAt"], self.accepted_at)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["accepted_at"] = de.read_timestamp(_SCHEMA_PAYMENT_ACH_ACCEPTANCE.members["acceptedAt"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYMENT_ACH_ACCEPTANCE, consumer=_consumer)
+        if "accepted_at" not in kwargs:
+            kwargs["accepted_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        return kwargs
+
+class AchSettlementSchedule(UnknownEnumMixin, StrEnum):
+    """When the transfer is scheduled to settle.    """
+    FUTURE_DATED = "FUTURE_DATED"
+    """The transfer is expected to settle on a future date.    """
+    SAME_DAY = "SAME_DAY"
+    """The transfer is expected to settle the same day.    """
+
+@dataclass(kw_only=True)
+class PaymentAchSettlement:
+    """Information about how the transfer settles."""
+
+    expected_funds_settlement_at: datetime
+    """
+    The date and time the transfer is expected to settle. Stedi sets it when
+    the payment arrives and doesn't update it, so it can be in the past or
+    the future. For the date and time the funds settled, use
+    `audit.settledAt`. For example, `2026-04-04T14:30:00Z`.
+    """
+
+    schedule: AchSettlementSchedule
+    """
+    When the transfer is scheduled to settle. Can be:
+
+    - `SAME_DAY`: The transfer is expected to settle the same day.
+    - `FUTURE_DATED`: The transfer is expected to settle on a future date.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_ACH_SETTLEMENT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_timestamp(_SCHEMA_PAYMENT_ACH_SETTLEMENT.members["expectedFundsSettlementAt"], self.expected_funds_settlement_at)
+        serializer.write_string(_SCHEMA_PAYMENT_ACH_SETTLEMENT.members["schedule"], self.schedule)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["expected_funds_settlement_at"] = de.read_timestamp(_SCHEMA_PAYMENT_ACH_SETTLEMENT.members["expectedFundsSettlementAt"])
+
+                case 1:
+                    kwargs["schedule"] = AchSettlementSchedule(de.read_string(_SCHEMA_PAYMENT_ACH_SETTLEMENT.members["schedule"]))
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYMENT_ACH_SETTLEMENT, consumer=_consumer)
+        if "expected_funds_settlement_at" not in kwargs:
+            kwargs["expected_funds_settlement_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "schedule" not in kwargs:
+            kwargs["schedule"] = AchSettlementSchedule._corrected("")
+        return kwargs
+
+    @classmethod
+    def _smithy_default(cls) -> Self:
+        return cls(expected_funds_settlement_at=datetime.fromtimestamp(0, tz=timezone.utc), schedule=AchSettlementSchedule._corrected(""))
+
+@dataclass(kw_only=True)
+class PaymentAchTransaction:
+    """
+    Details for an Electronic Funds Transfer (EFT), which payers send
+    through the Automated Clearing House (ACH) network.
+    """
+
+    automatically_resolves_at: datetime
+    """
+    The date and time the transfer resolves automatically. For example,
+    `2026-04-10T14:30:00Z`.
+    """
+
+    effective_date: str
+    """
+    The date the transfer is scheduled to settle. For example, `2026-04-04`.
+    For the date and time the funds settled in your Stedi Treasury account,
+    use `audit.settledAt`.
+    """
+
+    settlement: PaymentAchSettlement
+    """Settlement details for this transaction."""
+
+    trace_number: str
+    """The payment's ACH trace number."""
+
+    acceptance: PaymentAchAcceptance | None = None
+    """
+    Details about when the transfer was accepted. Present only after
+    acceptance.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_ACH_TRANSACTION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.acceptance is not None:
+            serializer.write_struct(_SCHEMA_PAYMENT_ACH_TRANSACTION.members["acceptance"], self.acceptance)
+
+        serializer.write_timestamp(_SCHEMA_PAYMENT_ACH_TRANSACTION.members["automaticallyResolvesAt"], self.automatically_resolves_at)
+        serializer.write_string(_SCHEMA_PAYMENT_ACH_TRANSACTION.members["effectiveDate"], self.effective_date)
+        serializer.write_struct(_SCHEMA_PAYMENT_ACH_TRANSACTION.members["settlement"], self.settlement)
+        serializer.write_string(_SCHEMA_PAYMENT_ACH_TRANSACTION.members["traceNumber"], self.trace_number)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["acceptance"] = PaymentAchAcceptance.deserialize(de)
+
+                case 1:
+                    kwargs["automatically_resolves_at"] = de.read_timestamp(_SCHEMA_PAYMENT_ACH_TRANSACTION.members["automaticallyResolvesAt"])
+
+                case 2:
+                    kwargs["effective_date"] = de.read_string(_SCHEMA_PAYMENT_ACH_TRANSACTION.members["effectiveDate"])
+
+                case 3:
+                    kwargs["settlement"] = PaymentAchSettlement.deserialize(de)
+
+                case 4:
+                    kwargs["trace_number"] = de.read_string(_SCHEMA_PAYMENT_ACH_TRANSACTION.members["traceNumber"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYMENT_ACH_TRANSACTION, consumer=_consumer)
+        if "automatically_resolves_at" not in kwargs:
+            kwargs["automatically_resolves_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "effective_date" not in kwargs:
+            kwargs["effective_date"] = ""
+        if "settlement" not in kwargs:
+            kwargs["settlement"] = PaymentAchSettlement._smithy_default()
+        if "trace_number" not in kwargs:
+            kwargs["trace_number"] = ""
+        return kwargs
+
+@dataclass(kw_only=True)
+class PaymentCheckTransaction:
+    """Details for a check deposit."""
+
+    check_deposit_id: str
+    """The identifier of the payment's check deposit."""
+
+    check_number: str | None = None
+    """
+    The check number for the payment. Absent when Stedi can't read the
+    check number from the check image.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_CHECK_TRANSACTION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_PAYMENT_CHECK_TRANSACTION.members["checkDepositId"], self.check_deposit_id)
+        if self.check_number is not None:
+            serializer.write_string(_SCHEMA_PAYMENT_CHECK_TRANSACTION.members["checkNumber"], self.check_number)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["check_deposit_id"] = de.read_string(_SCHEMA_PAYMENT_CHECK_TRANSACTION.members["checkDepositId"])
+
+                case 1:
+                    kwargs["check_number"] = de.read_string(_SCHEMA_PAYMENT_CHECK_TRANSACTION.members["checkNumber"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYMENT_CHECK_TRANSACTION, consumer=_consumer)
+        if "check_deposit_id" not in kwargs:
+            kwargs["check_deposit_id"] = ""
+        return kwargs
+
+@dataclass
+class PaymentTransactionAch:
+    """
+    Details for an Electronic Funds Transfer (EFT), which payers send
+    through the Automated Clearing House (ACH) network.
+    """
+
+    value: PaymentAchTransaction
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_TRANSACTION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_TRANSACTION.members["ach"], self.value)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(value=PaymentAchTransaction.deserialize(deserializer))
+
+@dataclass
+class PaymentTransactionCheck:
+    """Details for a check deposit."""
+
+    value: PaymentCheckTransaction
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_TRANSACTION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT_TRANSACTION.members["check"], self.value)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(value=PaymentCheckTransaction.deserialize(deserializer))
+
+@dataclass
+class PaymentTransactionUnknown:
+    """
+    Represents an unknown variant.
+
+    If you receive this value, you will need to update your library to receive the
+    parsed value.
+
+    This value may not be deliberately sent.
+    """
+
+    tag: str
+
+    def serialize(self, serializer: ShapeSerializer):
+        raise SerializationError("Unknown union variants may not be serialized.")
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        raise SerializationError("Unknown union variants may not be serialized.")
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        raise NotImplementedError()
+
+PaymentTransaction = Union[PaymentTransactionAch | PaymentTransactionCheck | PaymentTransactionUnknown]
+"""
+Transaction details for this payment. Contains exactly one of `ach` or
+`check`, depending on how the funds arrived.
+"""
+class _PaymentTransactionDeserializer:
+    _result: PaymentTransaction | None = None
+
+    def deserialize(self, deserializer: ShapeDeserializer) -> PaymentTransaction:
+        self._result = None
+        deserializer.read_struct(_SCHEMA_PAYMENT_TRANSACTION, self._consumer)
+
+        if self._result is None:
+            raise SerializationError("Unions must have exactly one value, but found none.")
+
+        return self._result
+
+    def _consumer(self, schema: Schema, de: ShapeDeserializer) -> None:
+        match schema.expect_member_index():
+            case 0:
+                self._set_result(PaymentTransactionAch.deserialize(de))
+
+            case 1:
+                self._set_result(PaymentTransactionCheck.deserialize(de))
+
+            case _:
+                self._set_result(PaymentTransactionUnknown(tag=schema.expect_member_name()))
+
+    def _set_result(self, value: PaymentTransaction) -> None:
+        if self._result is not None:
+            raise SerializationError("Unions must have exactly one value, but found more than one.")
+        self._result = value
+
+class TransactionPurpose(UnknownEnumMixin, StrEnum):
+    """
+    Whether a transaction is a payment or a bank verification transaction.
+    Can be:
+
+    - `PAYMENT`: A payment, such as an Electronic Funds Transfer (EFT) or
+      check deposit.
+    - `VERIFICATION`: A bank verification transaction, such as a deposit of
+      less than $1 that a payer sends to verify the account.
+    """
+    PAYMENT = "PAYMENT"
+    """A payment, such as an Electronic Funds Transfer (EFT) or check deposit.    """
+    VERIFICATION = "VERIFICATION"
+    """
+    A bank verification transaction, such as a deposit of less than $1 that
+    a payer sends to verify the account.
+    """
+
+@dataclass(kw_only=True)
+class GetPaymentOutput:
+    """The requested payment."""
+
+    id: str
+    """
+    The payment's identifier, in the format `pay_` followed by a UUID. For
+    example, `pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f`.
+    """
+
+    amount: str
+    """The payment amount as a decimal string, such as `1250.00`."""
+
+    billing_entity_id: str
+    """The identifier of the billing entity that received this payment."""
+
+    transaction: PaymentTransaction
+    """
+    Transaction details for this payment. Contains exactly one of the
+    following:
+
+    - `ach`: Details for an Electronic Funds Transfer (EFT), which payers
+      send through the Automated Clearing House (ACH) network.
+    - `check`: Details for a check deposit.
+    """
+
+    status: PaymentStatus
+    """
+    The payment's status. Can be:
+
+    - `PENDING`: Your Stedi Treasury account received the inbound ACH
+      transfer or check deposit and is waiting for the funds to settle.
+    - `SETTLED`: Your Stedi Treasury account received the inbound transfer
+      or check deposit, and the funds are available.
+    - `FAILED`: The bank returned, rejected, or canceled the transfer. This
+      status can occur at any point in the payment lifecycle.
+    """
+
+    transaction_purpose: TransactionPurpose
+    """
+    Whether the transaction is a payment (`PAYMENT`) or a bank verification
+    transaction (`VERIFICATION`).
+    """
+
+    created_at: datetime
+    """
+    The date and time Stedi created the payment record. For example,
+    `2026-04-04T12:00:00Z`.
+    """
+
+    updated_at: datetime
+    """
+    The date and time Stedi last updated the payment record. For example,
+    `2026-04-04T14:30:00Z`.
+    """
+
+    audit: PaymentAudit
+    """The date and time the payment reached each status."""
+
+    payout_count: int
+    """
+    The number of payouts linked to this payment, across all payout
+    statuses. Use `ListPayouts` with `paymentId` to retrieve them. Payments
+    that haven't settled and `VERIFICATION` payments have `0`. This is `0`
+    until the payment's payout is created, so a `SETTLED` payment can
+    briefly have `0`.
+    """
+
+    company_name: str | None = None
+    """The name of the company that sent the payment, when available."""
+
+    description: str | None = None
+    """The payment description, such as `HCCLAIMPMT`, when available."""
+
+    reassociation_trace_number: str | None = None
+    """
+    The reassociation trace number. It matches the trace number in the
+    payment's 835 Electronic Remittance Advice (ERA), so you can use it to
+    match the payment to its ERA. For check payments, this is the check
+    number.
+
+    In the ERA, the trace number is in:
+
+    - **JSON:**
+      [`transactions[].paymentAndRemitReassociationDetails.checkOrEFTTraceNumber`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails.checkOrEFTTraceNumber)
+    - **X12 EDI:** `TRN02` (Check or EFT Trace Number)
+    """
+
+    reassociation_trace_segment: str | None = None
+    """
+    The reassociation trace segment, as it appears in the payment's 835
+    ERA, such as `TRN*1*REASSO456*1234567890~`. Absent for check payments.
+
+    In the ERA, the segment is in:
+
+    - **JSON:**
+      [`transactions[].paymentAndRemitReassociationDetails`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails)
+    - **X12 EDI:** `TRN` (Reassociation Trace Number)
+    """
+
+    payer: PaymentPayerSummary | None = None
+    """
+    The payer that sent the payment. Absent for check payments, and when
+    Stedi can't match the payment to a single payer.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_GET_PAYMENT_OUTPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["id"], self.id)
+        serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["amount"], self.amount)
+        serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["billingEntityId"], self.billing_entity_id)
+        serializer.write_struct(_SCHEMA_GET_PAYMENT_OUTPUT.members["transaction"], self.transaction)
+        if self.company_name is not None:
+            serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["companyName"], self.company_name)
+
+        if self.description is not None:
+            serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["description"], self.description)
+
+        serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["status"], self.status)
+        serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["transactionPurpose"], self.transaction_purpose)
+        if self.reassociation_trace_number is not None:
+            serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["reassociationTraceNumber"], self.reassociation_trace_number)
+
+        if self.reassociation_trace_segment is not None:
+            serializer.write_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["reassociationTraceSegment"], self.reassociation_trace_segment)
+
+        serializer.write_timestamp(_SCHEMA_GET_PAYMENT_OUTPUT.members["createdAt"], self.created_at)
+        serializer.write_timestamp(_SCHEMA_GET_PAYMENT_OUTPUT.members["updatedAt"], self.updated_at)
+        serializer.write_struct(_SCHEMA_GET_PAYMENT_OUTPUT.members["audit"], self.audit)
+        serializer.write_integer(_SCHEMA_GET_PAYMENT_OUTPUT.members["payoutCount"], self.payout_count)
+        if self.payer is not None:
+            serializer.write_struct(_SCHEMA_GET_PAYMENT_OUTPUT.members["payer"], self.payer)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["id"] = de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["id"])
+
+                case 1:
+                    kwargs["amount"] = de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["amount"])
+
+                case 2:
+                    kwargs["billing_entity_id"] = de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["billingEntityId"])
+
+                case 3:
+                    kwargs["transaction"] = _PaymentTransactionDeserializer().deserialize(de)
+
+                case 4:
+                    kwargs["company_name"] = de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["companyName"])
+
+                case 5:
+                    kwargs["description"] = de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["description"])
+
+                case 6:
+                    kwargs["status"] = PaymentStatus(de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["status"]))
+
+                case 7:
+                    kwargs["transaction_purpose"] = TransactionPurpose(de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["transactionPurpose"]))
+
+                case 8:
+                    kwargs["reassociation_trace_number"] = de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["reassociationTraceNumber"])
+
+                case 9:
+                    kwargs["reassociation_trace_segment"] = de.read_string(_SCHEMA_GET_PAYMENT_OUTPUT.members["reassociationTraceSegment"])
+
+                case 10:
+                    kwargs["created_at"] = de.read_timestamp(_SCHEMA_GET_PAYMENT_OUTPUT.members["createdAt"])
+
+                case 11:
+                    kwargs["updated_at"] = de.read_timestamp(_SCHEMA_GET_PAYMENT_OUTPUT.members["updatedAt"])
+
+                case 12:
+                    kwargs["audit"] = PaymentAudit.deserialize(de)
+
+                case 13:
+                    kwargs["payout_count"] = de.read_integer(_SCHEMA_GET_PAYMENT_OUTPUT.members["payoutCount"])
+
+                case 14:
+                    kwargs["payer"] = PaymentPayerSummary.deserialize(de)
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_GET_PAYMENT_OUTPUT, consumer=_consumer)
+        if "id" not in kwargs:
+            kwargs["id"] = ""
+        if "amount" not in kwargs:
+            kwargs["amount"] = ""
+        if "billing_entity_id" not in kwargs:
+            kwargs["billing_entity_id"] = ""
+        if "transaction" not in kwargs:
+            kwargs["transaction"] = PaymentTransactionUnknown(tag="")
+        if "status" not in kwargs:
+            kwargs["status"] = PaymentStatus._corrected("")
+        if "transaction_purpose" not in kwargs:
+            kwargs["transaction_purpose"] = TransactionPurpose._corrected("")
+        if "created_at" not in kwargs:
+            kwargs["created_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "updated_at" not in kwargs:
+            kwargs["updated_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "audit" not in kwargs:
+            kwargs["audit"] = PaymentAudit._smithy_default()
+        if "payout_count" not in kwargs:
+            kwargs["payout_count"] = 0
+        return kwargs
+
+GET_PAYMENT = APIOperation(
+        input = GetPaymentInput,
+        output = GetPaymentOutput,
+        schema = _SCHEMA_GET_PAYMENT,
+        input_schema = _SCHEMA_GET_PAYMENT_INPUT,
+        output_schema = _SCHEMA_GET_PAYMENT_OUTPUT,
+        error_registry = TypeRegistry({
+            ShapeID("com.stedi.smithy.model.errors#NotFoundException"): NotFoundException,
+ShapeID("smithy.framework#ValidationException"): ValidationException,
+        }),
+        effective_auth_schemes = [
+            ShapeID("smithy.api#httpApiKeyAuth"),
+ShapeID("smithy.api#httpBearerAuth"),
+        ],
+        error_schemas = [
+            _SCHEMA_NOT_FOUND_EXCEPTION,
+_SCHEMA_VALIDATION_EXCEPTION,
+        ]
+)
+
+@dataclass(kw_only=True)
+class GetPayoutInput:
+    """Input for GetPayout."""
+
+    payout_id: str | None = None
+    """
+    The unique identifier for the payout you want to retrieve, in the format
+    `pyt_` followed by a UUID. You can retrieve payout IDs with the [List
+    Payouts](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payouts)
+    endpoint.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_GET_PAYOUT_INPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.payout_id is not None:
+            serializer.write_string(_SCHEMA_GET_PAYOUT_INPUT.members["payoutId"], self.payout_id)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["payout_id"] = de.read_string(_SCHEMA_GET_PAYOUT_INPUT.members["payoutId"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_GET_PAYOUT_INPUT, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class PayoutAudit:
+    """
+    The date and time the payout reached each status. Each timestamp is
+    present only after the payout reaches that status.
+    """
+
+    pending_at: datetime
+    """
+    The date and time the payout moved to `PENDING` status. For example,
+    `2026-04-04T12:00:00Z`.
+    """
+
+    in_transit_at: datetime | None = None
+    """
+    The date and time the payout moved to `IN_TRANSIT` status. For example,
+    `2026-04-04T13:00:00Z`.
+    """
+
+    paid_out_at: datetime | None = None
+    """
+    The date and time the payout moved to `PAID_OUT` status. For example,
+    `2026-04-04T17:00:00Z`.
+    """
+
+    failed_at: datetime | None = None
+    """
+    The date and time the payout moved to `FAILED` status. For example,
+    `2026-04-07T14:20:00Z`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYOUT_AUDIT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_timestamp(_SCHEMA_PAYOUT_AUDIT.members["pendingAt"], self.pending_at)
+        if self.in_transit_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYOUT_AUDIT.members["inTransitAt"], self.in_transit_at)
+
+        if self.paid_out_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYOUT_AUDIT.members["paidOutAt"], self.paid_out_at)
+
+        if self.failed_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYOUT_AUDIT.members["failedAt"], self.failed_at)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["pending_at"] = de.read_timestamp(_SCHEMA_PAYOUT_AUDIT.members["pendingAt"])
+
+                case 1:
+                    kwargs["in_transit_at"] = de.read_timestamp(_SCHEMA_PAYOUT_AUDIT.members["inTransitAt"])
+
+                case 2:
+                    kwargs["paid_out_at"] = de.read_timestamp(_SCHEMA_PAYOUT_AUDIT.members["paidOutAt"])
+
+                case 3:
+                    kwargs["failed_at"] = de.read_timestamp(_SCHEMA_PAYOUT_AUDIT.members["failedAt"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYOUT_AUDIT, consumer=_consumer)
+        if "pending_at" not in kwargs:
+            kwargs["pending_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        return kwargs
+
+    @classmethod
+    def _smithy_default(cls) -> Self:
+        return cls(pending_at=datetime.fromtimestamp(0, tz=timezone.utc))
+
+class PayoutStatus(UnknownEnumMixin, StrEnum):
+    """
+    The payout's status. Can be:
+
+    - `PENDING`: Stedi submitted a request to transfer the funds to the
+      external bank account.
+    - `IN_TRANSIT`: Stedi's banking partner has begun transferring the
+      funds to the external bank account.
+    - `PAID_OUT`: The funds have been successfully transferred to the
+      external bank account.
+    - `FAILED`: The bank returned, rejected, or canceled the transfer. This
+      status can occur at any point in the payout lifecycle.
+    """
+    FAILED = "FAILED"
+    """
+    The bank returned, rejected, or canceled the transfer. This status can
+    occur at any point in the payout lifecycle.
+    """
+    IN_TRANSIT = "IN_TRANSIT"
+    """
+    Stedi's banking partner has begun transferring the funds to the
+    external bank account.
+    """
+    PAID_OUT = "PAID_OUT"
+    """
+    The funds have been successfully transferred to the external bank
+    account.
+    """
+    PENDING = "PENDING"
+    """
+    Stedi submitted a request to transfer the funds to the external bank
+    account.
+    """
+
+@dataclass(kw_only=True)
+class PayoutAchAcknowledgment:
+    """Details about the Federal Reserve's acknowledgment of the transfer."""
+
+    acknowledged_at: datetime | None = None
+    """
+    The date and time the Federal Reserve acknowledged the transfer. For
+    example, `2026-04-04T13:00:00Z`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYOUT_ACH_ACKNOWLEDGMENT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.acknowledged_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYOUT_ACH_ACKNOWLEDGMENT.members["acknowledgedAt"], self.acknowledged_at)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["acknowledged_at"] = de.read_timestamp(_SCHEMA_PAYOUT_ACH_ACKNOWLEDGMENT.members["acknowledgedAt"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYOUT_ACH_ACKNOWLEDGMENT, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class PayoutAchSettlement:
+    """Information about when and how the transfer settled."""
+
+    settled_at: datetime | None = None
+    """
+    The date and time the funds settled in the external bank account. For
+    example, `2026-04-04T17:00:00Z`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYOUT_ACH_SETTLEMENT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.settled_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYOUT_ACH_SETTLEMENT.members["settledAt"], self.settled_at)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["settled_at"] = de.read_timestamp(_SCHEMA_PAYOUT_ACH_SETTLEMENT.members["settledAt"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYOUT_ACH_SETTLEMENT, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class PayoutAchSubmission:
+    """Details about the transfer submission."""
+
+    effective_date: str | None = None
+    """The date the transfer is scheduled to settle. For example, `2026-04-04`."""
+
+    expected_funds_settlement_at: datetime | None = None
+    """
+    The date and time the transfer is expected to settle in the external
+    bank account. For example, `2026-04-04T17:00:00Z`.
+    """
+
+    expected_settlement_schedule: AchSettlementSchedule | None = None
+    """
+    When the transfer is expected to settle. Can be:
+
+    - `SAME_DAY`: The transfer is expected to settle the same day.
+    - `FUTURE_DATED`: The transfer is expected to settle on a future date.
+    """
+
+    submitted_at: datetime | None = None
+    """
+    The date and time Stedi's banking partner sent the transfer to FedACH,
+    the Federal Reserve's ACH network. For example, `2026-04-04T12:30:00Z`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYOUT_ACH_SUBMISSION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.effective_date is not None:
+            serializer.write_string(_SCHEMA_PAYOUT_ACH_SUBMISSION.members["effectiveDate"], self.effective_date)
+
+        if self.expected_funds_settlement_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYOUT_ACH_SUBMISSION.members["expectedFundsSettlementAt"], self.expected_funds_settlement_at)
+
+        if self.expected_settlement_schedule is not None:
+            serializer.write_string(_SCHEMA_PAYOUT_ACH_SUBMISSION.members["expectedSettlementSchedule"], self.expected_settlement_schedule)
+
+        if self.submitted_at is not None:
+            serializer.write_timestamp(_SCHEMA_PAYOUT_ACH_SUBMISSION.members["submittedAt"], self.submitted_at)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["effective_date"] = de.read_string(_SCHEMA_PAYOUT_ACH_SUBMISSION.members["effectiveDate"])
+
+                case 1:
+                    kwargs["expected_funds_settlement_at"] = de.read_timestamp(_SCHEMA_PAYOUT_ACH_SUBMISSION.members["expectedFundsSettlementAt"])
+
+                case 2:
+                    kwargs["expected_settlement_schedule"] = AchSettlementSchedule(de.read_string(_SCHEMA_PAYOUT_ACH_SUBMISSION.members["expectedSettlementSchedule"]))
+
+                case 3:
+                    kwargs["submitted_at"] = de.read_timestamp(_SCHEMA_PAYOUT_ACH_SUBMISSION.members["submittedAt"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYOUT_ACH_SUBMISSION, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class PayoutAchTransaction:
+    """
+    Details for the payout's Automated Clearing House (ACH) transfer. Stedi
+    adds `submission`, `acknowledgment`, and `settlement` as the transfer
+    progresses, so any of them can be absent.
+    """
+
+    acknowledgment: PayoutAchAcknowledgment | None = None
+    """
+    Details about the Federal Reserve's acknowledgment of the transfer.
+    Present only after the Federal Reserve acknowledges it.
+    """
+
+    settlement: PayoutAchSettlement | None = None
+    """
+    Details about when the transfer settled. Present only after the funds
+    settle.
+    """
+
+    submission: PayoutAchSubmission | None = None
+    """
+    Details about the transfer submission. Present only after Stedi's
+    banking partner submits the transfer.
+    """
+
+    trace_number: str | None = None
+    """
+    The payout's ACH trace number. Stedi's banking partner assigns it when
+    it submits the transfer, so it can be absent while the payout is
+    `PENDING`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYOUT_ACH_TRANSACTION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.acknowledgment is not None:
+            serializer.write_struct(_SCHEMA_PAYOUT_ACH_TRANSACTION.members["acknowledgment"], self.acknowledgment)
+
+        if self.settlement is not None:
+            serializer.write_struct(_SCHEMA_PAYOUT_ACH_TRANSACTION.members["settlement"], self.settlement)
+
+        if self.submission is not None:
+            serializer.write_struct(_SCHEMA_PAYOUT_ACH_TRANSACTION.members["submission"], self.submission)
+
+        if self.trace_number is not None:
+            serializer.write_string(_SCHEMA_PAYOUT_ACH_TRANSACTION.members["traceNumber"], self.trace_number)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["acknowledgment"] = PayoutAchAcknowledgment.deserialize(de)
+
+                case 1:
+                    kwargs["settlement"] = PayoutAchSettlement.deserialize(de)
+
+                case 2:
+                    kwargs["submission"] = PayoutAchSubmission.deserialize(de)
+
+                case 3:
+                    kwargs["trace_number"] = de.read_string(_SCHEMA_PAYOUT_ACH_TRANSACTION.members["traceNumber"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYOUT_ACH_TRANSACTION, consumer=_consumer)
+        return kwargs
+
+@dataclass
+class PayoutTransactionAch:
+    """Details for the payout's Automated Clearing House (ACH) transfer."""
+
+    value: PayoutAchTransaction
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYOUT_TRANSACTION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYOUT_TRANSACTION.members["ach"], self.value)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(value=PayoutAchTransaction.deserialize(deserializer))
+
+@dataclass
+class PayoutTransactionUnknown:
+    """
+    Represents an unknown variant.
+
+    If you receive this value, you will need to update your library to receive the
+    parsed value.
+
+    This value may not be deliberately sent.
+    """
+
+    tag: str
+
+    def serialize(self, serializer: ShapeSerializer):
+        raise SerializationError("Unknown union variants may not be serialized.")
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        raise SerializationError("Unknown union variants may not be serialized.")
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        raise NotImplementedError()
+
+PayoutTransaction = Union[PayoutTransactionAch | PayoutTransactionUnknown]
+"""Transaction details for this payout."""
+class _PayoutTransactionDeserializer:
+    _result: PayoutTransaction | None = None
+
+    def deserialize(self, deserializer: ShapeDeserializer) -> PayoutTransaction:
+        self._result = None
+        deserializer.read_struct(_SCHEMA_PAYOUT_TRANSACTION, self._consumer)
+
+        if self._result is None:
+            raise SerializationError("Unions must have exactly one value, but found none.")
+
+        return self._result
+
+    def _consumer(self, schema: Schema, de: ShapeDeserializer) -> None:
+        match schema.expect_member_index():
+            case 0:
+                self._set_result(PayoutTransactionAch.deserialize(de))
+
+            case _:
+                self._set_result(PayoutTransactionUnknown(tag=schema.expect_member_name()))
+
+    def _set_result(self, value: PayoutTransaction) -> None:
+        if self._result is not None:
+            raise SerializationError("Unions must have exactly one value, but found more than one.")
+        self._result = value
+
+@dataclass(kw_only=True)
+class GetPayoutOutput:
+    """The requested payout."""
+
+    id: str
+    """
+    The payout's identifier, in the format `pyt_` followed by a UUID. For
+    example, `pyt_db6675c5-7b07-4af9-8c68-a54a336d2911`.
+    """
+
+    amount: str
+    """The payout amount as a decimal string, such as `1042.75`."""
+
+    bank_account_id: str
+    """
+    The identifier of the Stedi Treasury account that disbursed the payout.
+
+    This property is for Stedi's internal use.
+    """
+
+    billing_entity_id: str
+    """The identifier of the billing entity that received the payout."""
+
+    external_bank_account_id: str
+    """The identifier of the external bank account that received the payout."""
+
+    status: PayoutStatus
+    """
+    The payout's status. Can be:
+
+    - `PENDING`: Stedi submitted a request to transfer the funds to the
+      external bank account.
+    - `IN_TRANSIT`: Stedi's banking partner has begun transferring the
+      funds to the external bank account.
+    - `PAID_OUT`: The funds have been successfully transferred to the
+      external bank account.
+    - `FAILED`: The bank returned, rejected, or canceled the transfer. This
+      status can occur at any point in the payout lifecycle.
+    """
+
+    transaction: PayoutTransaction
+    """Transaction details for this payout."""
+
+    created_at: datetime
+    """
+    The date and time Stedi created the payout record. For example,
+    `2026-04-04T12:00:00Z`.
+    """
+
+    updated_at: datetime
+    """
+    The date and time Stedi last updated the payout record. For example,
+    `2026-04-04T17:00:00Z`.
+    """
+
+    audit: PayoutAudit
+    """The date and time the payout reached each status."""
+
+    payment_count: int
+    """
+    The number of payments linked to this payout, across all payment
+    statuses. Use `ListPayments` with `payoutId` to retrieve them.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_GET_PAYOUT_OUTPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["id"], self.id)
+        serializer.write_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["amount"], self.amount)
+        serializer.write_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["bankAccountId"], self.bank_account_id)
+        serializer.write_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["billingEntityId"], self.billing_entity_id)
+        serializer.write_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["externalBankAccountId"], self.external_bank_account_id)
+        serializer.write_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["status"], self.status)
+        serializer.write_struct(_SCHEMA_GET_PAYOUT_OUTPUT.members["transaction"], self.transaction)
+        serializer.write_timestamp(_SCHEMA_GET_PAYOUT_OUTPUT.members["createdAt"], self.created_at)
+        serializer.write_timestamp(_SCHEMA_GET_PAYOUT_OUTPUT.members["updatedAt"], self.updated_at)
+        serializer.write_struct(_SCHEMA_GET_PAYOUT_OUTPUT.members["audit"], self.audit)
+        serializer.write_integer(_SCHEMA_GET_PAYOUT_OUTPUT.members["paymentCount"], self.payment_count)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["id"] = de.read_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["id"])
+
+                case 1:
+                    kwargs["amount"] = de.read_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["amount"])
+
+                case 2:
+                    kwargs["bank_account_id"] = de.read_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["bankAccountId"])
+
+                case 3:
+                    kwargs["billing_entity_id"] = de.read_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["billingEntityId"])
+
+                case 4:
+                    kwargs["external_bank_account_id"] = de.read_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["externalBankAccountId"])
+
+                case 5:
+                    kwargs["status"] = PayoutStatus(de.read_string(_SCHEMA_GET_PAYOUT_OUTPUT.members["status"]))
+
+                case 6:
+                    kwargs["transaction"] = _PayoutTransactionDeserializer().deserialize(de)
+
+                case 7:
+                    kwargs["created_at"] = de.read_timestamp(_SCHEMA_GET_PAYOUT_OUTPUT.members["createdAt"])
+
+                case 8:
+                    kwargs["updated_at"] = de.read_timestamp(_SCHEMA_GET_PAYOUT_OUTPUT.members["updatedAt"])
+
+                case 9:
+                    kwargs["audit"] = PayoutAudit.deserialize(de)
+
+                case 10:
+                    kwargs["payment_count"] = de.read_integer(_SCHEMA_GET_PAYOUT_OUTPUT.members["paymentCount"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_GET_PAYOUT_OUTPUT, consumer=_consumer)
+        if "id" not in kwargs:
+            kwargs["id"] = ""
+        if "amount" not in kwargs:
+            kwargs["amount"] = ""
+        if "bank_account_id" not in kwargs:
+            kwargs["bank_account_id"] = ""
+        if "billing_entity_id" not in kwargs:
+            kwargs["billing_entity_id"] = ""
+        if "external_bank_account_id" not in kwargs:
+            kwargs["external_bank_account_id"] = ""
+        if "status" not in kwargs:
+            kwargs["status"] = PayoutStatus._corrected("")
+        if "transaction" not in kwargs:
+            kwargs["transaction"] = PayoutTransactionUnknown(tag="")
+        if "created_at" not in kwargs:
+            kwargs["created_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "updated_at" not in kwargs:
+            kwargs["updated_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "audit" not in kwargs:
+            kwargs["audit"] = PayoutAudit._smithy_default()
+        if "payment_count" not in kwargs:
+            kwargs["payment_count"] = 0
+        return kwargs
+
+GET_PAYOUT = APIOperation(
+        input = GetPayoutInput,
+        output = GetPayoutOutput,
+        schema = _SCHEMA_GET_PAYOUT,
+        input_schema = _SCHEMA_GET_PAYOUT_INPUT,
+        output_schema = _SCHEMA_GET_PAYOUT_OUTPUT,
+        error_registry = TypeRegistry({
+            ShapeID("com.stedi.smithy.model.errors#NotFoundException"): NotFoundException,
+ShapeID("smithy.framework#ValidationException"): ValidationException,
+        }),
+        effective_auth_schemes = [
+            ShapeID("smithy.api#httpApiKeyAuth"),
+ShapeID("smithy.api#httpBearerAuth"),
+        ],
+        error_schemas = [
+            _SCHEMA_NOT_FOUND_EXCEPTION,
+_SCHEMA_VALIDATION_EXCEPTION,
+        ]
+)
+
+@dataclass(kw_only=True)
+class ListPaymentsInput:
+    """Input for ListPayments."""
+
+    page_size: int = 100
+    """
+    The maximum number of elements to return in a page. If not specified,
+    the default is 100.
+    """
+
+    page_token: str | None = None
+    """
+    The `nextPageToken` value from a previous response. You can use this to
+    get the next page of results. If not set, Stedi returns the first page
+    of results.
+    """
+
+    billing_entity_id: str | None = None
+    """
+    Filter for payments associated with a specific billing entity.
+
+    The billing entity ID is returned in the `id` property of the [Search
+    Billing
+    Entities](https://www.stedi.com/docs/healthcare/api-reference/post-treasury-search-billing-entities#response.items)
+    and [Retrieve Billing
+    Entity](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-billing-entity#response.id)
+    responses.
+
+    For example, `?billingEntityId=bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53`
+    returns payments that this billing entity received.
+    """
+
+    payout_id: str | None = None
+    """
+    Filter for payments included in a specific payout.
+
+    The payout ID is returned in the `id` property of the [List
+    Payouts](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payouts#response.items)
+    and [Retrieve
+    Payout](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-payout#response.id)
+    responses. Use this filter to find the payments included in a deposit to
+    your external bank account.
+
+    For example, `?payoutId=pyt_db6675c5-7b07-4af9-8c68-a54a336d2911`
+    returns the payments included in this payout.
+    """
+
+    check_deposit_id: str | None = None
+    """
+    Filter for payments from a specific check deposit.
+
+    For example, `?checkDepositId=chk_7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d`
+    returns the payments from this check deposit.
+    """
+
+    check_number: str | None = None
+    """
+    Filter for check payments with a specific check number.
+
+    For example, `?checkNumber=10482` returns check payments with the check
+    number `10482`.
+    """
+
+    status: PaymentStatus | None = None
+    """
+    Filter for payments with a specific status. Can be:
+
+    - `PENDING`: Your Stedi Treasury account received the inbound ACH
+      transfer or check deposit and is waiting for the funds to settle.
+    - `SETTLED`: Your Stedi Treasury account received the inbound transfer
+      or check deposit, and the funds are available.
+    - `FAILED`: The bank returned, rejected, or canceled the transfer.
+
+    For example, `?status=PENDING` returns payments whose funds haven't
+    settled yet.
+    """
+
+    ach_trace_number: str | None = None
+    """
+    Filter for payments with a specific Automated Clearing House (ACH) trace
+    number. The trace number must be exactly 15 digits.
+
+    For example, `?achTraceNumber=021000021234567` returns the payment with
+    this trace number.
+    """
+
+    reassociation_trace_number: str | None = None
+    """
+    Filter for payments with a specific reassociation trace number.
+
+    The reassociation trace number matches the trace number in the
+    payment's 835 Electronic Remittance Advice (ERA):
+
+    - **JSON:**
+      [`transactions[].paymentAndRemitReassociationDetails.checkOrEFTTraceNumber`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails.checkOrEFTTraceNumber)
+    - **X12 EDI:** `TRN02` (Check or EFT Trace Number)
+
+    For example, `?reassociationTraceNumber=REASSO456` returns the payment
+    for the ERA with the trace number `REASSO456`.
+    """
+
+    transaction_purpose: TransactionPurpose | None = None
+    """
+    Filter for payments with a specific transaction purpose.
+
+    If you don't include this parameter, the results don't include
+    `VERIFICATION` transactions, which are small deposits that payers send
+    to verify a bank account.
+
+    For example, `?transactionPurpose=VERIFICATION` returns only
+    verification transactions.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_LIST_PAYMENTS_INPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.page_size is not None:
+            serializer.write_integer(_SCHEMA_LIST_PAYMENTS_INPUT.members["pageSize"], self.page_size)
+
+        if self.page_token is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["pageToken"], self.page_token)
+
+        if self.billing_entity_id is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["billingEntityId"], self.billing_entity_id)
+
+        if self.payout_id is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["payoutId"], self.payout_id)
+
+        if self.check_deposit_id is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["checkDepositId"], self.check_deposit_id)
+
+        if self.check_number is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["checkNumber"], self.check_number)
+
+        if self.status is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["status"], self.status)
+
+        if self.ach_trace_number is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["achTraceNumber"], self.ach_trace_number)
+
+        if self.reassociation_trace_number is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["reassociationTraceNumber"], self.reassociation_trace_number)
+
+        if self.transaction_purpose is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["transactionPurpose"], self.transaction_purpose)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["page_size"] = de.read_integer(_SCHEMA_LIST_PAYMENTS_INPUT.members["pageSize"])
+
+                case 1:
+                    kwargs["page_token"] = de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["pageToken"])
+
+                case 2:
+                    kwargs["billing_entity_id"] = de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["billingEntityId"])
+
+                case 3:
+                    kwargs["payout_id"] = de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["payoutId"])
+
+                case 4:
+                    kwargs["check_deposit_id"] = de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["checkDepositId"])
+
+                case 5:
+                    kwargs["check_number"] = de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["checkNumber"])
+
+                case 6:
+                    kwargs["status"] = PaymentStatus(de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["status"]))
+
+                case 7:
+                    kwargs["ach_trace_number"] = de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["achTraceNumber"])
+
+                case 8:
+                    kwargs["reassociation_trace_number"] = de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["reassociationTraceNumber"])
+
+                case 9:
+                    kwargs["transaction_purpose"] = TransactionPurpose(de.read_string(_SCHEMA_LIST_PAYMENTS_INPUT.members["transactionPurpose"]))
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_LIST_PAYMENTS_INPUT, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class Payment:
+    """A payment."""
+
+    id: str
+    """
+    The payment's identifier, in the format `pay_` followed by a UUID. For
+    example, `pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f`.
+    """
+
+    amount: str
+    """The payment amount as a decimal string, such as `1250.00`."""
+
+    billing_entity_id: str
+    """The identifier of the billing entity that received this payment."""
+
+    transaction: PaymentTransaction
+    """
+    Transaction details for this payment. Contains exactly one of the
+    following:
+
+    - `ach`: Details for an Electronic Funds Transfer (EFT), which payers
+      send through the Automated Clearing House (ACH) network.
+    - `check`: Details for a check deposit.
+    """
+
+    status: PaymentStatus
+    """
+    The payment's status. Can be:
+
+    - `PENDING`: Your Stedi Treasury account received the inbound ACH
+      transfer or check deposit and is waiting for the funds to settle.
+    - `SETTLED`: Your Stedi Treasury account received the inbound transfer
+      or check deposit, and the funds are available.
+    - `FAILED`: The bank returned, rejected, or canceled the transfer. This
+      status can occur at any point in the payment lifecycle.
+    """
+
+    transaction_purpose: TransactionPurpose
+    """
+    Whether the transaction is a payment (`PAYMENT`) or a bank verification
+    transaction (`VERIFICATION`).
+    """
+
+    created_at: datetime
+    """
+    The date and time Stedi created the payment record. For example,
+    `2026-04-04T12:00:00Z`.
+    """
+
+    updated_at: datetime
+    """
+    The date and time Stedi last updated the payment record. For example,
+    `2026-04-04T14:30:00Z`.
+    """
+
+    audit: PaymentAudit
+    """The date and time the payment reached each status."""
+
+    payout_count: int
+    """
+    The number of payouts linked to this payment, across all payout
+    statuses. Use `ListPayouts` with `paymentId` to retrieve them. Payments
+    that haven't settled and `VERIFICATION` payments have `0`. This is `0`
+    until the payment's payout is created, so a `SETTLED` payment can
+    briefly have `0`.
+    """
+
+    company_name: str | None = None
+    """The name of the company that sent the payment, when available."""
+
+    description: str | None = None
+    """The payment description, such as `HCCLAIMPMT`, when available."""
+
+    reassociation_trace_number: str | None = None
+    """
+    The reassociation trace number. It matches the trace number in the
+    payment's 835 Electronic Remittance Advice (ERA), so you can use it to
+    match the payment to its ERA. For check payments, this is the check
+    number.
+
+    In the ERA, the trace number is in:
+
+    - **JSON:**
+      [`transactions[].paymentAndRemitReassociationDetails.checkOrEFTTraceNumber`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails.checkOrEFTTraceNumber)
+    - **X12 EDI:** `TRN02` (Check or EFT Trace Number)
+    """
+
+    reassociation_trace_segment: str | None = None
+    """
+    The reassociation trace segment, as it appears in the payment's 835
+    ERA, such as `TRN*1*REASSO456*1234567890~`. Absent for check payments.
+
+    In the ERA, the segment is in:
+
+    - **JSON:**
+      [`transactions[].paymentAndRemitReassociationDetails`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails)
+    - **X12 EDI:** `TRN` (Reassociation Trace Number)
+    """
+
+    payer: PaymentPayerSummary | None = None
+    """
+    The payer that sent the payment. Absent for check payments, and when
+    Stedi can't match the payment to a single payer.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYMENT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_PAYMENT.members["id"], self.id)
+        serializer.write_string(_SCHEMA_PAYMENT.members["amount"], self.amount)
+        serializer.write_string(_SCHEMA_PAYMENT.members["billingEntityId"], self.billing_entity_id)
+        serializer.write_struct(_SCHEMA_PAYMENT.members["transaction"], self.transaction)
+        if self.company_name is not None:
+            serializer.write_string(_SCHEMA_PAYMENT.members["companyName"], self.company_name)
+
+        if self.description is not None:
+            serializer.write_string(_SCHEMA_PAYMENT.members["description"], self.description)
+
+        serializer.write_string(_SCHEMA_PAYMENT.members["status"], self.status)
+        serializer.write_string(_SCHEMA_PAYMENT.members["transactionPurpose"], self.transaction_purpose)
+        if self.reassociation_trace_number is not None:
+            serializer.write_string(_SCHEMA_PAYMENT.members["reassociationTraceNumber"], self.reassociation_trace_number)
+
+        if self.reassociation_trace_segment is not None:
+            serializer.write_string(_SCHEMA_PAYMENT.members["reassociationTraceSegment"], self.reassociation_trace_segment)
+
+        serializer.write_timestamp(_SCHEMA_PAYMENT.members["createdAt"], self.created_at)
+        serializer.write_timestamp(_SCHEMA_PAYMENT.members["updatedAt"], self.updated_at)
+        serializer.write_struct(_SCHEMA_PAYMENT.members["audit"], self.audit)
+        serializer.write_integer(_SCHEMA_PAYMENT.members["payoutCount"], self.payout_count)
+        if self.payer is not None:
+            serializer.write_struct(_SCHEMA_PAYMENT.members["payer"], self.payer)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["id"] = de.read_string(_SCHEMA_PAYMENT.members["id"])
+
+                case 1:
+                    kwargs["amount"] = de.read_string(_SCHEMA_PAYMENT.members["amount"])
+
+                case 2:
+                    kwargs["billing_entity_id"] = de.read_string(_SCHEMA_PAYMENT.members["billingEntityId"])
+
+                case 3:
+                    kwargs["transaction"] = _PaymentTransactionDeserializer().deserialize(de)
+
+                case 4:
+                    kwargs["company_name"] = de.read_string(_SCHEMA_PAYMENT.members["companyName"])
+
+                case 5:
+                    kwargs["description"] = de.read_string(_SCHEMA_PAYMENT.members["description"])
+
+                case 6:
+                    kwargs["status"] = PaymentStatus(de.read_string(_SCHEMA_PAYMENT.members["status"]))
+
+                case 7:
+                    kwargs["transaction_purpose"] = TransactionPurpose(de.read_string(_SCHEMA_PAYMENT.members["transactionPurpose"]))
+
+                case 8:
+                    kwargs["reassociation_trace_number"] = de.read_string(_SCHEMA_PAYMENT.members["reassociationTraceNumber"])
+
+                case 9:
+                    kwargs["reassociation_trace_segment"] = de.read_string(_SCHEMA_PAYMENT.members["reassociationTraceSegment"])
+
+                case 10:
+                    kwargs["created_at"] = de.read_timestamp(_SCHEMA_PAYMENT.members["createdAt"])
+
+                case 11:
+                    kwargs["updated_at"] = de.read_timestamp(_SCHEMA_PAYMENT.members["updatedAt"])
+
+                case 12:
+                    kwargs["audit"] = PaymentAudit.deserialize(de)
+
+                case 13:
+                    kwargs["payout_count"] = de.read_integer(_SCHEMA_PAYMENT.members["payoutCount"])
+
+                case 14:
+                    kwargs["payer"] = PaymentPayerSummary.deserialize(de)
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYMENT, consumer=_consumer)
+        if "id" not in kwargs:
+            kwargs["id"] = ""
+        if "amount" not in kwargs:
+            kwargs["amount"] = ""
+        if "billing_entity_id" not in kwargs:
+            kwargs["billing_entity_id"] = ""
+        if "transaction" not in kwargs:
+            kwargs["transaction"] = PaymentTransactionUnknown(tag="")
+        if "status" not in kwargs:
+            kwargs["status"] = PaymentStatus._corrected("")
+        if "transaction_purpose" not in kwargs:
+            kwargs["transaction_purpose"] = TransactionPurpose._corrected("")
+        if "created_at" not in kwargs:
+            kwargs["created_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "updated_at" not in kwargs:
+            kwargs["updated_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "audit" not in kwargs:
+            kwargs["audit"] = PaymentAudit._smithy_default()
+        if "payout_count" not in kwargs:
+            kwargs["payout_count"] = 0
+        return kwargs
+
+def _serialize_payments(serializer: ShapeSerializer, schema: Schema, value: list[Payment]) -> None:
+    member_schema = schema.members["member"]
+    with serializer.begin_list(schema, len(value)) as ls:
+        for e in value:
+            ls.write_struct(member_schema, e)
+
+def _deserialize_payments(deserializer: ShapeDeserializer, schema: Schema) -> list[Payment]:
+    result: list[Payment] = []
+    def _read_value(d: ShapeDeserializer):
+        if d.is_null():
+            d.read_null()
+
+        else:
+            result.append(Payment.deserialize(d))
+    deserializer.read_list(schema, _read_value)
+    return result
+
+@dataclass(kw_only=True)
+class ListPaymentsOutput:
+    """
+    Output containing a paginated list of payments, newest first by creation
+    date.
+    """
+
+    items: list[Payment]
+    """The payments matching the filter criteria."""
+
+    next_page_token: str | None = None
+    """
+    Token that you can supply in subsequent requests to retrieve the next
+    page of results. If not returned, there are no more results.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_LIST_PAYMENTS_OUTPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.next_page_token is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYMENTS_OUTPUT.members["nextPageToken"], self.next_page_token)
+
+        _serialize_payments(serializer, _SCHEMA_LIST_PAYMENTS_OUTPUT.members["items"], self.items)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["next_page_token"] = de.read_string(_SCHEMA_LIST_PAYMENTS_OUTPUT.members["nextPageToken"])
+
+                case 1:
+                    kwargs["items"] = _deserialize_payments(de, _SCHEMA_LIST_PAYMENTS_OUTPUT.members["items"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_LIST_PAYMENTS_OUTPUT, consumer=_consumer)
+        if "items" not in kwargs:
+            kwargs["items"] = []
+        return kwargs
+
+LIST_PAYMENTS = APIOperation(
+        input = ListPaymentsInput,
+        output = ListPaymentsOutput,
+        schema = _SCHEMA_LIST_PAYMENTS,
+        input_schema = _SCHEMA_LIST_PAYMENTS_INPUT,
+        output_schema = _SCHEMA_LIST_PAYMENTS_OUTPUT,
+        error_registry = TypeRegistry({
+            ShapeID("smithy.framework#ValidationException"): ValidationException,
+        }),
+        effective_auth_schemes = [
+            ShapeID("smithy.api#httpApiKeyAuth"),
+ShapeID("smithy.api#httpBearerAuth"),
+        ],
+        error_schemas = [
+            _SCHEMA_VALIDATION_EXCEPTION,
+        ]
+)
+
+@dataclass(kw_only=True)
+class ListPayoutsInput:
+    """Input for ListPayouts."""
+
+    page_size: int = 100
+    """
+    The maximum number of elements to return in a page. If not specified,
+    the default is 100.
+    """
+
+    page_token: str | None = None
+    """
+    The `nextPageToken` value from a previous response. You can use this to
+    get the next page of results. If not set, Stedi returns the first page
+    of results.
+    """
+
+    billing_entity_id: str | None = None
+    """
+    Filter for payouts associated with a specific billing entity.
+
+    The billing entity ID is returned in the `id` property of the [Search
+    Billing
+    Entities](https://www.stedi.com/docs/healthcare/api-reference/post-treasury-search-billing-entities#response.items)
+    and [Retrieve Billing
+    Entity](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-billing-entity#response.id)
+    responses.
+
+    For example, `?billingEntityId=bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53`
+    returns payouts for this billing entity.
+    """
+
+    external_bank_account_id: str | None = None
+    """
+    Filter for payouts sent to a specific external bank account.
+
+    The external bank account ID is returned in the `externalBankAccountId`
+    property of each payout.
+
+    For example,
+    `?externalBankAccountId=eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c`
+    returns payouts sent to this external bank account.
+    """
+
+    payment_id: str | None = None
+    """
+    Filter for payouts that include a specific payment.
+
+    The payment ID is returned in the `id` property of the [List
+    Payments](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payments#response.items)
+    and [Retrieve
+    Payment](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-payment#response.id)
+    responses. Use this filter to find the payouts that sent a payment's
+    funds to your external bank account.
+
+    For example, `?paymentId=pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f`
+    returns the payouts that include this payment.
+    """
+
+    status: PayoutStatus | None = None
+    """
+    Filter for payouts with a specific status. Can be:
+
+    - `PENDING`: Stedi submitted a request to transfer the funds to the
+      external bank account.
+    - `IN_TRANSIT`: Stedi's banking partner has begun transferring the
+      funds to the external bank account.
+    - `PAID_OUT`: The funds have been successfully transferred to the
+      external bank account.
+    - `FAILED`: The bank returned, rejected, or canceled the transfer.
+
+    For example, `?status=IN_TRANSIT` returns payouts that Stedi's banking
+    partner has begun transferring to the external bank account.
+    """
+
+    ach_trace_number: str | None = None
+    """
+    Filter for payouts with a specific Automated Clearing House (ACH) trace
+    number. The trace number must be exactly 15 digits.
+
+    Stedi's banking partner assigns the trace number when it submits the
+    transfer.
+
+    For example, `?achTraceNumber=021000021234568` returns the payout with
+    this trace number.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_LIST_PAYOUTS_INPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.page_size is not None:
+            serializer.write_integer(_SCHEMA_LIST_PAYOUTS_INPUT.members["pageSize"], self.page_size)
+
+        if self.page_token is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["pageToken"], self.page_token)
+
+        if self.billing_entity_id is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["billingEntityId"], self.billing_entity_id)
+
+        if self.external_bank_account_id is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["externalBankAccountId"], self.external_bank_account_id)
+
+        if self.payment_id is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["paymentId"], self.payment_id)
+
+        if self.status is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["status"], self.status)
+
+        if self.ach_trace_number is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["achTraceNumber"], self.ach_trace_number)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["page_size"] = de.read_integer(_SCHEMA_LIST_PAYOUTS_INPUT.members["pageSize"])
+
+                case 1:
+                    kwargs["page_token"] = de.read_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["pageToken"])
+
+                case 2:
+                    kwargs["billing_entity_id"] = de.read_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["billingEntityId"])
+
+                case 3:
+                    kwargs["external_bank_account_id"] = de.read_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["externalBankAccountId"])
+
+                case 4:
+                    kwargs["payment_id"] = de.read_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["paymentId"])
+
+                case 5:
+                    kwargs["status"] = PayoutStatus(de.read_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["status"]))
+
+                case 6:
+                    kwargs["ach_trace_number"] = de.read_string(_SCHEMA_LIST_PAYOUTS_INPUT.members["achTraceNumber"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_LIST_PAYOUTS_INPUT, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class Payout:
+    """
+    An outbound ACH direct deposit to the external bank account configured
+    for a billing entity.
+    """
+
+    id: str
+    """
+    The payout's identifier, in the format `pyt_` followed by a UUID. For
+    example, `pyt_db6675c5-7b07-4af9-8c68-a54a336d2911`.
+    """
+
+    amount: str
+    """The payout amount as a decimal string, such as `1042.75`."""
+
+    bank_account_id: str
+    """
+    The identifier of the Stedi Treasury account that disbursed the payout.
+
+    This property is for Stedi's internal use.
+    """
+
+    billing_entity_id: str
+    """The identifier of the billing entity that received the payout."""
+
+    external_bank_account_id: str
+    """The identifier of the external bank account that received the payout."""
+
+    status: PayoutStatus
+    """
+    The payout's status. Can be:
+
+    - `PENDING`: Stedi submitted a request to transfer the funds to the
+      external bank account.
+    - `IN_TRANSIT`: Stedi's banking partner has begun transferring the
+      funds to the external bank account.
+    - `PAID_OUT`: The funds have been successfully transferred to the
+      external bank account.
+    - `FAILED`: The bank returned, rejected, or canceled the transfer. This
+      status can occur at any point in the payout lifecycle.
+    """
+
+    transaction: PayoutTransaction
+    """Transaction details for this payout."""
+
+    created_at: datetime
+    """
+    The date and time Stedi created the payout record. For example,
+    `2026-04-04T12:00:00Z`.
+    """
+
+    updated_at: datetime
+    """
+    The date and time Stedi last updated the payout record. For example,
+    `2026-04-04T17:00:00Z`.
+    """
+
+    audit: PayoutAudit
+    """The date and time the payout reached each status."""
+
+    payment_count: int
+    """
+    The number of payments linked to this payout, across all payment
+    statuses. Use `ListPayments` with `payoutId` to retrieve them.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_PAYOUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_PAYOUT.members["id"], self.id)
+        serializer.write_string(_SCHEMA_PAYOUT.members["amount"], self.amount)
+        serializer.write_string(_SCHEMA_PAYOUT.members["bankAccountId"], self.bank_account_id)
+        serializer.write_string(_SCHEMA_PAYOUT.members["billingEntityId"], self.billing_entity_id)
+        serializer.write_string(_SCHEMA_PAYOUT.members["externalBankAccountId"], self.external_bank_account_id)
+        serializer.write_string(_SCHEMA_PAYOUT.members["status"], self.status)
+        serializer.write_struct(_SCHEMA_PAYOUT.members["transaction"], self.transaction)
+        serializer.write_timestamp(_SCHEMA_PAYOUT.members["createdAt"], self.created_at)
+        serializer.write_timestamp(_SCHEMA_PAYOUT.members["updatedAt"], self.updated_at)
+        serializer.write_struct(_SCHEMA_PAYOUT.members["audit"], self.audit)
+        serializer.write_integer(_SCHEMA_PAYOUT.members["paymentCount"], self.payment_count)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["id"] = de.read_string(_SCHEMA_PAYOUT.members["id"])
+
+                case 1:
+                    kwargs["amount"] = de.read_string(_SCHEMA_PAYOUT.members["amount"])
+
+                case 2:
+                    kwargs["bank_account_id"] = de.read_string(_SCHEMA_PAYOUT.members["bankAccountId"])
+
+                case 3:
+                    kwargs["billing_entity_id"] = de.read_string(_SCHEMA_PAYOUT.members["billingEntityId"])
+
+                case 4:
+                    kwargs["external_bank_account_id"] = de.read_string(_SCHEMA_PAYOUT.members["externalBankAccountId"])
+
+                case 5:
+                    kwargs["status"] = PayoutStatus(de.read_string(_SCHEMA_PAYOUT.members["status"]))
+
+                case 6:
+                    kwargs["transaction"] = _PayoutTransactionDeserializer().deserialize(de)
+
+                case 7:
+                    kwargs["created_at"] = de.read_timestamp(_SCHEMA_PAYOUT.members["createdAt"])
+
+                case 8:
+                    kwargs["updated_at"] = de.read_timestamp(_SCHEMA_PAYOUT.members["updatedAt"])
+
+                case 9:
+                    kwargs["audit"] = PayoutAudit.deserialize(de)
+
+                case 10:
+                    kwargs["payment_count"] = de.read_integer(_SCHEMA_PAYOUT.members["paymentCount"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_PAYOUT, consumer=_consumer)
+        if "id" not in kwargs:
+            kwargs["id"] = ""
+        if "amount" not in kwargs:
+            kwargs["amount"] = ""
+        if "bank_account_id" not in kwargs:
+            kwargs["bank_account_id"] = ""
+        if "billing_entity_id" not in kwargs:
+            kwargs["billing_entity_id"] = ""
+        if "external_bank_account_id" not in kwargs:
+            kwargs["external_bank_account_id"] = ""
+        if "status" not in kwargs:
+            kwargs["status"] = PayoutStatus._corrected("")
+        if "transaction" not in kwargs:
+            kwargs["transaction"] = PayoutTransactionUnknown(tag="")
+        if "created_at" not in kwargs:
+            kwargs["created_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "updated_at" not in kwargs:
+            kwargs["updated_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "audit" not in kwargs:
+            kwargs["audit"] = PayoutAudit._smithy_default()
+        if "payment_count" not in kwargs:
+            kwargs["payment_count"] = 0
+        return kwargs
+
+def _serialize_payouts(serializer: ShapeSerializer, schema: Schema, value: list[Payout]) -> None:
+    member_schema = schema.members["member"]
+    with serializer.begin_list(schema, len(value)) as ls:
+        for e in value:
+            ls.write_struct(member_schema, e)
+
+def _deserialize_payouts(deserializer: ShapeDeserializer, schema: Schema) -> list[Payout]:
+    result: list[Payout] = []
+    def _read_value(d: ShapeDeserializer):
+        if d.is_null():
+            d.read_null()
+
+        else:
+            result.append(Payout.deserialize(d))
+    deserializer.read_list(schema, _read_value)
+    return result
+
+@dataclass(kw_only=True)
+class ListPayoutsOutput:
+    """
+    Output containing a paginated list of payouts, newest first by creation
+    date.
+    """
+
+    items: list[Payout]
+    """The payouts matching the filter criteria."""
+
+    next_page_token: str | None = None
+    """
+    Token that you can supply in subsequent requests to retrieve the next
+    page of results. If not returned, there are no more results.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_LIST_PAYOUTS_OUTPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.next_page_token is not None:
+            serializer.write_string(_SCHEMA_LIST_PAYOUTS_OUTPUT.members["nextPageToken"], self.next_page_token)
+
+        _serialize_payouts(serializer, _SCHEMA_LIST_PAYOUTS_OUTPUT.members["items"], self.items)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["next_page_token"] = de.read_string(_SCHEMA_LIST_PAYOUTS_OUTPUT.members["nextPageToken"])
+
+                case 1:
+                    kwargs["items"] = _deserialize_payouts(de, _SCHEMA_LIST_PAYOUTS_OUTPUT.members["items"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_LIST_PAYOUTS_OUTPUT, consumer=_consumer)
+        if "items" not in kwargs:
+            kwargs["items"] = []
+        return kwargs
+
+LIST_PAYOUTS = APIOperation(
+        input = ListPayoutsInput,
+        output = ListPayoutsOutput,
+        schema = _SCHEMA_LIST_PAYOUTS,
+        input_schema = _SCHEMA_LIST_PAYOUTS_INPUT,
+        output_schema = _SCHEMA_LIST_PAYOUTS_OUTPUT,
+        error_registry = TypeRegistry({
+            ShapeID("smithy.framework#ValidationException"): ValidationException,
+        }),
+        effective_auth_schemes = [
+            ShapeID("smithy.api#httpApiKeyAuth"),
+ShapeID("smithy.api#httpBearerAuth"),
+        ],
+        error_schemas = [
+            _SCHEMA_VALIDATION_EXCEPTION,
+        ]
+)
+
+@dataclass(kw_only=True)
+class SearchBillingEntitiesInput:
+    """Input for SearchBillingEntities."""
+
+    page_token: str | None = None
+    """
+    The `nextPageToken` value from a previous response. You can use this to
+    get the next page of results. If not set, Stedi returns the first page
+    of results. Include the same `taxId` that you sent in the request that
+    returned the token.
+    """
+
+    page_size: int = 100
+    """
+    The maximum number of elements to return in a page. If not specified,
+    the default is 100.
+    """
+
+    tax_id: str | None = field(repr=False, default=None)
+    """
+    Filter for billing entities with a specific tax ID: an Employer
+    Identification Number (EIN) or a sole proprietor's full Social Security
+    Number (SSN). The tax ID must be exactly 9 digits, without dashes. You
+    send it in the request body, so it doesn't appear in the URL.
+
+    If you don't include it, Stedi returns every billing entity in your
+    account.
+
+    For example, `{"taxId": "123456789"}` returns billing entities with the
+    tax ID `123456789`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_SEARCH_BILLING_ENTITIES_INPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.page_token is not None:
+            serializer.write_string(_SCHEMA_SEARCH_BILLING_ENTITIES_INPUT.members["pageToken"], self.page_token)
+
+        if self.page_size is not None:
+            serializer.write_integer(_SCHEMA_SEARCH_BILLING_ENTITIES_INPUT.members["pageSize"], self.page_size)
+
+        if self.tax_id is not None:
+            serializer.write_string(_SCHEMA_SEARCH_BILLING_ENTITIES_INPUT.members["taxId"], self.tax_id)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["page_token"] = de.read_string(_SCHEMA_SEARCH_BILLING_ENTITIES_INPUT.members["pageToken"])
+
+                case 1:
+                    kwargs["page_size"] = de.read_integer(_SCHEMA_SEARCH_BILLING_ENTITIES_INPUT.members["pageSize"])
+
+                case 2:
+                    kwargs["tax_id"] = de.read_string(_SCHEMA_SEARCH_BILLING_ENTITIES_INPUT.members["taxId"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_SEARCH_BILLING_ENTITIES_INPUT, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
+class BillingEntitySummary:
+    """Summary representation of a billing entity."""
+
+    id: str
+    """
+    The billing entity's identifier, in the format `bil_` followed by a
+    UUID. For example, `bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53`.
+    """
+
+    structure: EntityStructure
+    """
+    The entity's legal name, and whether it's an organization or a sole
+    proprietor. Contains exactly one of the following:
+
+    - `organization`: A business registered as a separate legal entity, such
+      as an LLC, corporation, or partnership. Contains the organization's
+      legal name.
+    - `soleProprietor`: An individual who owns and runs a business that
+      isn't registered as an LLC, corporation, or partnership. Contains the
+      individual's first and last name.
+    """
+
+    created_at: datetime
+    """
+    The date and time Stedi created the billing entity. For example,
+    `2026-03-01T10:00:00Z`.
+    """
+
+    updated_at: datetime
+    """
+    The date and time Stedi last updated the billing entity. For example,
+    `2026-03-01T10:00:00Z`.
+    """
+
+    capabilities: list[BillingEntityCapability]
+    """
+    Whether the billing entity can receive payments and payouts. Contains
+    `PAYMENT` once Stedi approves the entity's onboarding, and `PAYOUT`
+    once the entity has an active linked external bank account.
+    """
+
+    tax_id: BillingEntityTaxId
+    """
+    The entity's US tax identifier. Contains exactly one of the following:
+
+    - `ein`: An Employer Identification Number (EIN), as 9 digits without
+      dashes. Organizations provide an EIN when they apply for Stedi
+      Treasury.
+    - `ssn`: The sole proprietor's Social Security Number (SSN), with all
+      but the last 4 digits masked, such as `*****4321`. Sole proprietors
+      provide their SSN when they apply. To find a billing entity by its
+      full SSN, use the `taxId` filter on `SearchBillingEntities`.
+    """
+
+    tax_entity_id: str | None = None
+    """The tax entity identifier from the Providers service."""
+
+    dba_name: str | None = None
+    """
+    The entity's doing business as (DBA) name, if it operates under a name
+    other than its legal name.
+    """
+
+    onboarding_attempt_id: str | None = None
+    """
+    An identifier that allows Stedi to track how it created this billing
+    entity. Absent for billing entities that Stedi set up outside the
+    application process.
+
+    This property is for Stedi's internal use.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_BILLING_ENTITY_SUMMARY, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_BILLING_ENTITY_SUMMARY.members["id"], self.id)
+        if self.tax_entity_id is not None:
+            serializer.write_string(_SCHEMA_BILLING_ENTITY_SUMMARY.members["taxEntityId"], self.tax_entity_id)
+
+        if self.dba_name is not None:
+            serializer.write_string(_SCHEMA_BILLING_ENTITY_SUMMARY.members["dbaName"], self.dba_name)
+
+        serializer.write_struct(_SCHEMA_BILLING_ENTITY_SUMMARY.members["structure"], self.structure)
+        serializer.write_timestamp(_SCHEMA_BILLING_ENTITY_SUMMARY.members["createdAt"], self.created_at)
+        serializer.write_timestamp(_SCHEMA_BILLING_ENTITY_SUMMARY.members["updatedAt"], self.updated_at)
+        _serialize_billing_entity_capabilities(serializer, _SCHEMA_BILLING_ENTITY_SUMMARY.members["capabilities"], self.capabilities)
+        if self.onboarding_attempt_id is not None:
+            serializer.write_string(_SCHEMA_BILLING_ENTITY_SUMMARY.members["onboardingAttemptId"], self.onboarding_attempt_id)
+
+        serializer.write_struct(_SCHEMA_BILLING_ENTITY_SUMMARY.members["taxId"], self.tax_id)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["id"] = de.read_string(_SCHEMA_BILLING_ENTITY_SUMMARY.members["id"])
+
+                case 1:
+                    kwargs["tax_entity_id"] = de.read_string(_SCHEMA_BILLING_ENTITY_SUMMARY.members["taxEntityId"])
+
+                case 2:
+                    kwargs["dba_name"] = de.read_string(_SCHEMA_BILLING_ENTITY_SUMMARY.members["dbaName"])
+
+                case 3:
+                    kwargs["structure"] = _EntityStructureDeserializer().deserialize(de)
+
+                case 4:
+                    kwargs["created_at"] = de.read_timestamp(_SCHEMA_BILLING_ENTITY_SUMMARY.members["createdAt"])
+
+                case 5:
+                    kwargs["updated_at"] = de.read_timestamp(_SCHEMA_BILLING_ENTITY_SUMMARY.members["updatedAt"])
+
+                case 6:
+                    kwargs["capabilities"] = _deserialize_billing_entity_capabilities(de, _SCHEMA_BILLING_ENTITY_SUMMARY.members["capabilities"])
+
+                case 7:
+                    kwargs["onboarding_attempt_id"] = de.read_string(_SCHEMA_BILLING_ENTITY_SUMMARY.members["onboardingAttemptId"])
+
+                case 8:
+                    kwargs["tax_id"] = _BillingEntityTaxIdDeserializer().deserialize(de)
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_BILLING_ENTITY_SUMMARY, consumer=_consumer)
+        if "id" not in kwargs:
+            kwargs["id"] = ""
+        if "structure" not in kwargs:
+            kwargs["structure"] = EntityStructureUnknown(tag="")
+        if "created_at" not in kwargs:
+            kwargs["created_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "updated_at" not in kwargs:
+            kwargs["updated_at"] = datetime.fromtimestamp(0, tz=timezone.utc)
+        if "capabilities" not in kwargs:
+            kwargs["capabilities"] = []
+        if "tax_id" not in kwargs:
+            kwargs["tax_id"] = BillingEntityTaxIdUnknown(tag="")
+        return kwargs
+
+def _serialize_billing_entity_summaries(serializer: ShapeSerializer, schema: Schema, value: list[BillingEntitySummary]) -> None:
+    member_schema = schema.members["member"]
+    with serializer.begin_list(schema, len(value)) as ls:
+        for e in value:
+            ls.write_struct(member_schema, e)
+
+def _deserialize_billing_entity_summaries(deserializer: ShapeDeserializer, schema: Schema) -> list[BillingEntitySummary]:
+    result: list[BillingEntitySummary] = []
+    def _read_value(d: ShapeDeserializer):
+        if d.is_null():
+            d.read_null()
+
+        else:
+            result.append(BillingEntitySummary.deserialize(d))
+    deserializer.read_list(schema, _read_value)
+    return result
+
+@dataclass(kw_only=True)
+class SearchBillingEntitiesOutput:
+    """
+    Output containing a paginated list of billing entities, newest first by
+    creation date.
+    """
+
+    items: list[BillingEntitySummary]
+    """The billing entities matching the filter criteria."""
+
+    next_page_token: str | None = None
+    """
+    Token that you can supply in subsequent requests to retrieve the next
+    page of results. If not returned, there are no more results.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        if self.next_page_token is not None:
+            serializer.write_string(_SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT.members["nextPageToken"], self.next_page_token)
+
+        _serialize_billing_entity_summaries(serializer, _SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT.members["items"], self.items)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["next_page_token"] = de.read_string(_SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT.members["nextPageToken"])
+
+                case 1:
+                    kwargs["items"] = _deserialize_billing_entity_summaries(de, _SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT.members["items"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT, consumer=_consumer)
+        if "items" not in kwargs:
+            kwargs["items"] = []
+        return kwargs
+
+SEARCH_BILLING_ENTITIES = APIOperation(
+        input = SearchBillingEntitiesInput,
+        output = SearchBillingEntitiesOutput,
+        schema = _SCHEMA_SEARCH_BILLING_ENTITIES,
+        input_schema = _SCHEMA_SEARCH_BILLING_ENTITIES_INPUT,
+        output_schema = _SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT,
+        error_registry = TypeRegistry({
+            ShapeID("smithy.framework#ValidationException"): ValidationException,
+        }),
+        effective_auth_schemes = [
+            ShapeID("smithy.api#httpApiKeyAuth"),
+ShapeID("smithy.api#httpBearerAuth"),
+        ],
+        error_schemas = [
+            _SCHEMA_VALIDATION_EXCEPTION,
         ]
 )

@@ -1,5 +1,7 @@
 // smithy-typescript generated code
 import type {
+  AchSettlementSchedule,
+  BillingEntityCapability,
   ClaimAcknowledgmentStatus,
   ClaimPaymentInformationStatusCode,
   ClaimStatus,
@@ -41,6 +43,8 @@ import type {
   EventDestinationsEventEnvironment,
   EventDestinationsEventPayloadObjectType,
   EventDestinationsEventStatus,
+  PaymentStatus,
+  PayoutStatus,
   ProfessionalClaimSubmissionAttachmentReportTypeCode,
   ProfessionalClaimSubmissionAttachmentTransmissionCode,
   ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator,
@@ -60,6 +64,7 @@ import type {
   ProfessionalClaimSubmissionPurpose,
   ProfessionalClaimSubmissionReleaseOfInformationCode,
   ProfessionalClaimSubmissionResponsibilityLevel,
+  TransactionPurpose,
 } from "./enums";
 
 /**
@@ -9413,4 +9418,1283 @@ export interface UpdateEventDestinationOutput {
    * @public
    */
   concurrencyLimit?: number | undefined;
+}
+
+/**
+ * Describes one specific validation failure for an input member.
+ * @public
+ */
+export interface ValidationExceptionField {
+  /**
+   * A JSONPointer expression to the structure member whose value failed to satisfy the modeled constraints.
+   * @public
+   */
+  path: string | undefined;
+
+  /**
+   * A detailed description of the validation failure.
+   * @public
+   */
+  message: string | undefined;
+}
+
+/**
+ * Input for GetBillingEntity.
+ * @public
+ */
+export interface GetBillingEntityInput {
+  /**
+   * The unique identifier for the billing entity you want to retrieve, in the format `bil_` followed by a UUID. You can retrieve billing entity IDs with the [Search Billing Entities](https://www.stedi.com/docs/healthcare/api-reference/post-treasury-search-billing-entities) endpoint, or from the `billingEntityId` property of a payment or payout.
+   * @public
+   */
+  billingEntityId: string | undefined;
+}
+
+/**
+ * The legal name of an organization.
+ * @public
+ */
+export interface OrganizationName {
+  /**
+   * The organization's legal name.
+   * @public
+   */
+  name: string | undefined;
+}
+
+/**
+ * The legal name of a sole proprietor.
+ * @public
+ */
+export interface SoleProprietorName {
+  /**
+   * The individual's first name.
+   * @public
+   */
+  firstName: string | undefined;
+
+  /**
+   * The individual's last name.
+   * @public
+   */
+  lastName: string | undefined;
+}
+
+/**
+ * The entity's legal structure and name. Contains exactly one of `organization` or `soleProprietor`.
+ * @public
+ */
+export type EntityStructure =
+  | EntityStructure.OrganizationMember
+  | EntityStructure.SoleProprietorMember
+  | EntityStructure.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace EntityStructure {
+  /**
+   * A business registered as a separate legal entity, such as an LLC, corporation, or partnership.
+   * @public
+   */
+  export interface OrganizationMember {
+    organization: OrganizationName;
+    soleProprietor?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * An individual who owns and runs a business that isn't registered as an LLC, corporation, or partnership.
+   * @public
+   */
+  export interface SoleProprietorMember {
+    organization?: never;
+    soleProprietor: SoleProprietorName;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    organization?: never;
+    soleProprietor?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    organization: (value: OrganizationName) => T;
+    soleProprietor: (value: SoleProprietorName) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * A billing entity's tax identifier: an Employer Identification Number (EIN) or a masked Social Security Number (SSN).
+ * @public
+ */
+export type BillingEntityTaxId =
+  | BillingEntityTaxId.EinMember
+  | BillingEntityTaxId.SsnMember
+  | BillingEntityTaxId.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace BillingEntityTaxId {
+  /**
+   * An Employer Identification Number (EIN).
+   * @public
+   */
+  export interface EinMember {
+    ein: string;
+    ssn?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * A Social Security Number (SSN) with all but the last 4 digits masked.
+   * @public
+   */
+  export interface SsnMember {
+    ein?: never;
+    ssn: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    ein?: never;
+    ssn?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    ein: (value: string) => T;
+    ssn: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * The requested billing entity.
+ * @public
+ */
+export interface GetBillingEntityOutput {
+  /**
+   * The billing entity's identifier, in the format `bil_` followed by a UUID. For example, `bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53`.
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * The tax entity identifier from the Providers service.
+   * @public
+   */
+  taxEntityId?: string | undefined;
+
+  /**
+   * The entity's doing business as (DBA) name, if it operates under a name other than its legal name.
+   * @public
+   */
+  dbaName?: string | undefined;
+
+  /**
+   * The entity's legal name, and whether it's an organization or a sole proprietor. Contains exactly one of the following:
+   *  - `organization`: A business registered as a separate legal entity, such as an LLC, corporation, or partnership. Contains the organization's legal name.
+   *  - `soleProprietor`: An individual who owns and runs a business that isn't registered as an LLC, corporation, or partnership. Contains the individual's first and last name.
+   * @public
+   */
+  structure: EntityStructure | undefined;
+
+  /**
+   * The date and time Stedi created the billing entity. For example, `2026-03-01T10:00:00Z`.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The date and time Stedi last updated the billing entity. For example, `2026-03-01T10:00:00Z`.
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * Whether the billing entity can receive payments and payouts. Contains `PAYMENT` once Stedi approves the entity's onboarding, and `PAYOUT` once the entity has an active linked external bank account.
+   * @public
+   */
+  capabilities: BillingEntityCapability[] | undefined;
+
+  /**
+   * An identifier that allows Stedi to track how it created this billing entity. Absent for billing entities that Stedi set up outside the application process.
+   *
+   * This property is for Stedi's internal use.
+   * @public
+   */
+  onboardingAttemptId?: string | undefined;
+
+  /**
+   * The entity's US tax identifier. Contains exactly one of the following:
+   *  - `ein`: An Employer Identification Number (EIN), as 9 digits without dashes. Organizations provide an EIN when they apply for Stedi Treasury.
+   *  - `ssn`: The sole proprietor's Social Security Number (SSN), with all but the last 4 digits masked, such as `*****4321`. Sole proprietors provide their SSN when they apply. To find a billing entity by its full SSN, use the `taxId` filter on `SearchBillingEntities`.
+   * @public
+   */
+  taxId: BillingEntityTaxId | undefined;
+}
+
+/**
+ * Input for GetPayment.
+ * @public
+ */
+export interface GetPaymentInput {
+  /**
+   * The unique identifier for the payment you want to retrieve, in the format `pay_` followed by a UUID. You can retrieve payment IDs with the [List Payments](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payments) endpoint.
+   * @public
+   */
+  paymentId: string | undefined;
+}
+
+/**
+ * The date and time the payment reached each status. Each timestamp is present only after the payment reaches that status.
+ * @public
+ */
+export interface PaymentAudit {
+  /**
+   * The date and time the payment moved to `FAILED` status. For example, `2026-04-02T16:10:00Z`.
+   * @public
+   */
+  failedAt?: Date | undefined;
+
+  /**
+   * The date and time the payment moved to `PENDING` status. For example, `2026-04-04T12:00:00Z`.
+   * @public
+   */
+  pendingAt: Date | undefined;
+
+  /**
+   * The date and time the payment moved to `SETTLED` status. For example, `2026-04-04T12:05:00Z`.
+   * @public
+   */
+  settledAt?: Date | undefined;
+}
+
+/**
+ * The payer that sent the payment. Absent for check payments, and when Stedi can't match the payment to a single payer.
+ * @public
+ */
+export interface PaymentPayerSummary {
+  /**
+   * The payer's name.
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * The payer's [Stedi payer ID](https://www.stedi.com/docs/healthcare/supported-payers#stedi-payer-id).
+   * @public
+   */
+  stediPayerId: string | undefined;
+}
+
+/**
+ * Details about when the transfer was accepted.
+ * @public
+ */
+export interface PaymentAchAcceptance {
+  /**
+   * The date and time the transfer was accepted. For example, `2026-04-04T12:05:00Z`.
+   * @public
+   */
+  acceptedAt: Date | undefined;
+}
+
+/**
+ * Information about how the transfer settles.
+ * @public
+ */
+export interface PaymentAchSettlement {
+  /**
+   * The date and time the transfer is expected to settle. Stedi sets it when the payment arrives and doesn't update it, so it can be in the past or the future. For the date and time the funds settled, use `audit.settledAt`. For example, `2026-04-04T14:30:00Z`.
+   * @public
+   */
+  expectedFundsSettlementAt: Date | undefined;
+
+  /**
+   * When the transfer is scheduled to settle. Can be:
+   *  - `SAME_DAY`: The transfer is expected to settle the same day.
+   *  - `FUTURE_DATED`: The transfer is expected to settle on a future date.
+   * @public
+   */
+  schedule: AchSettlementSchedule | undefined;
+}
+
+/**
+ * Details for an Electronic Funds Transfer (EFT), which payers send through the Automated Clearing House (ACH) network.
+ * @public
+ */
+export interface PaymentAchTransaction {
+  /**
+   * Details about when the transfer was accepted. Present only after acceptance.
+   * @public
+   */
+  acceptance?: PaymentAchAcceptance | undefined;
+
+  /**
+   * The date and time the transfer resolves automatically. For example, `2026-04-10T14:30:00Z`.
+   * @public
+   */
+  automaticallyResolvesAt: Date | undefined;
+
+  /**
+   * The date the transfer is scheduled to settle. For example, `2026-04-04`. For the date and time the funds settled in your Stedi Treasury account, use `audit.settledAt`.
+   * @public
+   */
+  effectiveDate: string | undefined;
+
+  /**
+   * Settlement details for this transaction.
+   * @public
+   */
+  settlement: PaymentAchSettlement | undefined;
+
+  /**
+   * The payment's ACH trace number.
+   * @public
+   */
+  traceNumber: string | undefined;
+}
+
+/**
+ * Details for a check deposit.
+ * @public
+ */
+export interface PaymentCheckTransaction {
+  /**
+   * The identifier of the payment's check deposit.
+   * @public
+   */
+  checkDepositId: string | undefined;
+
+  /**
+   * The check number for the payment. Absent when Stedi can't read the check number from the check image.
+   * @public
+   */
+  checkNumber?: string | undefined;
+}
+
+/**
+ * Transaction details for this payment. Contains exactly one of `ach` or `check`, depending on how the funds arrived.
+ * @public
+ */
+export type PaymentTransaction =
+  | PaymentTransaction.AchMember
+  | PaymentTransaction.CheckMember
+  | PaymentTransaction.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PaymentTransaction {
+  /**
+   * Details for an Electronic Funds Transfer (EFT), which payers send through the Automated Clearing House (ACH) network.
+   * @public
+   */
+  export interface AchMember {
+    ach: PaymentAchTransaction;
+    check?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Details for a check deposit.
+   * @public
+   */
+  export interface CheckMember {
+    ach?: never;
+    check: PaymentCheckTransaction;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    ach?: never;
+    check?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    ach: (value: PaymentAchTransaction) => T;
+    check: (value: PaymentCheckTransaction) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * The requested payment.
+ * @public
+ */
+export interface GetPaymentOutput {
+  /**
+   * The payment's identifier, in the format `pay_` followed by a UUID. For example, `pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f`.
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * The payment amount as a decimal string, such as `1250.00`.
+   * @public
+   */
+  amount: string | undefined;
+
+  /**
+   * The identifier of the billing entity that received this payment.
+   * @public
+   */
+  billingEntityId: string | undefined;
+
+  /**
+   * Transaction details for this payment. Contains exactly one of the following:
+   *  - `ach`: Details for an Electronic Funds Transfer (EFT), which payers send through the Automated Clearing House (ACH) network.
+   *  - `check`: Details for a check deposit.
+   * @public
+   */
+  transaction: PaymentTransaction | undefined;
+
+  /**
+   * The name of the company that sent the payment, when available.
+   * @public
+   */
+  companyName?: string | undefined;
+
+  /**
+   * The payment description, such as `HCCLAIMPMT`, when available.
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * The payment's status. Can be:
+   *  - `PENDING`: Your Stedi Treasury account received the inbound ACH transfer or check deposit and is waiting for the funds to settle.
+   *  - `SETTLED`: Your Stedi Treasury account received the inbound transfer or check deposit, and the funds are available.
+   *  - `FAILED`: The bank returned, rejected, or canceled the transfer. This status can occur at any point in the payment lifecycle.
+   * @public
+   */
+  status: PaymentStatus | undefined;
+
+  /**
+   * Whether the transaction is a payment (`PAYMENT`) or a bank verification transaction (`VERIFICATION`).
+   * @public
+   */
+  transactionPurpose: TransactionPurpose | undefined;
+
+  /**
+   * The reassociation trace number. It matches the trace number in the payment's 835 Electronic Remittance Advice (ERA), so you can use it to match the payment to its ERA. For check payments, this is the check number.
+   *
+   * In the ERA, the trace number is in:
+   *  - **JSON:** [`transactions[].paymentAndRemitReassociationDetails.checkOrEFTTraceNumber`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails.checkOrEFTTraceNumber)
+   *  - **X12 EDI:** `TRN02` (Check or EFT Trace Number)
+   * @public
+   */
+  reassociationTraceNumber?: string | undefined;
+
+  /**
+   * The reassociation trace segment, as it appears in the payment's 835 ERA, such as `TRN*1*REASSO456*1234567890~`. Absent for check payments.
+   *
+   * In the ERA, the segment is in:
+   *  - **JSON:** [`transactions[].paymentAndRemitReassociationDetails`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails)
+   *  - **X12 EDI:** `TRN` (Reassociation Trace Number)
+   * @public
+   */
+  reassociationTraceSegment?: string | undefined;
+
+  /**
+   * The date and time Stedi created the payment record. For example, `2026-04-04T12:00:00Z`.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The date and time Stedi last updated the payment record. For example, `2026-04-04T14:30:00Z`.
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * The date and time the payment reached each status.
+   * @public
+   */
+  audit: PaymentAudit | undefined;
+
+  /**
+   * The number of payouts linked to this payment, across all payout statuses. Use `ListPayouts` with `paymentId` to retrieve them. Payments that haven't settled and `VERIFICATION` payments have `0`. This is `0` until the payment's payout is created, so a `SETTLED` payment can briefly have `0`.
+   * @public
+   */
+  payoutCount: number | undefined;
+
+  /**
+   * The payer that sent the payment. Absent for check payments, and when Stedi can't match the payment to a single payer.
+   * @public
+   */
+  payer?: PaymentPayerSummary | undefined;
+}
+
+/**
+ * Input for GetPayout.
+ * @public
+ */
+export interface GetPayoutInput {
+  /**
+   * The unique identifier for the payout you want to retrieve, in the format `pyt_` followed by a UUID. You can retrieve payout IDs with the [List Payouts](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payouts) endpoint.
+   * @public
+   */
+  payoutId: string | undefined;
+}
+
+/**
+ * The date and time the payout reached each status. Each timestamp is present only after the payout reaches that status.
+ * @public
+ */
+export interface PayoutAudit {
+  /**
+   * The date and time the payout moved to `PENDING` status. For example, `2026-04-04T12:00:00Z`.
+   * @public
+   */
+  pendingAt: Date | undefined;
+
+  /**
+   * The date and time the payout moved to `IN_TRANSIT` status. For example, `2026-04-04T13:00:00Z`.
+   * @public
+   */
+  inTransitAt?: Date | undefined;
+
+  /**
+   * The date and time the payout moved to `PAID_OUT` status. For example, `2026-04-04T17:00:00Z`.
+   * @public
+   */
+  paidOutAt?: Date | undefined;
+
+  /**
+   * The date and time the payout moved to `FAILED` status. For example, `2026-04-07T14:20:00Z`.
+   * @public
+   */
+  failedAt?: Date | undefined;
+}
+
+/**
+ * Details about the Federal Reserve's acknowledgment of the transfer.
+ * @public
+ */
+export interface PayoutAchAcknowledgment {
+  /**
+   * The date and time the Federal Reserve acknowledged the transfer. For example, `2026-04-04T13:00:00Z`.
+   * @public
+   */
+  acknowledgedAt?: Date | undefined;
+}
+
+/**
+ * Information about when and how the transfer settled.
+ * @public
+ */
+export interface PayoutAchSettlement {
+  /**
+   * The date and time the funds settled in the external bank account. For example, `2026-04-04T17:00:00Z`.
+   * @public
+   */
+  settledAt?: Date | undefined;
+}
+
+/**
+ * Details about the transfer submission.
+ * @public
+ */
+export interface PayoutAchSubmission {
+  /**
+   * The date the transfer is scheduled to settle. For example, `2026-04-04`.
+   * @public
+   */
+  effectiveDate?: string | undefined;
+
+  /**
+   * The date and time the transfer is expected to settle in the external bank account. For example, `2026-04-04T17:00:00Z`.
+   * @public
+   */
+  expectedFundsSettlementAt?: Date | undefined;
+
+  /**
+   * When the transfer is expected to settle. Can be:
+   *  - `SAME_DAY`: The transfer is expected to settle the same day.
+   *  - `FUTURE_DATED`: The transfer is expected to settle on a future date.
+   * @public
+   */
+  expectedSettlementSchedule?: AchSettlementSchedule | undefined;
+
+  /**
+   * The date and time Stedi's banking partner sent the transfer to FedACH, the Federal Reserve's ACH network. For example, `2026-04-04T12:30:00Z`.
+   * @public
+   */
+  submittedAt?: Date | undefined;
+}
+
+/**
+ * Details for the payout's Automated Clearing House (ACH) transfer. Stedi adds `submission`, `acknowledgment`, and `settlement` as the transfer progresses, so any of them can be absent.
+ * @public
+ */
+export interface PayoutAchTransaction {
+  /**
+   * Details about the Federal Reserve's acknowledgment of the transfer. Present only after the Federal Reserve acknowledges it.
+   * @public
+   */
+  acknowledgment?: PayoutAchAcknowledgment | undefined;
+
+  /**
+   * Details about when the transfer settled. Present only after the funds settle.
+   * @public
+   */
+  settlement?: PayoutAchSettlement | undefined;
+
+  /**
+   * Details about the transfer submission. Present only after Stedi's banking partner submits the transfer.
+   * @public
+   */
+  submission?: PayoutAchSubmission | undefined;
+
+  /**
+   * The payout's ACH trace number. Stedi's banking partner assigns it when it submits the transfer, so it can be absent while the payout is `PENDING`.
+   * @public
+   */
+  traceNumber?: string | undefined;
+}
+
+/**
+ * Transaction details for this payout.
+ * @public
+ */
+export type PayoutTransaction =
+  | PayoutTransaction.AchMember
+  | PayoutTransaction.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PayoutTransaction {
+  /**
+   * Details for the payout's Automated Clearing House (ACH) transfer.
+   * @public
+   */
+  export interface AchMember {
+    ach: PayoutAchTransaction;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    ach?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    ach: (value: PayoutAchTransaction) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * The requested payout.
+ * @public
+ */
+export interface GetPayoutOutput {
+  /**
+   * The payout's identifier, in the format `pyt_` followed by a UUID. For example, `pyt_db6675c5-7b07-4af9-8c68-a54a336d2911`.
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * The payout amount as a decimal string, such as `1042.75`.
+   * @public
+   */
+  amount: string | undefined;
+
+  /**
+   * The identifier of the Stedi Treasury account that disbursed the payout.
+   *
+   * This property is for Stedi's internal use.
+   * @public
+   */
+  bankAccountId: string | undefined;
+
+  /**
+   * The identifier of the billing entity that received the payout.
+   * @public
+   */
+  billingEntityId: string | undefined;
+
+  /**
+   * The identifier of the external bank account that received the payout.
+   * @public
+   */
+  externalBankAccountId: string | undefined;
+
+  /**
+   * The payout's status. Can be:
+   *  - `PENDING`: Stedi submitted a request to transfer the funds to the external bank account.
+   *  - `IN_TRANSIT`: Stedi's banking partner has begun transferring the funds to the external bank account.
+   *  - `PAID_OUT`: The funds have been successfully transferred to the external bank account.
+   *  - `FAILED`: The bank returned, rejected, or canceled the transfer. This status can occur at any point in the payout lifecycle.
+   * @public
+   */
+  status: PayoutStatus | undefined;
+
+  /**
+   * Transaction details for this payout.
+   * @public
+   */
+  transaction: PayoutTransaction | undefined;
+
+  /**
+   * The date and time Stedi created the payout record. For example, `2026-04-04T12:00:00Z`.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The date and time Stedi last updated the payout record. For example, `2026-04-04T17:00:00Z`.
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * The date and time the payout reached each status.
+   * @public
+   */
+  audit: PayoutAudit | undefined;
+
+  /**
+   * The number of payments linked to this payout, across all payment statuses. Use `ListPayments` with `payoutId` to retrieve them.
+   * @public
+   */
+  paymentCount: number | undefined;
+}
+
+/**
+ * Input for ListPayments.
+ * @public
+ */
+export interface ListPaymentsInput {
+  /**
+   * The maximum number of elements to return in a page. If not specified, the default is 100.
+   * @public
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * The `nextPageToken` value from a previous response. You can use this to get the next page of results. If not set, Stedi returns the first page of results.
+   * @public
+   */
+  pageToken?: string | undefined;
+
+  /**
+   * Filter for payments associated with a specific billing entity.
+   *
+   * The billing entity ID is returned in the `id` property of the [Search Billing Entities](https://www.stedi.com/docs/healthcare/api-reference/post-treasury-search-billing-entities#response.items) and [Retrieve Billing Entity](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-billing-entity#response.id) responses.
+   *
+   * For example, `?billingEntityId=bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53` returns payments that this billing entity received.
+   * @public
+   */
+  billingEntityId?: string | undefined;
+
+  /**
+   * Filter for payments included in a specific payout.
+   *
+   * The payout ID is returned in the `id` property of the [List Payouts](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payouts#response.items) and [Retrieve Payout](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-payout#response.id) responses. Use this filter to find the payments included in a deposit to your external bank account.
+   *
+   * For example, `?payoutId=pyt_db6675c5-7b07-4af9-8c68-a54a336d2911` returns the payments included in this payout.
+   * @public
+   */
+  payoutId?: string | undefined;
+
+  /**
+   * Filter for payments from a specific check deposit.
+   *
+   * For example, `?checkDepositId=chk_7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d` returns the payments from this check deposit.
+   * @public
+   */
+  checkDepositId?: string | undefined;
+
+  /**
+   * Filter for check payments with a specific check number.
+   *
+   * For example, `?checkNumber=10482` returns check payments with the check number `10482`.
+   * @public
+   */
+  checkNumber?: string | undefined;
+
+  /**
+   * Filter for payments with a specific status. Can be:
+   *  - `PENDING`: Your Stedi Treasury account received the inbound ACH transfer or check deposit and is waiting for the funds to settle.
+   *  - `SETTLED`: Your Stedi Treasury account received the inbound transfer or check deposit, and the funds are available.
+   *  - `FAILED`: The bank returned, rejected, or canceled the transfer.
+   *
+   * For example, `?status=PENDING` returns payments whose funds haven't settled yet.
+   * @public
+   */
+  status?: PaymentStatus | undefined;
+
+  /**
+   * Filter for payments with a specific Automated Clearing House (ACH) trace number. The trace number must be exactly 15 digits.
+   *
+   * For example, `?achTraceNumber=021000021234567` returns the payment with this trace number.
+   * @public
+   */
+  achTraceNumber?: string | undefined;
+
+  /**
+   * Filter for payments with a specific reassociation trace number.
+   *
+   * The reassociation trace number matches the trace number in the payment's 835 Electronic Remittance Advice (ERA):
+   *  - **JSON:** [`transactions[].paymentAndRemitReassociationDetails.checkOrEFTTraceNumber`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails.checkOrEFTTraceNumber)
+   *  - **X12 EDI:** `TRN02` (Check or EFT Trace Number)
+   *
+   * For example, `?reassociationTraceNumber=REASSO456` returns the payment for the ERA with the trace number `REASSO456`.
+   * @public
+   */
+  reassociationTraceNumber?: string | undefined;
+
+  /**
+   * Filter for payments with a specific transaction purpose.
+   *
+   * If you don't include this parameter, the results don't include `VERIFICATION` transactions, which are small deposits that payers send to verify a bank account.
+   *
+   * For example, `?transactionPurpose=VERIFICATION` returns only verification transactions.
+   * @public
+   */
+  transactionPurpose?: TransactionPurpose | undefined;
+}
+
+/**
+ * A payment.
+ * @public
+ */
+export interface Payment {
+  /**
+   * The payment's identifier, in the format `pay_` followed by a UUID. For example, `pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f`.
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * The payment amount as a decimal string, such as `1250.00`.
+   * @public
+   */
+  amount: string | undefined;
+
+  /**
+   * The identifier of the billing entity that received this payment.
+   * @public
+   */
+  billingEntityId: string | undefined;
+
+  /**
+   * Transaction details for this payment. Contains exactly one of the following:
+   *  - `ach`: Details for an Electronic Funds Transfer (EFT), which payers send through the Automated Clearing House (ACH) network.
+   *  - `check`: Details for a check deposit.
+   * @public
+   */
+  transaction: PaymentTransaction | undefined;
+
+  /**
+   * The name of the company that sent the payment, when available.
+   * @public
+   */
+  companyName?: string | undefined;
+
+  /**
+   * The payment description, such as `HCCLAIMPMT`, when available.
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * The payment's status. Can be:
+   *  - `PENDING`: Your Stedi Treasury account received the inbound ACH transfer or check deposit and is waiting for the funds to settle.
+   *  - `SETTLED`: Your Stedi Treasury account received the inbound transfer or check deposit, and the funds are available.
+   *  - `FAILED`: The bank returned, rejected, or canceled the transfer. This status can occur at any point in the payment lifecycle.
+   * @public
+   */
+  status: PaymentStatus | undefined;
+
+  /**
+   * Whether the transaction is a payment (`PAYMENT`) or a bank verification transaction (`VERIFICATION`).
+   * @public
+   */
+  transactionPurpose: TransactionPurpose | undefined;
+
+  /**
+   * The reassociation trace number. It matches the trace number in the payment's 835 Electronic Remittance Advice (ERA), so you can use it to match the payment to its ERA. For check payments, this is the check number.
+   *
+   * In the ERA, the trace number is in:
+   *  - **JSON:** [`transactions[].paymentAndRemitReassociationDetails.checkOrEFTTraceNumber`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails.checkOrEFTTraceNumber)
+   *  - **X12 EDI:** `TRN02` (Check or EFT Trace Number)
+   * @public
+   */
+  reassociationTraceNumber?: string | undefined;
+
+  /**
+   * The reassociation trace segment, as it appears in the payment's 835 ERA, such as `TRN*1*REASSO456*1234567890~`. Absent for check payments.
+   *
+   * In the ERA, the segment is in:
+   *  - **JSON:** [`transactions[].paymentAndRemitReassociationDetails`](https://www.stedi.com/docs/healthcare/api-reference/get-healthcare-reports-835#response.transactions.paymentAndRemitReassociationDetails)
+   *  - **X12 EDI:** `TRN` (Reassociation Trace Number)
+   * @public
+   */
+  reassociationTraceSegment?: string | undefined;
+
+  /**
+   * The date and time Stedi created the payment record. For example, `2026-04-04T12:00:00Z`.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The date and time Stedi last updated the payment record. For example, `2026-04-04T14:30:00Z`.
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * The date and time the payment reached each status.
+   * @public
+   */
+  audit: PaymentAudit | undefined;
+
+  /**
+   * The number of payouts linked to this payment, across all payout statuses. Use `ListPayouts` with `paymentId` to retrieve them. Payments that haven't settled and `VERIFICATION` payments have `0`. This is `0` until the payment's payout is created, so a `SETTLED` payment can briefly have `0`.
+   * @public
+   */
+  payoutCount: number | undefined;
+
+  /**
+   * The payer that sent the payment. Absent for check payments, and when Stedi can't match the payment to a single payer.
+   * @public
+   */
+  payer?: PaymentPayerSummary | undefined;
+}
+
+/**
+ * Output containing a paginated list of payments, newest first by creation date.
+ * @public
+ */
+export interface ListPaymentsOutput {
+  /**
+   * Token that you can supply in subsequent requests to retrieve the next page of results. If not returned, there are no more results.
+   * @public
+   */
+  nextPageToken?: string | undefined;
+
+  /**
+   * The payments matching the filter criteria.
+   * @public
+   */
+  items: Payment[] | undefined;
+}
+
+/**
+ * Input for ListPayouts.
+ * @public
+ */
+export interface ListPayoutsInput {
+  /**
+   * The maximum number of elements to return in a page. If not specified, the default is 100.
+   * @public
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * The `nextPageToken` value from a previous response. You can use this to get the next page of results. If not set, Stedi returns the first page of results.
+   * @public
+   */
+  pageToken?: string | undefined;
+
+  /**
+   * Filter for payouts associated with a specific billing entity.
+   *
+   * The billing entity ID is returned in the `id` property of the [Search Billing Entities](https://www.stedi.com/docs/healthcare/api-reference/post-treasury-search-billing-entities#response.items) and [Retrieve Billing Entity](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-billing-entity#response.id) responses.
+   *
+   * For example, `?billingEntityId=bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53` returns payouts for this billing entity.
+   * @public
+   */
+  billingEntityId?: string | undefined;
+
+  /**
+   * Filter for payouts sent to a specific external bank account.
+   *
+   * The external bank account ID is returned in the `externalBankAccountId` property of each payout.
+   *
+   * For example, `?externalBankAccountId=eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c` returns payouts sent to this external bank account.
+   * @public
+   */
+  externalBankAccountId?: string | undefined;
+
+  /**
+   * Filter for payouts that include a specific payment.
+   *
+   * The payment ID is returned in the `id` property of the [List Payments](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-list-payments#response.items) and [Retrieve Payment](https://www.stedi.com/docs/healthcare/api-reference/get-treasury-payment#response.id) responses. Use this filter to find the payouts that sent a payment's funds to your external bank account.
+   *
+   * For example, `?paymentId=pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f` returns the payouts that include this payment.
+   * @public
+   */
+  paymentId?: string | undefined;
+
+  /**
+   * Filter for payouts with a specific status. Can be:
+   *  - `PENDING`: Stedi submitted a request to transfer the funds to the external bank account.
+   *  - `IN_TRANSIT`: Stedi's banking partner has begun transferring the funds to the external bank account.
+   *  - `PAID_OUT`: The funds have been successfully transferred to the external bank account.
+   *  - `FAILED`: The bank returned, rejected, or canceled the transfer.
+   *
+   * For example, `?status=IN_TRANSIT` returns payouts that Stedi's banking partner has begun transferring to the external bank account.
+   * @public
+   */
+  status?: PayoutStatus | undefined;
+
+  /**
+   * Filter for payouts with a specific Automated Clearing House (ACH) trace number. The trace number must be exactly 15 digits.
+   *
+   * Stedi's banking partner assigns the trace number when it submits the transfer.
+   *
+   * For example, `?achTraceNumber=021000021234568` returns the payout with this trace number.
+   * @public
+   */
+  achTraceNumber?: string | undefined;
+}
+
+/**
+ * An outbound ACH direct deposit to the external bank account configured for a billing entity.
+ * @public
+ */
+export interface Payout {
+  /**
+   * The payout's identifier, in the format `pyt_` followed by a UUID. For example, `pyt_db6675c5-7b07-4af9-8c68-a54a336d2911`.
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * The payout amount as a decimal string, such as `1042.75`.
+   * @public
+   */
+  amount: string | undefined;
+
+  /**
+   * The identifier of the Stedi Treasury account that disbursed the payout.
+   *
+   * This property is for Stedi's internal use.
+   * @public
+   */
+  bankAccountId: string | undefined;
+
+  /**
+   * The identifier of the billing entity that received the payout.
+   * @public
+   */
+  billingEntityId: string | undefined;
+
+  /**
+   * The identifier of the external bank account that received the payout.
+   * @public
+   */
+  externalBankAccountId: string | undefined;
+
+  /**
+   * The payout's status. Can be:
+   *  - `PENDING`: Stedi submitted a request to transfer the funds to the external bank account.
+   *  - `IN_TRANSIT`: Stedi's banking partner has begun transferring the funds to the external bank account.
+   *  - `PAID_OUT`: The funds have been successfully transferred to the external bank account.
+   *  - `FAILED`: The bank returned, rejected, or canceled the transfer. This status can occur at any point in the payout lifecycle.
+   * @public
+   */
+  status: PayoutStatus | undefined;
+
+  /**
+   * Transaction details for this payout.
+   * @public
+   */
+  transaction: PayoutTransaction | undefined;
+
+  /**
+   * The date and time Stedi created the payout record. For example, `2026-04-04T12:00:00Z`.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The date and time Stedi last updated the payout record. For example, `2026-04-04T17:00:00Z`.
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * The date and time the payout reached each status.
+   * @public
+   */
+  audit: PayoutAudit | undefined;
+
+  /**
+   * The number of payments linked to this payout, across all payment statuses. Use `ListPayments` with `payoutId` to retrieve them.
+   * @public
+   */
+  paymentCount: number | undefined;
+}
+
+/**
+ * Output containing a paginated list of payouts, newest first by creation date.
+ * @public
+ */
+export interface ListPayoutsOutput {
+  /**
+   * Token that you can supply in subsequent requests to retrieve the next page of results. If not returned, there are no more results.
+   * @public
+   */
+  nextPageToken?: string | undefined;
+
+  /**
+   * The payouts matching the filter criteria.
+   * @public
+   */
+  items: Payout[] | undefined;
+}
+
+/**
+ * Input for SearchBillingEntities.
+ * @public
+ */
+export interface SearchBillingEntitiesInput {
+  /**
+   * The `nextPageToken` value from a previous response. You can use this to get the next page of results. If not set, Stedi returns the first page of results. Include the same `taxId` that you sent in the request that returned the token.
+   * @public
+   */
+  pageToken?: string | undefined;
+
+  /**
+   * The maximum number of elements to return in a page. If not specified, the default is 100.
+   * @public
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * Filter for billing entities with a specific tax ID: an Employer Identification Number (EIN) or a sole proprietor's full Social Security Number (SSN). The tax ID must be exactly 9 digits, without dashes. You send it in the request body, so it doesn't appear in the URL.
+   *
+   * If you don't include it, Stedi returns every billing entity in your account.
+   *
+   * For example, `\{"taxId": "123456789"\}` returns billing entities with the tax ID `123456789`.
+   * @public
+   */
+  taxId?: string | undefined;
+}
+
+/**
+ * Summary representation of a billing entity.
+ * @public
+ */
+export interface BillingEntitySummary {
+  /**
+   * The billing entity's identifier, in the format `bil_` followed by a UUID. For example, `bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53`.
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * The tax entity identifier from the Providers service.
+   * @public
+   */
+  taxEntityId?: string | undefined;
+
+  /**
+   * The entity's doing business as (DBA) name, if it operates under a name other than its legal name.
+   * @public
+   */
+  dbaName?: string | undefined;
+
+  /**
+   * The entity's legal name, and whether it's an organization or a sole proprietor. Contains exactly one of the following:
+   *  - `organization`: A business registered as a separate legal entity, such as an LLC, corporation, or partnership. Contains the organization's legal name.
+   *  - `soleProprietor`: An individual who owns and runs a business that isn't registered as an LLC, corporation, or partnership. Contains the individual's first and last name.
+   * @public
+   */
+  structure: EntityStructure | undefined;
+
+  /**
+   * The date and time Stedi created the billing entity. For example, `2026-03-01T10:00:00Z`.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The date and time Stedi last updated the billing entity. For example, `2026-03-01T10:00:00Z`.
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * Whether the billing entity can receive payments and payouts. Contains `PAYMENT` once Stedi approves the entity's onboarding, and `PAYOUT` once the entity has an active linked external bank account.
+   * @public
+   */
+  capabilities: BillingEntityCapability[] | undefined;
+
+  /**
+   * An identifier that allows Stedi to track how it created this billing entity. Absent for billing entities that Stedi set up outside the application process.
+   *
+   * This property is for Stedi's internal use.
+   * @public
+   */
+  onboardingAttemptId?: string | undefined;
+
+  /**
+   * The entity's US tax identifier. Contains exactly one of the following:
+   *  - `ein`: An Employer Identification Number (EIN), as 9 digits without dashes. Organizations provide an EIN when they apply for Stedi Treasury.
+   *  - `ssn`: The sole proprietor's Social Security Number (SSN), with all but the last 4 digits masked, such as `*****4321`. Sole proprietors provide their SSN when they apply. To find a billing entity by its full SSN, use the `taxId` filter on `SearchBillingEntities`.
+   * @public
+   */
+  taxId: BillingEntityTaxId | undefined;
+}
+
+/**
+ * Output containing a paginated list of billing entities, newest first by creation date.
+ * @public
+ */
+export interface SearchBillingEntitiesOutput {
+  /**
+   * Token that you can supply in subsequent requests to retrieve the next page of results. If not returned, there are no more results.
+   * @public
+   */
+  nextPageToken?: string | undefined;
+
+  /**
+   * The billing entities matching the filter criteria.
+   * @public
+   */
+  items: BillingEntitySummary[] | undefined;
 }

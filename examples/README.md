@@ -57,6 +57,18 @@ key from [your Stedi account](https://www.stedi.com/app):
 
 - **Test keys** (`test_*`) return free mocked responses for the requests [test mode](https://www.stedi.com/docs/healthcare/test-mode) supports. The `eligibility/` examples send one of the documented [mock eligibility requests](https://www.stedi.com/docs/healthcare/api-reference/mock-requests-eligibility-checks), so they take a test key and never reach a payer. Test keys cannot submit claims.
 - **Production keys** are required for claim submission. Combined with payloads billing the Stedi test payer (`payer.id: "STEDITEST"`), the `claims/` examples exercise the [Stedi Test Payer](https://www.stedi.com/docs/healthcare/test-claims-workflow) for free, with no real payer contact.
+- **Production keys** are also required for the `treasury/` examples, since Treasury has no test mode. They only read your account's billing entities, payments and payouts.
+
+## The eligibility request
+
+[`eligibility-check.json`](typescript/eligibility/fixtures/eligibility-check.json) (one copy per language) sends only the fields a check needs, following the [eligibility API reference](https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-eligibility):
+
+- **`payerId`**: `60054` is Aetna's payer ID.
+- **`provider.npi`**: the provider's identifier. The fixture leaves out `provider.name` on purpose. When you omit it, Stedi uses the name on the provider's record in NPPES (the national NPI registry). Only set it if the payer has a different name on file, either as `name.person` or as `name.organization`. Leave out other provider fields, such as `tin` or `address`, unless the payer requires them.
+- **`subscriber`**: name, member ID and date of birth, the details payers most reliably match on.
+- **`encounter.services`**: service type code `30` (Health Benefit Plan Coverage) asks for the patient's general benefits.
+
+These values match one of the [mock eligibility requests](https://www.stedi.com/docs/healthcare/api-reference/mock-requests-eligibility-checks), so a test key gets a mocked response. Replace them with real values when you send a check to a payer.
 
 ## See also
 

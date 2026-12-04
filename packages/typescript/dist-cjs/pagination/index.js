@@ -6,3 +6,6 @@ tslib_1.__exportStar(require("./GetClaimTimelinePaginator"), exports);
 tslib_1.__exportStar(require("./ListClaimsPaginator"), exports);
 tslib_1.__exportStar(require("./ListEventDestinationEventsPaginator"), exports);
 tslib_1.__exportStar(require("./ListEventDestinationsPaginator"), exports);
+tslib_1.__exportStar(require("./ListPaymentsPaginator"), exports);
+tslib_1.__exportStar(require("./ListPayoutsPaginator"), exports);
+tslib_1.__exportStar(require("./SearchBillingEntitiesPaginator"), exports);

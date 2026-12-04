@@ -68,6 +68,7 @@ import type {
   DeleteEventDestinationCommandInput,
   DeleteEventDestinationCommandOutput,
 } from "./commands/DeleteEventDestinationCommand";
+import type { GetBillingEntityCommandInput, GetBillingEntityCommandOutput } from "./commands/GetBillingEntityCommand";
 import type { GetClaimCommandInput, GetClaimCommandOutput } from "./commands/GetClaimCommand";
 import type { GetClaimTimelineCommandInput, GetClaimTimelineCommandOutput } from "./commands/GetClaimTimelineCommand";
 import type {
@@ -82,6 +83,8 @@ import type {
   GetEventDestinationSecretCommandInput,
   GetEventDestinationSecretCommandOutput,
 } from "./commands/GetEventDestinationSecretCommand";
+import type { GetPaymentCommandInput, GetPaymentCommandOutput } from "./commands/GetPaymentCommand";
+import type { GetPayoutCommandInput, GetPayoutCommandOutput } from "./commands/GetPayoutCommand";
 import type {
   GetProfessionalClaimSubmissionCommandInput,
   GetProfessionalClaimSubmissionCommandOutput,
@@ -95,10 +98,16 @@ import type {
   ListEventDestinationsCommandInput,
   ListEventDestinationsCommandOutput,
 } from "./commands/ListEventDestinationsCommand";
+import type { ListPaymentsCommandInput, ListPaymentsCommandOutput } from "./commands/ListPaymentsCommand";
+import type { ListPayoutsCommandInput, ListPayoutsCommandOutput } from "./commands/ListPayoutsCommand";
 import type {
   RotateEventDestinationSecretCommandInput,
   RotateEventDestinationSecretCommandOutput,
 } from "./commands/RotateEventDestinationSecretCommand";
+import type {
+  SearchBillingEntitiesCommandInput,
+  SearchBillingEntitiesCommandOutput,
+} from "./commands/SearchBillingEntitiesCommand";
 import type {
   UpdateEventDestinationCommandInput,
   UpdateEventDestinationCommandOutput,
@@ -127,16 +136,22 @@ export type ServiceInputTypes =
   | CreateEventDestinationCommandInput
   | CreateProfessionalClaimSubmissionCommandInput
   | DeleteEventDestinationCommandInput
+  | GetBillingEntityCommandInput
   | GetClaimCommandInput
   | GetClaimTimelineCommandInput
   | GetEventDestinationCommandInput
   | GetEventDestinationEventCommandInput
   | GetEventDestinationSecretCommandInput
+  | GetPaymentCommandInput
+  | GetPayoutCommandInput
   | GetProfessionalClaimSubmissionCommandInput
   | ListClaimsCommandInput
   | ListEventDestinationEventsCommandInput
   | ListEventDestinationsCommandInput
+  | ListPaymentsCommandInput
+  | ListPayoutsCommandInput
   | RotateEventDestinationSecretCommandInput
+  | SearchBillingEntitiesCommandInput
   | UpdateEventDestinationCommandInput
   | ValidateProfessionalClaimSubmissionCommandInput;
 
@@ -148,16 +163,22 @@ export type ServiceOutputTypes =
   | CreateEventDestinationCommandOutput
   | CreateProfessionalClaimSubmissionCommandOutput
   | DeleteEventDestinationCommandOutput
+  | GetBillingEntityCommandOutput
   | GetClaimCommandOutput
   | GetClaimTimelineCommandOutput
   | GetEventDestinationCommandOutput
   | GetEventDestinationEventCommandOutput
   | GetEventDestinationSecretCommandOutput
+  | GetPaymentCommandOutput
+  | GetPayoutCommandOutput
   | GetProfessionalClaimSubmissionCommandOutput
   | ListClaimsCommandOutput
   | ListEventDestinationEventsCommandOutput
   | ListEventDestinationsCommandOutput
+  | ListPaymentsCommandOutput
+  | ListPayoutsCommandOutput
   | RotateEventDestinationSecretCommandOutput
+  | SearchBillingEntitiesCommandOutput
   | UpdateEventDestinationCommandOutput
   | ValidateProfessionalClaimSubmissionCommandOutput;
 

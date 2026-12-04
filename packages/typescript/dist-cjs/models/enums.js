@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EligibilityCheckServiceDeliveryLimitQuantityQualifier = exports.EligibilityCheckServiceDeliveryLimitPeriodQualifier = exports.EligibilityCheckServiceDeliveryLimitFrequencyQualifier = exports.EligibilityCheckServiceDeliveryLimitSchedule = exports.EligibilityCheckServiceDeliveryLimitPattern = exports.EligibilityCheckResponseServiceCodeSystem = exports.EligibilityCheckRelatedEntityIdentifierCode = exports.EligibilityCheckEntityRelationship = exports.EligibilityCheckPriorAuthIndicator = exports.EligibilityCheckNetworkIndicator = exports.EligibilityCheckInsuranceType = exports.EligibilityCheckDiagnosisCodeSystem = exports.EligibilityCheckCoverageLevel = exports.EligibilityCheckPayerEntityIdentifierCode = exports.EligibilityCheckTraceType = exports.EligibilityCheckResponseErrorLocation = exports.EligibilityCheckDependentRelationship = exports.EligibilityCheckEntityProviderCode = exports.EligibilityCheckMaintenanceIndicator = exports.EligibilityCheckResponsePatientGender = exports.EligibilityCheckRequestProviderType = exports.EligibilityCheckRequestServiceCodeSystem = exports.EligibilityCheckPlaceOfServiceCode = exports.EligibilityCheckRequestDependentRelationship = exports.EligibilityCheckRequestEntityProviderCode = exports.EligibilityCheckRequestPatientGender = exports.ClaimStatus = exports.ClaimPaymentInformationStatusCode = exports.ClaimStatusReportedBy = exports.ClaimType = exports.ClaimAcknowledgmentStatus = exports.ProfessionalClaimSubmissionPurchasedServiceProviderEntityType = exports.ProfessionalClaimSubmissionDrugIdentificationUnitOfMeasure = exports.ProfessionalClaimSubmissionPurpose = exports.ProfessionalClaimSubmissionPatientRelationshipToInsured = exports.ProfessionalClaimSubmissionResponsibilityLevel = exports.ProfessionalClaimSubmissionOtherInsuredRelationshipToInsured = exports.ProfessionalClaimSubmissionMedicareSecondaryInsuranceType = exports.ProfessionalClaimSubmissionClaimFilingIndicator = exports.ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = exports.ProfessionalClaimSubmissionInsuranceType = exports.ProfessionalClaimSubmissionGenderCode = exports.ProfessionalClaimSubmissionClaimFrequencyCode = exports.ProfessionalClaimSubmissionEPSDTReferralConditionIndicator = exports.ProfessionalClaimSubmissionAttachmentTransmissionCode = exports.ProfessionalClaimSubmissionAttachmentReportTypeCode = exports.ProfessionalClaimSubmissionProviderSignature = exports.ProfessionalClaimSubmissionProviderAcceptsAssignment = exports.ProfessionalClaimSubmissionReleaseOfInformationCode = exports.ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator = void 0;
-exports.EventDestinationsEventStatus = exports.EventDestinationsEventPayloadObjectType = exports.EventDestinationsEventEnvironment = exports.EventDestinationsDestinationStatus = exports.EventDestinationsDestinationInputStatus = exports.EligibilityCheckProviderEntityIdentifierCode = exports.EligibilityCheckCoverageStatus = exports.EligibilityCheckInvalidEntryReasonCode = exports.EligibilityCheckQuantityQualifier = exports.EligibilityCheckTimePeriod = void 0;
+exports.PayoutStatus = exports.TransactionPurpose = exports.AchSettlementSchedule = exports.PaymentStatus = exports.BillingEntityCapability = exports.EventDestinationsEventStatus = exports.EventDestinationsEventPayloadObjectType = exports.EventDestinationsEventEnvironment = exports.EventDestinationsDestinationStatus = exports.EventDestinationsDestinationInputStatus = exports.EligibilityCheckProviderEntityIdentifierCode = exports.EligibilityCheckCoverageStatus = exports.EligibilityCheckInvalidEntryReasonCode = exports.EligibilityCheckQuantityQualifier = exports.EligibilityCheckTimePeriod = void 0;
 exports.ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator = {
     NO: "NO",
     NOT_APPLICABLE: "NOT_APPLICABLE",
@@ -669,5 +669,28 @@ exports.EventDestinationsEventPayloadObjectType = {
 exports.EventDestinationsEventStatus = {
     DELIVERED: "DELIVERED",
     FAILED: "FAILED",
+    PENDING: "PENDING",
+};
+exports.BillingEntityCapability = {
+    PAYMENT: "PAYMENT",
+    PAYOUT: "PAYOUT",
+};
+exports.PaymentStatus = {
+    FAILED: "FAILED",
+    PENDING: "PENDING",
+    SETTLED: "SETTLED",
+};
+exports.AchSettlementSchedule = {
+    FUTURE_DATED: "FUTURE_DATED",
+    SAME_DAY: "SAME_DAY",
+};
+exports.TransactionPurpose = {
+    PAYMENT: "PAYMENT",
+    VERIFICATION: "VERIFICATION",
+};
+exports.PayoutStatus = {
+    FAILED: "FAILED",
+    IN_TRANSIT: "IN_TRANSIT",
+    PAID_OUT: "PAID_OUT",
     PENDING: "PENDING",
 };

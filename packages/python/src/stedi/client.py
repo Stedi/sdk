@@ -25,12 +25,17 @@ from .models import (
     DELETE_EVENT_DESTINATION,
     DeleteEventDestinationInput,
     DeleteEventDestinationOutput,
+    GET_BILLING_ENTITY,
     GET_CLAIM,
     GET_CLAIM_TIMELINE,
     GET_EVENT_DESTINATION,
     GET_EVENT_DESTINATION_EVENT,
     GET_EVENT_DESTINATION_SECRET,
+    GET_PAYMENT,
+    GET_PAYOUT,
     GET_PROFESSIONAL_CLAIM_SUBMISSION,
+    GetBillingEntityInput,
+    GetBillingEntityOutput,
     GetClaimInput,
     GetClaimOutput,
     GetClaimTimelineInput,
@@ -41,20 +46,33 @@ from .models import (
     GetEventDestinationOutput,
     GetEventDestinationSecretInput,
     GetEventDestinationSecretOutput,
+    GetPaymentInput,
+    GetPaymentOutput,
+    GetPayoutInput,
+    GetPayoutOutput,
     GetProfessionalClaimSubmissionInput,
     GetProfessionalClaimSubmissionOutput,
     LIST_CLAIMS,
     LIST_EVENT_DESTINATIONS,
     LIST_EVENT_DESTINATION_EVENTS,
+    LIST_PAYMENTS,
+    LIST_PAYOUTS,
     ListClaimsInput,
     ListClaimsOutput,
     ListEventDestinationEventsInput,
     ListEventDestinationEventsOutput,
     ListEventDestinationsInput,
     ListEventDestinationsOutput,
+    ListPaymentsInput,
+    ListPaymentsOutput,
+    ListPayoutsInput,
+    ListPayoutsOutput,
     ROTATE_EVENT_DESTINATION_SECRET,
     RotateEventDestinationSecretInput,
     RotateEventDestinationSecretOutput,
+    SEARCH_BILLING_ENTITIES,
+    SearchBillingEntitiesInput,
+    SearchBillingEntitiesOutput,
     UPDATE_EVENT_DESTINATION,
     UpdateEventDestinationInput,
     UpdateEventDestinationOutput,
@@ -930,6 +948,324 @@ class Stedi:
         call = ClientCall(
             input=input,
             operation=UPDATE_EVENT_DESTINATION,
+            context=TypedProperties({"config": config}),
+            interceptor=InterceptorChain(config.interceptors),
+            auth_scheme_resolver=config.auth_scheme_resolver,
+            supported_auth_schemes=config.auth_schemes,
+            endpoint_resolver=config.endpoint_resolver,
+            retry_strategy=retry_strategy,
+        )
+
+        return await pipeline(call)
+
+    async def get_billing_entity(
+        self,
+        input: GetBillingEntityInput,
+        plugins: list[Plugin] | None = None
+    ) -> GetBillingEntityOutput:
+        """
+        Retrieves a billing entity, including its legal structure and name, tax
+        ID, and capabilities
+
+        Args:
+            input:
+                An instance of `GetBillingEntityInput`.
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetBillingEntityOutput`.
+        """
+        operation_plugins: list[Plugin] = [
+
+        ]
+        if plugins:
+            operation_plugins.extend(plugins)
+        config = deepcopy(self._config)
+        for plugin in operation_plugins:
+            plugin(config)
+        if config.protocol is None or config.transport is None:
+            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
+
+        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
+            retry_strategy=config.retry_strategy
+        )
+
+        pipeline = RequestPipeline(
+            protocol=config.protocol,
+            transport=config.transport
+        )
+        call = ClientCall(
+            input=input,
+            operation=GET_BILLING_ENTITY,
+            context=TypedProperties({"config": config}),
+            interceptor=InterceptorChain(config.interceptors),
+            auth_scheme_resolver=config.auth_scheme_resolver,
+            supported_auth_schemes=config.auth_schemes,
+            endpoint_resolver=config.endpoint_resolver,
+            retry_strategy=retry_strategy,
+        )
+
+        return await pipeline(call)
+
+    async def get_payment(
+        self,
+        input: GetPaymentInput,
+        plugins: list[Plugin] | None = None
+    ) -> GetPaymentOutput:
+        """
+        Retrieves a payment, including its status, amount, and transaction
+        details
+
+        Args:
+            input:
+                An instance of `GetPaymentInput`.
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetPaymentOutput`.
+        """
+        operation_plugins: list[Plugin] = [
+
+        ]
+        if plugins:
+            operation_plugins.extend(plugins)
+        config = deepcopy(self._config)
+        for plugin in operation_plugins:
+            plugin(config)
+        if config.protocol is None or config.transport is None:
+            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
+
+        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
+            retry_strategy=config.retry_strategy
+        )
+
+        pipeline = RequestPipeline(
+            protocol=config.protocol,
+            transport=config.transport
+        )
+        call = ClientCall(
+            input=input,
+            operation=GET_PAYMENT,
+            context=TypedProperties({"config": config}),
+            interceptor=InterceptorChain(config.interceptors),
+            auth_scheme_resolver=config.auth_scheme_resolver,
+            supported_auth_schemes=config.auth_schemes,
+            endpoint_resolver=config.endpoint_resolver,
+            retry_strategy=retry_strategy,
+        )
+
+        return await pipeline(call)
+
+    async def get_payout(
+        self,
+        input: GetPayoutInput,
+        plugins: list[Plugin] | None = None
+    ) -> GetPayoutOutput:
+        """
+        Retrieves a payout, including its status, amount, and ACH transfer
+        details
+
+        Args:
+            input:
+                An instance of `GetPayoutInput`.
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `GetPayoutOutput`.
+        """
+        operation_plugins: list[Plugin] = [
+
+        ]
+        if plugins:
+            operation_plugins.extend(plugins)
+        config = deepcopy(self._config)
+        for plugin in operation_plugins:
+            plugin(config)
+        if config.protocol is None or config.transport is None:
+            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
+
+        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
+            retry_strategy=config.retry_strategy
+        )
+
+        pipeline = RequestPipeline(
+            protocol=config.protocol,
+            transport=config.transport
+        )
+        call = ClientCall(
+            input=input,
+            operation=GET_PAYOUT,
+            context=TypedProperties({"config": config}),
+            interceptor=InterceptorChain(config.interceptors),
+            auth_scheme_resolver=config.auth_scheme_resolver,
+            supported_auth_schemes=config.auth_schemes,
+            endpoint_resolver=config.endpoint_resolver,
+            retry_strategy=retry_strategy,
+        )
+
+        return await pipeline(call)
+
+    async def list_payments(
+        self,
+        input: ListPaymentsInput,
+        plugins: list[Plugin] | None = None
+    ) -> ListPaymentsOutput:
+        """
+        Lists the payments to your account, with optional filtering and
+        pagination
+
+        Args:
+            input:
+                An instance of `ListPaymentsInput`.
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListPaymentsOutput`.
+        """
+        operation_plugins: list[Plugin] = [
+
+        ]
+        if plugins:
+            operation_plugins.extend(plugins)
+        config = deepcopy(self._config)
+        for plugin in operation_plugins:
+            plugin(config)
+        if config.protocol is None or config.transport is None:
+            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
+
+        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
+            retry_strategy=config.retry_strategy
+        )
+
+        pipeline = RequestPipeline(
+            protocol=config.protocol,
+            transport=config.transport
+        )
+        call = ClientCall(
+            input=input,
+            operation=LIST_PAYMENTS,
+            context=TypedProperties({"config": config}),
+            interceptor=InterceptorChain(config.interceptors),
+            auth_scheme_resolver=config.auth_scheme_resolver,
+            supported_auth_schemes=config.auth_schemes,
+            endpoint_resolver=config.endpoint_resolver,
+            retry_strategy=retry_strategy,
+        )
+
+        return await pipeline(call)
+
+    async def list_payouts(
+        self,
+        input: ListPayoutsInput,
+        plugins: list[Plugin] | None = None
+    ) -> ListPayoutsOutput:
+        """
+        Lists the payouts to your external bank accounts, with optional
+        filtering and pagination
+
+        Args:
+            input:
+                An instance of `ListPayoutsInput`.
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `ListPayoutsOutput`.
+        """
+        operation_plugins: list[Plugin] = [
+
+        ]
+        if plugins:
+            operation_plugins.extend(plugins)
+        config = deepcopy(self._config)
+        for plugin in operation_plugins:
+            plugin(config)
+        if config.protocol is None or config.transport is None:
+            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
+
+        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
+            retry_strategy=config.retry_strategy
+        )
+
+        pipeline = RequestPipeline(
+            protocol=config.protocol,
+            transport=config.transport
+        )
+        call = ClientCall(
+            input=input,
+            operation=LIST_PAYOUTS,
+            context=TypedProperties({"config": config}),
+            interceptor=InterceptorChain(config.interceptors),
+            auth_scheme_resolver=config.auth_scheme_resolver,
+            supported_auth_schemes=config.auth_schemes,
+            endpoint_resolver=config.endpoint_resolver,
+            retry_strategy=retry_strategy,
+        )
+
+        return await pipeline(call)
+
+    async def search_billing_entities(
+        self,
+        input: SearchBillingEntitiesInput,
+        plugins: list[Plugin] | None = None
+    ) -> SearchBillingEntitiesOutput:
+        """
+        Lists the billing entities in your Stedi account, with an optional tax
+        ID filter and pagination
+
+        Args:
+            input:
+                An instance of `SearchBillingEntitiesInput`.
+            plugins:
+                A list of callables that modify the configuration dynamically.
+                Changes made by these plugins only apply for the duration of the
+                operation execution and will not affect any other operation
+                invocations.
+
+        Returns:
+            An instance of `SearchBillingEntitiesOutput`.
+        """
+        operation_plugins: list[Plugin] = [
+
+        ]
+        if plugins:
+            operation_plugins.extend(plugins)
+        config = deepcopy(self._config)
+        for plugin in operation_plugins:
+            plugin(config)
+        if config.protocol is None or config.transport is None:
+            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
+
+        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
+            retry_strategy=config.retry_strategy
+        )
+
+        pipeline = RequestPipeline(
+            protocol=config.protocol,
+            transport=config.transport
+        )
+        call = ClientCall(
+            input=input,
+            operation=SEARCH_BILLING_ENTITIES,
             context=TypedProperties({"config": config}),
             interceptor=InterceptorChain(config.interceptors),
             auth_scheme_resolver=config.auth_scheme_resolver,

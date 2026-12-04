@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.EventDestinationsLimitExceededException = exports.ContentTooLargeException = exports.EligibilityCheckThrottledException = exports.EligibilityCheckSerializationException = exports.EligibilityCheckNonUsOriginException = exports.EligibilityCheckInvalidParticipantException = exports.NotFoundException = exports.TooManyRequestsException = exports.InvalidRequestException = exports.InternalServerException = exports.ForbiddenException = exports.ConflictException = exports.AuthenticationFailedException = void 0;
+exports.ValidationException = exports.EventDestinationsLimitExceededException = exports.ContentTooLargeException = exports.EligibilityCheckThrottledException = exports.EligibilityCheckSerializationException = exports.EligibilityCheckNonUsOriginException = exports.EligibilityCheckInvalidParticipantException = exports.NotFoundException = exports.TooManyRequestsException = exports.InvalidRequestException = exports.InternalServerException = exports.ForbiddenException = exports.ConflictException = exports.AuthenticationFailedException = void 0;
 const StediServiceException_1 = require("./StediServiceException");
 class AuthenticationFailedException extends StediServiceException_1.StediServiceException {
     static shapeId = "com.stedi.smithy.model.errors#AuthenticationFailedException";
@@ -265,3 +265,19 @@ class EventDestinationsLimitExceededException extends StediServiceException_1.St
     }
 }
 exports.EventDestinationsLimitExceededException = EventDestinationsLimitExceededException;
+class ValidationException extends StediServiceException_1.StediServiceException {
+    static shapeId = "smithy.framework#ValidationException";
+    name = "ValidationException";
+    $fault = "client";
+    fieldList;
+    constructor(opts) {
+        super({
+            name: "ValidationException",
+            $fault: "client",
+            ...opts,
+        });
+        Object.setPrototypeOf(this, ValidationException.prototype);
+        this.fieldList = opts.fieldList;
+    }
+}
+exports.ValidationException = ValidationException;

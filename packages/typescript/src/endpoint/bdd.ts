@@ -3,20 +3,23 @@ import { BinaryDecisionDiagram } from "@smithy/core/endpoints";
 
 const a="stringEquals",
 b={"ref":"Endpoint"},
-c={"ref":"ServiceComponent"};
+c={"ref":"ServiceComponent"},
+d={};
 const _data={
   conditions: [
     ["isSet",[b]],
     [a,[c,"EventsService"]],
     [a,[c,"SdkClaimsService"]],
-    [a,[c,"SdkEligibilityCheckService"]]
+    [a,[c,"SdkEligibilityCheckService"]],
+    [a,[c,"Treasury"]]
   ],
   results: [
     [-1],
-    [b,{}],
-    ["https://events.us.stedi.com",{}],
-    ["https://claims.us.stedi.com",{}],
-    ["https://healthcare.us.stedi.com",{}],
+    [b,d],
+    ["https://events.us.stedi.com",d],
+    ["https://claims.us.stedi.com",d],
+    ["https://healthcare.us.stedi.com",d],
+    ["https://treasury.us.stedi.com",d],
     [-1,"Unknown ServiceComponent"]
   ]
 };
@@ -28,7 +31,8 @@ const nodes = new Int32Array([
   0, r + 1, 3,
   1, r + 2, 4,
   2, r + 3, 5,
-  3, r + 4, r + 5,
+  3, r + 4, 6,
+  4, r + 5, r + 6,
 ]);
 export const bdd = BinaryDecisionDiagram.from(
   nodes, root, _data.conditions, _data.results

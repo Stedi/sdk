@@ -667,3 +667,26 @@ export const EventDestinationsEventStatus = {
     FAILED: "FAILED",
     PENDING: "PENDING",
 };
+export const BillingEntityCapability = {
+    PAYMENT: "PAYMENT",
+    PAYOUT: "PAYOUT",
+};
+export const PaymentStatus = {
+    FAILED: "FAILED",
+    PENDING: "PENDING",
+    SETTLED: "SETTLED",
+};
+export const AchSettlementSchedule = {
+    FUTURE_DATED: "FUTURE_DATED",
+    SAME_DAY: "SAME_DAY",
+};
+export const TransactionPurpose = {
+    PAYMENT: "PAYMENT",
+    VERIFICATION: "VERIFICATION",
+};
+export const PayoutStatus = {
+    FAILED: "FAILED",
+    IN_TRANSIT: "IN_TRANSIT",
+    PAID_OUT: "PAID_OUT",
+    PENDING: "PENDING",
+};

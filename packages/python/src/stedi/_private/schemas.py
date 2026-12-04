@@ -17600,6 +17600,2800 @@ UPDATE_EVENT_DESTINATION = Schema(
 
 )
 
+VALIDATION_EXCEPTION_FIELD = Schema.collection(
+    id=ShapeID("smithy.framework#ValidationExceptionField"),
+
+    members={
+        "path": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "message": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+VALIDATION_EXCEPTION_FIELD_LIST = Schema.collection(
+    id=ShapeID("smithy.framework#ValidationExceptionFieldList"),
+    shape_type=ShapeType.LIST,
+    members={
+        "member": {
+            "target": VALIDATION_EXCEPTION_FIELD,
+        },
+
+    }
+)
+
+VALIDATION_EXCEPTION = Schema.collection(
+    id=ShapeID("smithy.framework#ValidationException"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#error"), value="client"),
+
+    ],
+    members={
+        "message": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "fieldList": {
+            "target": VALIDATION_EXCEPTION_FIELD_LIST,
+        },
+
+    }
+)
+
+ENTITY_ID = Schema(
+    id=ShapeID("stedi.treasury#EntityId"),
+    shape_type=ShapeType.STRING,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#pattern"), value="^[a-z]{3,5}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"),
+
+    ],
+
+)
+
+GET_BILLING_ENTITY_INPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#GetBillingEntityInput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#input")),
+
+    ],
+    members={
+        "billingEntityId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#httpLabel")),
+
+            ],
+        },
+
+    }
+)
+
+BILLING_ENTITY_CAPABILITY = Schema.collection(
+    id=ShapeID("stedi.treasury#BillingEntityCapability"),
+    shape_type=ShapeType.ENUM,
+    members={
+        "PAYMENT": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYMENT"),
+
+            ],
+        },
+
+        "PAYOUT": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYOUT"),
+
+            ],
+        },
+
+    }
+)
+
+BILLING_ENTITY_CAPABILITIES = Schema.collection(
+    id=ShapeID("stedi.treasury#BillingEntityCapabilities"),
+    shape_type=ShapeType.LIST,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#uniqueItems")),
+
+    ],
+    members={
+        "member": {
+            "target": BILLING_ENTITY_CAPABILITY,
+        },
+
+    }
+)
+
+ORGANIZATION_NAME = Schema.collection(
+    id=ShapeID("stedi.treasury#OrganizationName"),
+
+    members={
+        "name": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
+                        "min": 1,
+                    })),
+
+            ],
+        },
+
+    }
+)
+
+SOLE_PROPRIETOR_NAME = Schema.collection(
+    id=ShapeID("stedi.treasury#SoleProprietorName"),
+
+    members={
+        "firstName": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
+                        "min": 1,
+                    })),
+
+            ],
+        },
+
+        "lastName": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
+                        "min": 1,
+                    })),
+
+            ],
+        },
+
+    }
+)
+
+ENTITY_STRUCTURE = Schema.collection(
+    id=ShapeID("stedi.treasury#EntityStructure"),
+    shape_type=ShapeType.UNION,
+    members={
+        "organization": {
+            "target": ORGANIZATION_NAME,
+        },
+
+        "soleProprietor": {
+            "target": SOLE_PROPRIETOR_NAME,
+        },
+
+    }
+)
+
+TAX_ID_STRING = Schema(
+    id=ShapeID("stedi.treasury#TaxIdString"),
+    shape_type=ShapeType.STRING,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{9}$"),
+        Trait.new(id=ShapeID("smithy.api#sensitive")),
+
+    ],
+
+)
+
+MASKED_TAX_ID_STRING = Schema(
+    id=ShapeID("stedi.treasury#MaskedTaxIdString"),
+    shape_type=ShapeType.STRING,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\*{5}\\d{4}$"),
+        Trait.new(id=ShapeID("smithy.api#sensitive")),
+
+    ],
+
+)
+
+BILLING_ENTITY_TAX_ID = Schema.collection(
+    id=ShapeID("stedi.treasury#BillingEntityTaxId"),
+    shape_type=ShapeType.UNION,
+    members={
+        "ein": {
+            "target": TAX_ID_STRING,
+        },
+
+        "ssn": {
+            "target": MASKED_TAX_ID_STRING,
+        },
+
+    }
+)
+
+GET_BILLING_ENTITY_OUTPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#GetBillingEntityOutput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#output")),
+
+    ],
+    members={
+        "id": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "taxEntityId": {
+            "target": ENTITY_ID,
+        },
+
+        "dbaName": {
+            "target": STRING,
+        },
+
+        "structure": {
+            "target": ENTITY_STRUCTURE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "createdAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "updatedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "capabilities": {
+            "target": BILLING_ENTITY_CAPABILITIES,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "onboardingAttemptId": {
+            "target": ENTITY_ID,
+        },
+
+        "taxId": {
+            "target": BILLING_ENTITY_TAX_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+GET_BILLING_ENTITY = Schema(
+    id=ShapeID("stedi.treasury#GetBillingEntity"),
+    shape_type=ShapeType.OPERATION,
+    traits=[
+        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
+                "ServiceComponent": MappingProxyType({
+                    "value": "Treasury",
+                }),
+            })),
+        Trait.new(id=ShapeID("smithy.api#examples"), value=(
+                MappingProxyType({
+                    "title": "Get a billing entity",
+                    "input": MappingProxyType({
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "dbaName": "Acme Family Medicine",
+                        "structure": MappingProxyType({
+                            "organization": MappingProxyType({
+                                "name": "Acme Medical Group LLC",
+                            }),
+                        }),
+                        "taxId": MappingProxyType({
+                            "ein": "123456789",
+                        }),
+                        "createdAt": "2026-03-01T10:00:00Z",
+                        "updatedAt": "2026-04-04T12:00:00Z",
+                        "capabilities": (
+                            "PAYMENT",
+                            "PAYOUT",
+                        ),
+                        "onboardingAttemptId": "onb_2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Get a sole proprietor billing entity without payouts",
+                    "documentation": "A sole proprietor has a `soleProprietor` structure, and Stedi masks all but the last 4 digits of their SSN in `taxId.ssn`. `capabilities` gains `PAYOUT` once the entity links an active external bank account.",
+                    "input": MappingProxyType({
+                        "billingEntityId": "bil_7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "bil_7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a",
+                        "structure": MappingProxyType({
+                            "soleProprietor": MappingProxyType({
+                                "firstName": "Jane",
+                                "lastName": "Doe",
+                            }),
+                        }),
+                        "taxId": MappingProxyType({
+                            "ssn": "*****4321",
+                        }),
+                        "createdAt": "2026-04-02T15:30:00Z",
+                        "updatedAt": "2026-04-02T15:30:00Z",
+                        "capabilities": (
+                            "PAYMENT",
+                        ),
+                        "onboardingAttemptId": "onb_4d5e6f7a-8b9c-4d0e-8f1a-2b3c4d5e6f7a",
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Billing entity not found",
+                    "documentation": "Stedi returns `NotFoundException` when no billing entity has this identifier.",
+                    "input": MappingProxyType({
+                        "billingEntityId": "bil_00000000-0000-4000-8000-000000000000",
+                    }),
+                    "error": MappingProxyType({
+                        "shapeId": "com.stedi.smithy.model.errors#NotFoundException",
+                        "content": MappingProxyType({
+                            "message": "Billing entity 'bil_00000000-0000-4000-8000-000000000000' does not exist",
+                        }),
+                    }),
+                }),
+            )),
+        Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
+                "method": "GET",
+                "uri": "/2025-11-01/billing-entities/{billingEntityId}",
+                "code": 200,
+            })),
+        Trait.new(id=ShapeID("smithy.api#readonly")),
+
+    ],
+
+)
+
+GET_PAYMENT_INPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#GetPaymentInput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#input")),
+
+    ],
+    members={
+        "paymentId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#httpLabel")),
+
+            ],
+        },
+
+    }
+)
+
+MONETARY_DECIMAL = Schema(
+    id=ShapeID("stedi.treasury#MonetaryDecimal"),
+    shape_type=ShapeType.STRING,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#pattern"), value="^-?\\d+\\.\\d{2}$"),
+
+    ],
+
+)
+
+PAYMENT_AUDIT = Schema.collection(
+    id=ShapeID("stedi.treasury#PaymentAudit"),
+
+    members={
+        "failedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+        "pendingAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "settledAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+    }
+)
+
+STEDI_PAYER_ID = Schema(
+    id=ShapeID("stedi.treasury#StediPayerId"),
+    shape_type=ShapeType.STRING,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
+                "min": 5,
+                "max": 5,
+            })),
+        Trait.new(id=ShapeID("smithy.api#pattern"), value="^[A-Z]{5}$"),
+
+    ],
+
+)
+
+PAYMENT_PAYER_SUMMARY = Schema.collection(
+    id=ShapeID("stedi.treasury#PaymentPayerSummary"),
+
+    members={
+        "name": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "stediPayerId": {
+            "target": STEDI_PAYER_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+PAYMENT_STATUS = Schema.collection(
+    id=ShapeID("stedi.treasury#PaymentStatus"),
+    shape_type=ShapeType.ENUM,
+    members={
+        "FAILED": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FAILED"),
+
+            ],
+        },
+
+        "PENDING": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PENDING"),
+
+            ],
+        },
+
+        "SETTLED": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SETTLED"),
+
+            ],
+        },
+
+    }
+)
+
+PAYMENT_ACH_ACCEPTANCE = Schema.collection(
+    id=ShapeID("stedi.treasury#PaymentAchAcceptance"),
+
+    members={
+        "acceptedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+ACH_SETTLEMENT_SCHEDULE = Schema.collection(
+    id=ShapeID("stedi.treasury#AchSettlementSchedule"),
+    shape_type=ShapeType.ENUM,
+    members={
+        "FUTURE_DATED": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FUTURE_DATED"),
+
+            ],
+        },
+
+        "SAME_DAY": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SAME_DAY"),
+
+            ],
+        },
+
+    }
+)
+
+PAYMENT_ACH_SETTLEMENT = Schema.collection(
+    id=ShapeID("stedi.treasury#PaymentAchSettlement"),
+
+    members={
+        "expectedFundsSettlementAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "schedule": {
+            "target": ACH_SETTLEMENT_SCHEDULE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+TRACE_NUMBER = Schema(
+    id=ShapeID("stedi.treasury#TraceNumber"),
+    shape_type=ShapeType.STRING,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{15}$"),
+
+    ],
+
+)
+
+PAYMENT_ACH_TRANSACTION = Schema.collection(
+    id=ShapeID("stedi.treasury#PaymentAchTransaction"),
+
+    members={
+        "acceptance": {
+            "target": PAYMENT_ACH_ACCEPTANCE,
+        },
+
+        "automaticallyResolvesAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "effectiveDate": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{4}-\\d{2}-\\d{2}$"),
+
+            ],
+        },
+
+        "settlement": {
+            "target": PAYMENT_ACH_SETTLEMENT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "traceNumber": {
+            "target": TRACE_NUMBER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+PAYMENT_CHECK_TRANSACTION = Schema.collection(
+    id=ShapeID("stedi.treasury#PaymentCheckTransaction"),
+
+    members={
+        "checkDepositId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "checkNumber": {
+            "target": STRING,
+        },
+
+    }
+)
+
+PAYMENT_TRANSACTION = Schema.collection(
+    id=ShapeID("stedi.treasury#PaymentTransaction"),
+    shape_type=ShapeType.UNION,
+    members={
+        "ach": {
+            "target": PAYMENT_ACH_TRANSACTION,
+        },
+
+        "check": {
+            "target": PAYMENT_CHECK_TRANSACTION,
+        },
+
+    }
+)
+
+TRANSACTION_PURPOSE = Schema.collection(
+    id=ShapeID("stedi.treasury#TransactionPurpose"),
+    shape_type=ShapeType.ENUM,
+    members={
+        "PAYMENT": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYMENT"),
+
+            ],
+        },
+
+        "VERIFICATION": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VERIFICATION"),
+
+            ],
+        },
+
+    }
+)
+
+GET_PAYMENT_OUTPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#GetPaymentOutput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#output")),
+
+    ],
+    members={
+        "id": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "amount": {
+            "target": MONETARY_DECIMAL,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "billingEntityId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "transaction": {
+            "target": PAYMENT_TRANSACTION,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "companyName": {
+            "target": STRING,
+        },
+
+        "description": {
+            "target": STRING,
+        },
+
+        "status": {
+            "target": PAYMENT_STATUS,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "transactionPurpose": {
+            "target": TRANSACTION_PURPOSE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "reassociationTraceNumber": {
+            "target": STRING,
+        },
+
+        "reassociationTraceSegment": {
+            "target": STRING,
+        },
+
+        "createdAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "updatedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "audit": {
+            "target": PAYMENT_AUDIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "payoutCount": {
+            "target": INTEGER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
+                        "min": 0,
+                    })),
+
+            ],
+        },
+
+        "payer": {
+            "target": PAYMENT_PAYER_SUMMARY,
+        },
+
+    }
+)
+
+GET_PAYMENT = Schema(
+    id=ShapeID("stedi.treasury#GetPayment"),
+    shape_type=ShapeType.OPERATION,
+    traits=[
+        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
+                "ServiceComponent": MappingProxyType({
+                    "value": "Treasury",
+                }),
+            })),
+        Trait.new(id=ShapeID("smithy.api#examples"), value=(
+                MappingProxyType({
+                    "title": "Get a settled ACH payment",
+                    "input": MappingProxyType({
+                        "paymentId": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+                        "amount": "1250.00",
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "payer": MappingProxyType({
+                            "name": "Aetna",
+                            "stediPayerId": "HPQRS",
+                        }),
+                        "transaction": MappingProxyType({
+                            "ach": MappingProxyType({
+                                "traceNumber": "021000021234567",
+                                "effectiveDate": "2026-04-04",
+                                "automaticallyResolvesAt": "2026-04-04T14:30:00Z",
+                                "acceptance": MappingProxyType({
+                                    "acceptedAt": "2026-04-04T12:05:00Z",
+                                }),
+                                "settlement": MappingProxyType({
+                                    "expectedFundsSettlementAt": "2026-04-04T14:30:00Z",
+                                    "schedule": "SAME_DAY",
+                                }),
+                            }),
+                        }),
+                        "companyName": "AETNA HEALTH INC",
+                        "description": "HCCLAIMPMT",
+                        "status": "SETTLED",
+                        "transactionPurpose": "PAYMENT",
+                        "reassociationTraceNumber": "REASSO456",
+                        "reassociationTraceSegment": "TRN*1*REASSO456*1234567890~",
+                        "createdAt": "2026-04-04T12:00:00Z",
+                        "updatedAt": "2026-04-04T12:06:00Z",
+                        "audit": MappingProxyType({
+                            "pendingAt": "2026-04-04T12:00:00Z",
+                            "settledAt": "2026-04-04T12:05:00Z",
+                        }),
+                        "payoutCount": 1,
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Get a pending ACH payment",
+                    "documentation": "This transfer is scheduled to settle on a future date, so `settlement.schedule` is `FUTURE_DATED` and `settlement.expectedFundsSettlementAt` is in the future. `audit` only contains `pendingAt` until the funds arrive.",
+                    "input": MappingProxyType({
+                        "paymentId": "pay_3a4b5c6d-7e8f-4a9b-8c0d-1e2f3a4b5c6d",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "pay_3a4b5c6d-7e8f-4a9b-8c0d-1e2f3a4b5c6d",
+                        "amount": "2400.00",
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "payer": MappingProxyType({
+                            "name": "Aetna",
+                            "stediPayerId": "HPQRS",
+                        }),
+                        "transaction": MappingProxyType({
+                            "ach": MappingProxyType({
+                                "traceNumber": "021000021234570",
+                                "effectiveDate": "2026-04-10",
+                                "automaticallyResolvesAt": "2026-04-10T14:30:00Z",
+                                "settlement": MappingProxyType({
+                                    "expectedFundsSettlementAt": "2026-04-10T14:30:00Z",
+                                    "schedule": "FUTURE_DATED",
+                                }),
+                            }),
+                        }),
+                        "companyName": "AETNA HEALTH INC",
+                        "description": "HCCLAIMPMT",
+                        "status": "PENDING",
+                        "transactionPurpose": "PAYMENT",
+                        "reassociationTraceNumber": "REASSO789",
+                        "reassociationTraceSegment": "TRN*1*REASSO789*1234567890~",
+                        "createdAt": "2026-04-08T08:00:00Z",
+                        "updatedAt": "2026-04-08T08:00:00Z",
+                        "audit": MappingProxyType({
+                            "pendingAt": "2026-04-08T08:00:00Z",
+                        }),
+                        "payoutCount": 0,
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Get a failed ACH payment",
+                    "documentation": "A payment moves to `FAILED` when the bank returns, rejects, or cancels the transfer. This can happen at any point in the lifecycle, so `audit` can contain `failedAt` alongside earlier timestamps.",
+                    "input": MappingProxyType({
+                        "paymentId": "pay_6d5c4b3a-2f1e-4d0c-8b9a-7e6f5d4c3b2a",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "pay_6d5c4b3a-2f1e-4d0c-8b9a-7e6f5d4c3b2a",
+                        "amount": "450.00",
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "payer": MappingProxyType({
+                            "name": "Aetna",
+                            "stediPayerId": "HPQRS",
+                        }),
+                        "transaction": MappingProxyType({
+                            "ach": MappingProxyType({
+                                "traceNumber": "021000021234571",
+                                "effectiveDate": "2026-04-02",
+                                "automaticallyResolvesAt": "2026-04-02T14:30:00Z",
+                                "settlement": MappingProxyType({
+                                    "expectedFundsSettlementAt": "2026-04-02T14:30:00Z",
+                                    "schedule": "SAME_DAY",
+                                }),
+                            }),
+                        }),
+                        "companyName": "AETNA HEALTH INC",
+                        "description": "HCCLAIMPMT",
+                        "status": "FAILED",
+                        "transactionPurpose": "PAYMENT",
+                        "createdAt": "2026-04-02T08:00:00Z",
+                        "updatedAt": "2026-04-02T08:05:00Z",
+                        "audit": MappingProxyType({
+                            "pendingAt": "2026-04-02T08:00:00Z",
+                            "failedAt": "2026-04-02T08:05:00Z",
+                        }),
+                        "payoutCount": 0,
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Get a pending check payment",
+                    "documentation": "Payments from a check deposit contain `transaction.check` instead of `transaction.ach`, and have no ACH trace number or settlement schedule. The `reassociationTraceNumber` is the check number.",
+                    "input": MappingProxyType({
+                        "paymentId": "pay_1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "pay_1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+                        "amount": "875.25",
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "transaction": MappingProxyType({
+                            "check": MappingProxyType({
+                                "checkDepositId": "chk_7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+                                "checkNumber": "10482",
+                            }),
+                        }),
+                        "status": "PENDING",
+                        "transactionPurpose": "PAYMENT",
+                        "reassociationTraceNumber": "10482",
+                        "createdAt": "2026-04-05T09:15:00Z",
+                        "updatedAt": "2026-04-05T09:15:00Z",
+                        "audit": MappingProxyType({
+                            "pendingAt": "2026-04-05T09:15:00Z",
+                        }),
+                        "payoutCount": 0,
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Get a settled check payment",
+                    "documentation": "Once the check's deposit hold releases and the funds settle, Stedi sets `audit.settledAt` and initiates a payout for the payment.",
+                    "input": MappingProxyType({
+                        "paymentId": "pay_8b9c0d1e-2f3a-4b5c-8d6e-7f8a9b0c1d2e",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "pay_8b9c0d1e-2f3a-4b5c-8d6e-7f8a9b0c1d2e",
+                        "amount": "1500.00",
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "transaction": MappingProxyType({
+                            "check": MappingProxyType({
+                                "checkDepositId": "chk_8c9d0e1f-2a3b-4c4d-8e5f-6a7b8c9d0e1f",
+                                "checkNumber": "10483",
+                            }),
+                        }),
+                        "status": "SETTLED",
+                        "transactionPurpose": "PAYMENT",
+                        "reassociationTraceNumber": "10483",
+                        "createdAt": "2026-04-03T09:20:00Z",
+                        "updatedAt": "2026-04-08T15:00:00Z",
+                        "audit": MappingProxyType({
+                            "pendingAt": "2026-04-03T09:20:00Z",
+                            "settledAt": "2026-04-08T15:00:00Z",
+                        }),
+                        "payoutCount": 1,
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Payment not found",
+                    "documentation": "Stedi returns `NotFoundException` when no payment has this identifier.",
+                    "input": MappingProxyType({
+                        "paymentId": "pay_00000000-0000-4000-8000-000000000000",
+                    }),
+                    "error": MappingProxyType({
+                        "shapeId": "com.stedi.smithy.model.errors#NotFoundException",
+                        "content": MappingProxyType({
+                            "message": "Payment pay_00000000-0000-4000-8000-000000000000 does not exist.",
+                        }),
+                    }),
+                }),
+            )),
+        Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
+                "method": "GET",
+                "uri": "/2025-11-01/payments/{paymentId}",
+                "code": 200,
+            })),
+        Trait.new(id=ShapeID("smithy.api#readonly")),
+
+    ],
+
+)
+
+GET_PAYOUT_INPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#GetPayoutInput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#input")),
+
+    ],
+    members={
+        "payoutId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#httpLabel")),
+
+            ],
+        },
+
+    }
+)
+
+PAYOUT_AUDIT = Schema.collection(
+    id=ShapeID("stedi.treasury#PayoutAudit"),
+
+    members={
+        "pendingAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "inTransitAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+        "paidOutAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+        "failedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+    }
+)
+
+PAYOUT_STATUS = Schema.collection(
+    id=ShapeID("stedi.treasury#PayoutStatus"),
+    shape_type=ShapeType.ENUM,
+    members={
+        "FAILED": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FAILED"),
+
+            ],
+        },
+
+        "IN_TRANSIT": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="IN_TRANSIT"),
+
+            ],
+        },
+
+        "PAID_OUT": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAID_OUT"),
+
+            ],
+        },
+
+        "PENDING": {
+            "target": UNIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PENDING"),
+
+            ],
+        },
+
+    }
+)
+
+PAYOUT_ACH_ACKNOWLEDGMENT = Schema.collection(
+    id=ShapeID("stedi.treasury#PayoutAchAcknowledgment"),
+
+    members={
+        "acknowledgedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+    }
+)
+
+PAYOUT_ACH_SETTLEMENT = Schema.collection(
+    id=ShapeID("stedi.treasury#PayoutAchSettlement"),
+
+    members={
+        "settledAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+    }
+)
+
+PAYOUT_ACH_SUBMISSION = Schema.collection(
+    id=ShapeID("stedi.treasury#PayoutAchSubmission"),
+
+    members={
+        "effectiveDate": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{4}-\\d{2}-\\d{2}$"),
+
+            ],
+        },
+
+        "expectedFundsSettlementAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+        "expectedSettlementSchedule": {
+            "target": ACH_SETTLEMENT_SCHEDULE,
+        },
+
+        "submittedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+
+            ],
+        },
+
+    }
+)
+
+PAYOUT_ACH_TRANSACTION = Schema.collection(
+    id=ShapeID("stedi.treasury#PayoutAchTransaction"),
+
+    members={
+        "acknowledgment": {
+            "target": PAYOUT_ACH_ACKNOWLEDGMENT,
+        },
+
+        "settlement": {
+            "target": PAYOUT_ACH_SETTLEMENT,
+        },
+
+        "submission": {
+            "target": PAYOUT_ACH_SUBMISSION,
+        },
+
+        "traceNumber": {
+            "target": TRACE_NUMBER,
+        },
+
+    }
+)
+
+PAYOUT_TRANSACTION = Schema.collection(
+    id=ShapeID("stedi.treasury#PayoutTransaction"),
+    shape_type=ShapeType.UNION,
+    members={
+        "ach": {
+            "target": PAYOUT_ACH_TRANSACTION,
+        },
+
+    }
+)
+
+GET_PAYOUT_OUTPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#GetPayoutOutput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#output")),
+
+    ],
+    members={
+        "id": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "amount": {
+            "target": MONETARY_DECIMAL,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "bankAccountId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "billingEntityId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "externalBankAccountId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "status": {
+            "target": PAYOUT_STATUS,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "transaction": {
+            "target": PAYOUT_TRANSACTION,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "createdAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "updatedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "audit": {
+            "target": PAYOUT_AUDIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "paymentCount": {
+            "target": INTEGER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
+                        "min": 0,
+                    })),
+
+            ],
+        },
+
+    }
+)
+
+GET_PAYOUT = Schema(
+    id=ShapeID("stedi.treasury#GetPayout"),
+    shape_type=ShapeType.OPERATION,
+    traits=[
+        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
+                "ServiceComponent": MappingProxyType({
+                    "value": "Treasury",
+                }),
+            })),
+        Trait.new(id=ShapeID("smithy.api#examples"), value=(
+                MappingProxyType({
+                    "title": "Get a pending payout",
+                    "documentation": "A payout is `PENDING` once Stedi submits a request to transfer the funds. Stedi adds `transaction.ach.submission` at submission, and `acknowledgment` and `settlement` aren't present yet.",
+                    "input": MappingProxyType({
+                        "payoutId": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
+                        "amount": "1250.00",
+                        "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                        "status": "PENDING",
+                        "transaction": MappingProxyType({
+                            "ach": MappingProxyType({
+                                "traceNumber": "021000021234565",
+                                "submission": MappingProxyType({
+                                    "effectiveDate": "2026-04-04",
+                                    "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
+                                    "expectedSettlementSchedule": "SAME_DAY",
+                                    "submittedAt": "2026-04-04T12:30:00Z",
+                                }),
+                            }),
+                        }),
+                        "createdAt": "2026-04-04T12:06:00Z",
+                        "updatedAt": "2026-04-04T12:30:00Z",
+                        "audit": MappingProxyType({
+                            "pendingAt": "2026-04-04T12:06:00Z",
+                        }),
+                        "paymentCount": 1,
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Get a paid-out payout",
+                    "documentation": "Once the funds have been transferred to the external bank account, the payout is `PAID_OUT` and contains `submission`, `acknowledgment`, and `settlement` details.",
+                    "input": MappingProxyType({
+                        "payoutId": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2912",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2912",
+                        "amount": "1042.75",
+                        "bankAccountId": "bnk_b1a2c3d5-e5f6-4a7b-8c9d-0e1f2a3b235d",
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                        "status": "PAID_OUT",
+                        "transaction": MappingProxyType({
+                            "ach": MappingProxyType({
+                                "traceNumber": "021000021234568",
+                                "submission": MappingProxyType({
+                                    "effectiveDate": "2026-04-04",
+                                    "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
+                                    "expectedSettlementSchedule": "SAME_DAY",
+                                    "submittedAt": "2026-04-04T12:30:00Z",
+                                }),
+                                "acknowledgment": MappingProxyType({
+                                    "acknowledgedAt": "2026-04-04T13:00:00Z",
+                                }),
+                                "settlement": MappingProxyType({
+                                    "settledAt": "2026-04-04T17:00:00Z",
+                                }),
+                            }),
+                        }),
+                        "createdAt": "2026-04-04T12:00:00Z",
+                        "updatedAt": "2026-04-04T17:00:00Z",
+                        "audit": MappingProxyType({
+                            "pendingAt": "2026-04-04T12:00:00Z",
+                            "inTransitAt": "2026-04-04T13:00:00Z",
+                            "paidOutAt": "2026-04-04T17:00:00Z",
+                        }),
+                        "paymentCount": 1,
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Get a failed payout",
+                    "documentation": "A payout moves to `FAILED` when the bank returns, rejects, or cancels the transfer. This can happen at any point, so `audit` keeps the earlier timestamps and `settlement` is absent.",
+                    "input": MappingProxyType({
+                        "payoutId": "pyt_c4d5e6f7-a8b9-4c0d-8e1f-2a3b4c5d6e7f",
+                    }),
+                    "output": MappingProxyType({
+                        "id": "pyt_c4d5e6f7-a8b9-4c0d-8e1f-2a3b4c5d6e7f",
+                        "amount": "312.00",
+                        "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                        "status": "FAILED",
+                        "transaction": MappingProxyType({
+                            "ach": MappingProxyType({
+                                "traceNumber": "021000021234569",
+                                "submission": MappingProxyType({
+                                    "effectiveDate": "2026-04-07",
+                                    "expectedFundsSettlementAt": "2026-04-07T17:00:00Z",
+                                    "expectedSettlementSchedule": "SAME_DAY",
+                                    "submittedAt": "2026-04-07T09:15:00Z",
+                                }),
+                                "acknowledgment": MappingProxyType({
+                                    "acknowledgedAt": "2026-04-07T09:45:00Z",
+                                }),
+                            }),
+                        }),
+                        "createdAt": "2026-04-07T09:00:00Z",
+                        "updatedAt": "2026-04-07T14:20:00Z",
+                        "audit": MappingProxyType({
+                            "pendingAt": "2026-04-07T09:00:00Z",
+                            "inTransitAt": "2026-04-07T09:45:00Z",
+                            "failedAt": "2026-04-07T14:20:00Z",
+                        }),
+                        "paymentCount": 1,
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Payout not found",
+                    "documentation": "Stedi returns `NotFoundException` when no payout has this identifier.",
+                    "input": MappingProxyType({
+                        "payoutId": "pyt_00000000-0000-4000-8000-000000000000",
+                    }),
+                    "error": MappingProxyType({
+                        "shapeId": "com.stedi.smithy.model.errors#NotFoundException",
+                        "content": MappingProxyType({
+                            "message": "Payout pyt_00000000-0000-4000-8000-000000000000 does not exist.",
+                        }),
+                    }),
+                }),
+            )),
+        Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
+                "method": "GET",
+                "uri": "/2025-11-01/payouts/{payoutId}",
+                "code": 200,
+            })),
+        Trait.new(id=ShapeID("smithy.api#readonly")),
+
+    ],
+
+)
+
+LIST_PAYMENTS_INPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#ListPaymentsInput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#input")),
+
+    ],
+    members={
+        "pageSize": {
+            "target": PAGE_SIZE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#default"), value=100),
+                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
+                        "min": 1,
+                        "max": 500,
+                    })),
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageSize"),
+
+            ],
+        },
+
+        "pageToken": {
+            "target": PAGE_TOKEN,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageToken"),
+
+            ],
+        },
+
+        "billingEntityId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="billingEntityId"),
+
+            ],
+        },
+
+        "payoutId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="payoutId"),
+
+            ],
+        },
+
+        "checkDepositId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="checkDepositId"),
+
+            ],
+        },
+
+        "checkNumber": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
+                        "min": 1,
+                    })),
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="checkNumber"),
+
+            ],
+        },
+
+        "status": {
+            "target": PAYMENT_STATUS,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="status"),
+
+            ],
+        },
+
+        "achTraceNumber": {
+            "target": TRACE_NUMBER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="achTraceNumber"),
+
+            ],
+        },
+
+        "reassociationTraceNumber": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
+                        "min": 1,
+                    })),
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="reassociationTraceNumber"),
+
+            ],
+        },
+
+        "transactionPurpose": {
+            "target": TRANSACTION_PURPOSE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="transactionPurpose"),
+
+            ],
+        },
+
+    }
+)
+
+PAYMENT = Schema.collection(
+    id=ShapeID("stedi.treasury#Payment"),
+
+    members={
+        "id": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "amount": {
+            "target": MONETARY_DECIMAL,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "billingEntityId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "transaction": {
+            "target": PAYMENT_TRANSACTION,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "companyName": {
+            "target": STRING,
+        },
+
+        "description": {
+            "target": STRING,
+        },
+
+        "status": {
+            "target": PAYMENT_STATUS,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "transactionPurpose": {
+            "target": TRANSACTION_PURPOSE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "reassociationTraceNumber": {
+            "target": STRING,
+        },
+
+        "reassociationTraceSegment": {
+            "target": STRING,
+        },
+
+        "createdAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "updatedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "audit": {
+            "target": PAYMENT_AUDIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "payoutCount": {
+            "target": INTEGER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
+                        "min": 0,
+                    })),
+
+            ],
+        },
+
+        "payer": {
+            "target": PAYMENT_PAYER_SUMMARY,
+        },
+
+    }
+)
+
+PAYMENTS = Schema.collection(
+    id=ShapeID("stedi.treasury#Payments"),
+    shape_type=ShapeType.LIST,
+    members={
+        "member": {
+            "target": PAYMENT,
+        },
+
+    }
+)
+
+LIST_PAYMENTS_OUTPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#ListPaymentsOutput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#output")),
+
+    ],
+    members={
+        "nextPageToken": {
+            "target": PAGE_TOKEN,
+        },
+
+        "items": {
+            "target": PAYMENTS,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+LIST_PAYMENTS = Schema(
+    id=ShapeID("stedi.treasury#ListPayments"),
+    shape_type=ShapeType.OPERATION,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
+                "items": "items",
+                "inputToken": "pageToken",
+                "outputToken": "nextPageToken",
+                "pageSize": "pageSize",
+            })),
+        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
+                "ServiceComponent": MappingProxyType({
+                    "value": "Treasury",
+                }),
+            })),
+        Trait.new(id=ShapeID("smithy.api#examples"), value=(
+                MappingProxyType({
+                    "title": "List payments",
+                    "documentation": "Payments are returned newest first, ordered by creation date.",
+                    "input": MappingProxyType({
+                        "pageSize": 3,
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "pay_3a4b5c6d-7e8f-4a9b-8c0d-1e2f3a4b5c6d",
+                                "amount": "2400.00",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "payer": MappingProxyType({
+                                    "name": "Aetna",
+                                    "stediPayerId": "HPQRS",
+                                }),
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234570",
+                                        "effectiveDate": "2026-04-10",
+                                        "automaticallyResolvesAt": "2026-04-10T14:30:00Z",
+                                        "settlement": MappingProxyType({
+                                            "expectedFundsSettlementAt": "2026-04-10T14:30:00Z",
+                                            "schedule": "FUTURE_DATED",
+                                        }),
+                                    }),
+                                }),
+                                "companyName": "AETNA HEALTH INC",
+                                "description": "HCCLAIMPMT",
+                                "status": "PENDING",
+                                "transactionPurpose": "PAYMENT",
+                                "reassociationTraceNumber": "REASSO789",
+                                "reassociationTraceSegment": "TRN*1*REASSO789*1234567890~",
+                                "createdAt": "2026-04-08T08:00:00Z",
+                                "updatedAt": "2026-04-08T08:00:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-08T08:00:00Z",
+                                }),
+                                "payoutCount": 0,
+                            }),
+                            MappingProxyType({
+                                "id": "pay_1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+                                "amount": "875.25",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "transaction": MappingProxyType({
+                                    "check": MappingProxyType({
+                                        "checkDepositId": "chk_7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+                                        "checkNumber": "10482",
+                                    }),
+                                }),
+                                "status": "PENDING",
+                                "transactionPurpose": "PAYMENT",
+                                "reassociationTraceNumber": "10482",
+                                "createdAt": "2026-04-05T09:15:00Z",
+                                "updatedAt": "2026-04-05T09:15:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-05T09:15:00Z",
+                                }),
+                                "payoutCount": 0,
+                            }),
+                            MappingProxyType({
+                                "id": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+                                "amount": "1250.00",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "payer": MappingProxyType({
+                                    "name": "Aetna",
+                                    "stediPayerId": "HPQRS",
+                                }),
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234567",
+                                        "effectiveDate": "2026-04-04",
+                                        "automaticallyResolvesAt": "2026-04-04T14:30:00Z",
+                                        "acceptance": MappingProxyType({
+                                            "acceptedAt": "2026-04-04T12:05:00Z",
+                                        }),
+                                        "settlement": MappingProxyType({
+                                            "expectedFundsSettlementAt": "2026-04-04T14:30:00Z",
+                                            "schedule": "SAME_DAY",
+                                        }),
+                                    }),
+                                }),
+                                "companyName": "AETNA HEALTH INC",
+                                "description": "HCCLAIMPMT",
+                                "status": "SETTLED",
+                                "transactionPurpose": "PAYMENT",
+                                "reassociationTraceNumber": "REASSO456",
+                                "reassociationTraceSegment": "TRN*1*REASSO456*1234567890~",
+                                "createdAt": "2026-04-04T12:00:00Z",
+                                "updatedAt": "2026-04-04T12:06:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-04T12:00:00Z",
+                                    "settledAt": "2026-04-04T12:05:00Z",
+                                }),
+                                "payoutCount": 1,
+                            }),
+                        ),
+                        "nextPageToken": "eyJpZCI6InBheV85ZjhlN2Q2Yy01YjRhLTRjM2QtOGUyZi0xYTBiOWM4ZDdlNmYifQ",
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "List payments for a billing entity",
+                    "documentation": "Filters combine, so this returns only the payments for one billing entity that are `SETTLED`.",
+                    "input": MappingProxyType({
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "status": "SETTLED",
+                        "pageSize": 50,
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+                                "amount": "1250.00",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "payer": MappingProxyType({
+                                    "name": "Aetna",
+                                    "stediPayerId": "HPQRS",
+                                }),
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234567",
+                                        "effectiveDate": "2026-04-04",
+                                        "automaticallyResolvesAt": "2026-04-04T14:30:00Z",
+                                        "acceptance": MappingProxyType({
+                                            "acceptedAt": "2026-04-04T12:05:00Z",
+                                        }),
+                                        "settlement": MappingProxyType({
+                                            "expectedFundsSettlementAt": "2026-04-04T14:30:00Z",
+                                            "schedule": "SAME_DAY",
+                                        }),
+                                    }),
+                                }),
+                                "companyName": "AETNA HEALTH INC",
+                                "description": "HCCLAIMPMT",
+                                "status": "SETTLED",
+                                "transactionPurpose": "PAYMENT",
+                                "reassociationTraceNumber": "REASSO456",
+                                "reassociationTraceSegment": "TRN*1*REASSO456*1234567890~",
+                                "createdAt": "2026-04-04T12:00:00Z",
+                                "updatedAt": "2026-04-04T12:06:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-04T12:00:00Z",
+                                    "settledAt": "2026-04-04T12:05:00Z",
+                                }),
+                                "payoutCount": 1,
+                            }),
+                            MappingProxyType({
+                                "id": "pay_8b9c0d1e-2f3a-4b5c-8d6e-7f8a9b0c1d2e",
+                                "amount": "1500.00",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "transaction": MappingProxyType({
+                                    "check": MappingProxyType({
+                                        "checkDepositId": "chk_8c9d0e1f-2a3b-4c4d-8e5f-6a7b8c9d0e1f",
+                                        "checkNumber": "10483",
+                                    }),
+                                }),
+                                "status": "SETTLED",
+                                "transactionPurpose": "PAYMENT",
+                                "reassociationTraceNumber": "10483",
+                                "createdAt": "2026-04-03T09:20:00Z",
+                                "updatedAt": "2026-04-08T15:00:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-03T09:20:00Z",
+                                    "settledAt": "2026-04-08T15:00:00Z",
+                                }),
+                                "payoutCount": 1,
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "List the payments in a payout",
+                    "documentation": "Filter by `payoutId` to find the payments included in a payout.",
+                    "input": MappingProxyType({
+                        "payoutId": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+                                "amount": "1250.00",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "payer": MappingProxyType({
+                                    "name": "Aetna",
+                                    "stediPayerId": "HPQRS",
+                                }),
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234567",
+                                        "effectiveDate": "2026-04-04",
+                                        "automaticallyResolvesAt": "2026-04-04T14:30:00Z",
+                                        "acceptance": MappingProxyType({
+                                            "acceptedAt": "2026-04-04T12:05:00Z",
+                                        }),
+                                        "settlement": MappingProxyType({
+                                            "expectedFundsSettlementAt": "2026-04-04T14:30:00Z",
+                                            "schedule": "SAME_DAY",
+                                        }),
+                                    }),
+                                }),
+                                "companyName": "AETNA HEALTH INC",
+                                "description": "HCCLAIMPMT",
+                                "status": "SETTLED",
+                                "transactionPurpose": "PAYMENT",
+                                "reassociationTraceNumber": "REASSO456",
+                                "reassociationTraceSegment": "TRN*1*REASSO456*1234567890~",
+                                "createdAt": "2026-04-04T12:00:00Z",
+                                "updatedAt": "2026-04-04T12:06:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-04T12:00:00Z",
+                                    "settledAt": "2026-04-04T12:05:00Z",
+                                }),
+                                "payoutCount": 1,
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "List verification transactions",
+                    "documentation": "The results include `VERIFICATION` transactions only when you filter for them with `transactionPurpose`.",
+                    "input": MappingProxyType({
+                        "transactionPurpose": "VERIFICATION",
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "pay_5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+                                "amount": "0.02",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "payer": MappingProxyType({
+                                    "name": "Aetna",
+                                    "stediPayerId": "HPQRS",
+                                }),
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000029876543",
+                                        "effectiveDate": "2026-04-03",
+                                        "automaticallyResolvesAt": "2026-04-03T10:45:00Z",
+                                        "acceptance": MappingProxyType({
+                                            "acceptedAt": "2026-04-03T10:45:00Z",
+                                        }),
+                                        "settlement": MappingProxyType({
+                                            "expectedFundsSettlementAt": "2026-04-03T10:45:00Z",
+                                            "schedule": "SAME_DAY",
+                                        }),
+                                    }),
+                                }),
+                                "companyName": "AETNA HEALTH INC",
+                                "status": "SETTLED",
+                                "transactionPurpose": "VERIFICATION",
+                                "createdAt": "2026-04-03T08:00:00Z",
+                                "updatedAt": "2026-04-03T10:45:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-03T08:00:00Z",
+                                    "settledAt": "2026-04-03T10:45:00Z",
+                                }),
+                                "payoutCount": 0,
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Invalid page size",
+                    "documentation": "Stedi returns `ValidationException` when a parameter breaks its constraints, such as a `pageSize` above 500. `fieldList` names each invalid parameter.",
+                    "input": MappingProxyType({
+                        "pageSize": 1000,
+                    }),
+                    "allowConstraintErrors": True,
+                    "error": MappingProxyType({
+                        "shapeId": "smithy.framework#ValidationException",
+                        "content": MappingProxyType({
+                            "message": "1 validation error detected. Value at '/pageSize' failed to satisfy constraint: Member must be between 1 and 500, inclusive",
+                            "fieldList": (
+                                MappingProxyType({
+                                    "path": "/pageSize",
+                                    "message": "Value at '/pageSize' failed to satisfy constraint: Member must be between 1 and 500, inclusive",
+                                }),
+                            ),
+                        }),
+                    }),
+                }),
+            )),
+        Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
+                "method": "GET",
+                "uri": "/2025-11-01/payments",
+                "code": 200,
+            })),
+        Trait.new(id=ShapeID("smithy.api#readonly")),
+
+    ],
+
+)
+
+LIST_PAYOUTS_INPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#ListPayoutsInput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#input")),
+
+    ],
+    members={
+        "pageSize": {
+            "target": PAGE_SIZE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#default"), value=100),
+                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
+                        "min": 1,
+                        "max": 500,
+                    })),
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageSize"),
+
+            ],
+        },
+
+        "pageToken": {
+            "target": PAGE_TOKEN,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageToken"),
+
+            ],
+        },
+
+        "billingEntityId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="billingEntityId"),
+
+            ],
+        },
+
+        "externalBankAccountId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="externalBankAccountId"),
+
+            ],
+        },
+
+        "paymentId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="paymentId"),
+
+            ],
+        },
+
+        "status": {
+            "target": PAYOUT_STATUS,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="status"),
+
+            ],
+        },
+
+        "achTraceNumber": {
+            "target": TRACE_NUMBER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpQuery"), value="achTraceNumber"),
+
+            ],
+        },
+
+    }
+)
+
+PAYOUT = Schema.collection(
+    id=ShapeID("stedi.treasury#Payout"),
+
+    members={
+        "id": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "amount": {
+            "target": MONETARY_DECIMAL,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "bankAccountId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "billingEntityId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "externalBankAccountId": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "status": {
+            "target": PAYOUT_STATUS,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "transaction": {
+            "target": PAYOUT_TRANSACTION,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "createdAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "updatedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "audit": {
+            "target": PAYOUT_AUDIT,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "paymentCount": {
+            "target": INTEGER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
+                        "min": 0,
+                    })),
+
+            ],
+        },
+
+    }
+)
+
+PAYOUTS = Schema.collection(
+    id=ShapeID("stedi.treasury#Payouts"),
+    shape_type=ShapeType.LIST,
+    members={
+        "member": {
+            "target": PAYOUT,
+        },
+
+    }
+)
+
+LIST_PAYOUTS_OUTPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#ListPayoutsOutput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#output")),
+
+    ],
+    members={
+        "nextPageToken": {
+            "target": PAGE_TOKEN,
+        },
+
+        "items": {
+            "target": PAYOUTS,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+LIST_PAYOUTS = Schema(
+    id=ShapeID("stedi.treasury#ListPayouts"),
+    shape_type=ShapeType.OPERATION,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
+                "items": "items",
+                "inputToken": "pageToken",
+                "outputToken": "nextPageToken",
+                "pageSize": "pageSize",
+            })),
+        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
+                "ServiceComponent": MappingProxyType({
+                    "value": "Treasury",
+                }),
+            })),
+        Trait.new(id=ShapeID("smithy.api#examples"), value=(
+                MappingProxyType({
+                    "title": "List payouts",
+                    "documentation": "Payouts are returned newest first, ordered by creation date.",
+                    "input": MappingProxyType({}),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "pyt_c4d5e6f7-a8b9-4c0d-8e1f-2a3b4c5d6e7f",
+                                "amount": "312.00",
+                                "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                                "status": "FAILED",
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234569",
+                                        "submission": MappingProxyType({
+                                            "effectiveDate": "2026-04-07",
+                                            "expectedFundsSettlementAt": "2026-04-07T17:00:00Z",
+                                            "expectedSettlementSchedule": "SAME_DAY",
+                                            "submittedAt": "2026-04-07T09:15:00Z",
+                                        }),
+                                        "acknowledgment": MappingProxyType({
+                                            "acknowledgedAt": "2026-04-07T09:45:00Z",
+                                        }),
+                                    }),
+                                }),
+                                "createdAt": "2026-04-07T09:00:00Z",
+                                "updatedAt": "2026-04-07T14:20:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-07T09:00:00Z",
+                                    "inTransitAt": "2026-04-07T09:45:00Z",
+                                    "failedAt": "2026-04-07T14:20:00Z",
+                                }),
+                                "paymentCount": 1,
+                            }),
+                            MappingProxyType({
+                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
+                                "amount": "1250.00",
+                                "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                                "status": "PENDING",
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234565",
+                                        "submission": MappingProxyType({
+                                            "effectiveDate": "2026-04-04",
+                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
+                                            "expectedSettlementSchedule": "SAME_DAY",
+                                            "submittedAt": "2026-04-04T12:30:00Z",
+                                        }),
+                                    }),
+                                }),
+                                "createdAt": "2026-04-04T12:06:00Z",
+                                "updatedAt": "2026-04-04T12:30:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-04T12:06:00Z",
+                                }),
+                                "paymentCount": 1,
+                            }),
+                            MappingProxyType({
+                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2912",
+                                "amount": "1042.75",
+                                "bankAccountId": "bnk_b1a2c3d5-e5f6-4a7b-8c9d-0e1f2a3b235d",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                                "status": "PAID_OUT",
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234568",
+                                        "submission": MappingProxyType({
+                                            "effectiveDate": "2026-04-04",
+                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
+                                            "expectedSettlementSchedule": "SAME_DAY",
+                                            "submittedAt": "2026-04-04T12:30:00Z",
+                                        }),
+                                        "acknowledgment": MappingProxyType({
+                                            "acknowledgedAt": "2026-04-04T13:00:00Z",
+                                        }),
+                                        "settlement": MappingProxyType({
+                                            "settledAt": "2026-04-04T17:00:00Z",
+                                        }),
+                                    }),
+                                }),
+                                "createdAt": "2026-04-04T12:00:00Z",
+                                "updatedAt": "2026-04-04T17:00:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-04T12:00:00Z",
+                                    "inTransitAt": "2026-04-04T13:00:00Z",
+                                    "paidOutAt": "2026-04-04T17:00:00Z",
+                                }),
+                                "paymentCount": 1,
+                            }),
+                            MappingProxyType({
+                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2910",
+                                "amount": "521.45",
+                                "bankAccountId": "bnk_b1a2c3d5-e5f6-4a7b-8c9d-0e1f2a3b235d",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                                "status": "IN_TRANSIT",
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234566",
+                                        "submission": MappingProxyType({
+                                            "effectiveDate": "2026-04-04",
+                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
+                                            "expectedSettlementSchedule": "SAME_DAY",
+                                            "submittedAt": "2026-04-04T12:30:00Z",
+                                        }),
+                                        "acknowledgment": MappingProxyType({
+                                            "acknowledgedAt": "2026-04-04T13:00:00Z",
+                                        }),
+                                    }),
+                                }),
+                                "createdAt": "2026-04-04T12:00:00Z",
+                                "updatedAt": "2026-04-04T13:00:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-04T12:00:00Z",
+                                    "inTransitAt": "2026-04-04T13:00:00Z",
+                                }),
+                                "paymentCount": 1,
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "List payouts for a billing entity",
+                    "documentation": "Filters combine, so this returns only the payouts for one billing entity that are `PAID_OUT`.",
+                    "input": MappingProxyType({
+                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                        "status": "PAID_OUT",
+                        "pageSize": 25,
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2912",
+                                "amount": "1042.75",
+                                "bankAccountId": "bnk_b1a2c3d5-e5f6-4a7b-8c9d-0e1f2a3b235d",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                                "status": "PAID_OUT",
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234568",
+                                        "submission": MappingProxyType({
+                                            "effectiveDate": "2026-04-04",
+                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
+                                            "expectedSettlementSchedule": "SAME_DAY",
+                                            "submittedAt": "2026-04-04T12:30:00Z",
+                                        }),
+                                        "acknowledgment": MappingProxyType({
+                                            "acknowledgedAt": "2026-04-04T13:00:00Z",
+                                        }),
+                                        "settlement": MappingProxyType({
+                                            "settledAt": "2026-04-04T17:00:00Z",
+                                        }),
+                                    }),
+                                }),
+                                "createdAt": "2026-04-04T12:00:00Z",
+                                "updatedAt": "2026-04-04T17:00:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-04T12:00:00Z",
+                                    "inTransitAt": "2026-04-04T13:00:00Z",
+                                    "paidOutAt": "2026-04-04T17:00:00Z",
+                                }),
+                                "paymentCount": 1,
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "List the payouts for a payment",
+                    "documentation": "Filter by `paymentId` to find the payouts that sent a payment's funds to the external bank account.",
+                    "input": MappingProxyType({
+                        "paymentId": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
+                                "amount": "1250.00",
+                                "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
+                                "status": "PENDING",
+                                "transaction": MappingProxyType({
+                                    "ach": MappingProxyType({
+                                        "traceNumber": "021000021234565",
+                                        "submission": MappingProxyType({
+                                            "effectiveDate": "2026-04-04",
+                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
+                                            "expectedSettlementSchedule": "SAME_DAY",
+                                            "submittedAt": "2026-04-04T12:30:00Z",
+                                        }),
+                                    }),
+                                }),
+                                "createdAt": "2026-04-04T12:06:00Z",
+                                "updatedAt": "2026-04-04T12:30:00Z",
+                                "audit": MappingProxyType({
+                                    "pendingAt": "2026-04-04T12:06:00Z",
+                                }),
+                                "paymentCount": 1,
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Invalid page size",
+                    "documentation": "Stedi returns `ValidationException` when a parameter breaks its constraints, such as a `pageSize` above 500. `fieldList` names each invalid parameter.",
+                    "input": MappingProxyType({
+                        "pageSize": 1000,
+                    }),
+                    "allowConstraintErrors": True,
+                    "error": MappingProxyType({
+                        "shapeId": "smithy.framework#ValidationException",
+                        "content": MappingProxyType({
+                            "message": "1 validation error detected. Value at '/pageSize' failed to satisfy constraint: Member must be between 1 and 500, inclusive",
+                            "fieldList": (
+                                MappingProxyType({
+                                    "path": "/pageSize",
+                                    "message": "Value at '/pageSize' failed to satisfy constraint: Member must be between 1 and 500, inclusive",
+                                }),
+                            ),
+                        }),
+                    }),
+                }),
+            )),
+        Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
+                "method": "GET",
+                "uri": "/2025-11-01/payouts",
+                "code": 200,
+            })),
+        Trait.new(id=ShapeID("smithy.api#readonly")),
+
+    ],
+
+)
+
+SEARCH_BILLING_ENTITIES_INPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#SearchBillingEntitiesInput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#input")),
+
+    ],
+    members={
+        "pageToken": {
+            "target": PAGE_TOKEN,
+        },
+
+        "pageSize": {
+            "target": PAGE_SIZE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#default"), value=100),
+                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
+                        "min": 1,
+                        "max": 500,
+                    })),
+
+            ],
+        },
+
+        "taxId": {
+            "target": TAX_ID_STRING,
+        },
+
+    }
+)
+
+BILLING_ENTITY_SUMMARY = Schema.collection(
+    id=ShapeID("stedi.treasury#BillingEntitySummary"),
+
+    members={
+        "id": {
+            "target": ENTITY_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "taxEntityId": {
+            "target": ENTITY_ID,
+        },
+
+        "dbaName": {
+            "target": STRING,
+        },
+
+        "structure": {
+            "target": ENTITY_STRUCTURE,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "createdAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "updatedAt": {
+            "target": TIMESTAMP,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#timestampFormat"), value="date-time"),
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "capabilities": {
+            "target": BILLING_ENTITY_CAPABILITIES,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "onboardingAttemptId": {
+            "target": ENTITY_ID,
+        },
+
+        "taxId": {
+            "target": BILLING_ENTITY_TAX_ID,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+BILLING_ENTITY_SUMMARIES = Schema.collection(
+    id=ShapeID("stedi.treasury#BillingEntitySummaries"),
+    shape_type=ShapeType.LIST,
+    members={
+        "member": {
+            "target": BILLING_ENTITY_SUMMARY,
+        },
+
+    }
+)
+
+SEARCH_BILLING_ENTITIES_OUTPUT = Schema.collection(
+    id=ShapeID("stedi.treasury#SearchBillingEntitiesOutput"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#output")),
+
+    ],
+    members={
+        "nextPageToken": {
+            "target": PAGE_TOKEN,
+        },
+
+        "items": {
+            "target": BILLING_ENTITY_SUMMARIES,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
+)
+
+SEARCH_BILLING_ENTITIES = Schema(
+    id=ShapeID("stedi.treasury#SearchBillingEntities"),
+    shape_type=ShapeType.OPERATION,
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
+                "items": "items",
+                "inputToken": "pageToken",
+                "outputToken": "nextPageToken",
+                "pageSize": "pageSize",
+            })),
+        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
+                "ServiceComponent": MappingProxyType({
+                    "value": "Treasury",
+                }),
+            })),
+        Trait.new(id=ShapeID("smithy.api#examples"), value=(
+                MappingProxyType({
+                    "title": "Find a billing entity by EIN",
+                    "input": MappingProxyType({
+                        "taxId": "123456789",
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "dbaName": "Acme Family Medicine",
+                                "structure": MappingProxyType({
+                                    "organization": MappingProxyType({
+                                        "name": "Acme Medical Group LLC",
+                                    }),
+                                }),
+                                "taxId": MappingProxyType({
+                                    "ein": "123456789",
+                                }),
+                                "createdAt": "2026-03-01T10:00:00Z",
+                                "updatedAt": "2026-04-04T12:00:00Z",
+                                "capabilities": (
+                                    "PAYMENT",
+                                    "PAYOUT",
+                                ),
+                                "onboardingAttemptId": "onb_2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Find a sole proprietor by SSN",
+                    "documentation": "You search with the full SSN. The response masks all but its last 4 digits.",
+                    "input": MappingProxyType({
+                        "taxId": "987654321",
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "bil_7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a",
+                                "structure": MappingProxyType({
+                                    "soleProprietor": MappingProxyType({
+                                        "firstName": "Jane",
+                                        "lastName": "Doe",
+                                    }),
+                                }),
+                                "taxId": MappingProxyType({
+                                    "ssn": "*****4321",
+                                }),
+                                "createdAt": "2026-04-02T15:30:00Z",
+                                "updatedAt": "2026-04-02T15:30:00Z",
+                                "capabilities": (
+                                    "PAYMENT",
+                                ),
+                                "onboardingAttemptId": "onb_4d5e6f7a-8b9c-4d0e-8f1a-2b3c4d5e6f7a",
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Page through every billing entity",
+                    "documentation": "Send `pageSize` and `pageToken` in the request body, next to `taxId`. Without `taxId`, Stedi returns every billing entity in your account, newest first by creation date.",
+                    "input": MappingProxyType({
+                        "pageSize": 2,
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "bil_7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a",
+                                "structure": MappingProxyType({
+                                    "soleProprietor": MappingProxyType({
+                                        "firstName": "Jane",
+                                        "lastName": "Doe",
+                                    }),
+                                }),
+                                "taxId": MappingProxyType({
+                                    "ssn": "*****4321",
+                                }),
+                                "createdAt": "2026-04-02T15:30:00Z",
+                                "updatedAt": "2026-04-02T15:30:00Z",
+                                "capabilities": (
+                                    "PAYMENT",
+                                ),
+                                "onboardingAttemptId": "onb_4d5e6f7a-8b9c-4d0e-8f1a-2b3c4d5e6f7a",
+                            }),
+                            MappingProxyType({
+                                "id": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+                                "dbaName": "Acme Family Medicine",
+                                "structure": MappingProxyType({
+                                    "organization": MappingProxyType({
+                                        "name": "Acme Medical Group LLC",
+                                    }),
+                                }),
+                                "taxId": MappingProxyType({
+                                    "ein": "123456789",
+                                }),
+                                "createdAt": "2026-03-01T10:00:00Z",
+                                "updatedAt": "2026-04-04T12:00:00Z",
+                                "capabilities": (
+                                    "PAYMENT",
+                                    "PAYOUT",
+                                ),
+                                "onboardingAttemptId": "onb_2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+                            }),
+                        ),
+                        "nextPageToken": "McVPKfSSHLFr4wob_6Yp0GQJsEKYOf67E8cTh1Cl4Dx6yRxroalK-C3LGhv_pnjSNA3-Qc8g4-9ykBWQVPTtbmffT2L13lixPsRMWPbmL4NjDL8P",
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Get the next page of billing entities",
+                    "documentation": "Send the `nextPageToken` value from the previous response as `pageToken` in the request body. The last page has no `nextPageToken`.",
+                    "input": MappingProxyType({
+                        "pageSize": 2,
+                        "pageToken": "McVPKfSSHLFr4wob_6Yp0GQJsEKYOf67E8cTh1Cl4Dx6yRxroalK-C3LGhv_pnjSNA3-Qc8g4-9ykBWQVPTtbmffT2L13lixPsRMWPbmL4NjDL8P",
+                    }),
+                    "output": MappingProxyType({
+                        "items": (
+                            MappingProxyType({
+                                "id": "bil_3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+                                "structure": MappingProxyType({
+                                    "organization": MappingProxyType({
+                                        "name": "Riverside Pediatrics PC",
+                                    }),
+                                }),
+                                "taxId": MappingProxyType({
+                                    "ein": "234567890",
+                                }),
+                                "createdAt": "2026-02-10T14:00:00Z",
+                                "updatedAt": "2026-02-10T14:00:00Z",
+                                "capabilities": (
+                                    "PAYMENT",
+                                ),
+                                "onboardingAttemptId": "onb_5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+                            }),
+                        ),
+                    }),
+                }),
+                MappingProxyType({
+                    "title": "Invalid tax ID",
+                    "documentation": "Stedi returns `ValidationException` when a property breaks its constraints, such as a `taxId` that contains dashes. `fieldList` names each invalid property.",
+                    "input": MappingProxyType({
+                        "taxId": "98-7654321",
+                    }),
+                    "allowConstraintErrors": True,
+                    "error": MappingProxyType({
+                        "shapeId": "smithy.framework#ValidationException",
+                        "content": MappingProxyType({
+                            "message": "1 validation error detected. Value at '/taxId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^\\d{9}$",
+                            "fieldList": (
+                                MappingProxyType({
+                                    "path": "/taxId",
+                                    "message": "Value at '/taxId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^\\d{9}$",
+                                }),
+                            ),
+                        }),
+                    }),
+                }),
+            )),
+        Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
+                "method": "POST",
+                "uri": "/2025-11-01/billing-entities/search",
+                "code": 200,
+            })),
+
+    ],
+
+)
+
 STEDI = Schema(
     id=ShapeID("com.stedi.sdk#Stedi"),
     shape_type=ShapeType.SERVICE,
@@ -17690,6 +20484,23 @@ STEDI = Schema(
                         ),
                         "endpoint": MappingProxyType({
                             "url": "https://healthcare.us.stedi.com",
+                        }),
+                        "type": "endpoint",
+                    }),
+                    MappingProxyType({
+                        "conditions": (
+                            MappingProxyType({
+                                "fn": "stringEquals",
+                                "argv": (
+                                    MappingProxyType({
+                                        "ref": "ServiceComponent",
+                                    }),
+                                    "Treasury",
+                                ),
+                            }),
+                        ),
+                        "endpoint": MappingProxyType({
+                            "url": "https://treasury.us.stedi.com",
                         }),
                         "type": "endpoint",
                     }),

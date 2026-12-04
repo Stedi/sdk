@@ -249,3 +249,18 @@ export class EventDestinationsLimitExceededException extends __BaseException {
         Object.setPrototypeOf(this, EventDestinationsLimitExceededException.prototype);
     }
 }
+export class ValidationException extends __BaseException {
+    static shapeId = "smithy.framework#ValidationException";
+    name = "ValidationException";
+    $fault = "client";
+    fieldList;
+    constructor(opts) {
+        super({
+            name: "ValidationException",
+            $fault: "client",
+            ...opts,
+        });
+        Object.setPrototypeOf(this, ValidationException.prototype);
+        this.fieldList = opts.fieldList;
+    }
+}

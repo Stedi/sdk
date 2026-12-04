@@ -2794,3 +2794,105 @@ export declare const EventDestinationsEventStatus: {
  * @public
  */
 export type EventDestinationsEventStatus = (typeof EventDestinationsEventStatus)[keyof typeof EventDestinationsEventStatus];
+/**
+ * @public
+ * @enum
+ */
+export declare const BillingEntityCapability: {
+    /**
+     * The billing entity can receive payments. Stedi adds this capability once the entity passes onboarding and verification.
+     */
+    readonly PAYMENT: "PAYMENT";
+    /**
+     * The billing entity can receive payouts. Stedi adds this capability once the entity has an active linked external bank account.
+     */
+    readonly PAYOUT: "PAYOUT";
+};
+/**
+ * @public
+ */
+export type BillingEntityCapability = (typeof BillingEntityCapability)[keyof typeof BillingEntityCapability];
+/**
+ * @public
+ * @enum
+ */
+export declare const PaymentStatus: {
+    /**
+     * The bank returned, rejected, or canceled the transfer. This status can occur at any point in the payment lifecycle.
+     */
+    readonly FAILED: "FAILED";
+    /**
+     * Your Stedi Treasury account received the inbound ACH transfer or check deposit and is waiting for the funds to settle.
+     */
+    readonly PENDING: "PENDING";
+    /**
+     * Your Stedi Treasury account received the inbound transfer or check deposit, and the funds are available.
+     */
+    readonly SETTLED: "SETTLED";
+};
+/**
+ * @public
+ */
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus];
+/**
+ * @public
+ * @enum
+ */
+export declare const AchSettlementSchedule: {
+    /**
+     * The transfer is expected to settle on a future date.
+     */
+    readonly FUTURE_DATED: "FUTURE_DATED";
+    /**
+     * The transfer is expected to settle the same day.
+     */
+    readonly SAME_DAY: "SAME_DAY";
+};
+/**
+ * @public
+ */
+export type AchSettlementSchedule = (typeof AchSettlementSchedule)[keyof typeof AchSettlementSchedule];
+/**
+ * @public
+ * @enum
+ */
+export declare const TransactionPurpose: {
+    /**
+     * A payment, such as an Electronic Funds Transfer (EFT) or check deposit.
+     */
+    readonly PAYMENT: "PAYMENT";
+    /**
+     * A bank verification transaction, such as a deposit of less than $1 that a payer sends to verify the account.
+     */
+    readonly VERIFICATION: "VERIFICATION";
+};
+/**
+ * @public
+ */
+export type TransactionPurpose = (typeof TransactionPurpose)[keyof typeof TransactionPurpose];
+/**
+ * @public
+ * @enum
+ */
+export declare const PayoutStatus: {
+    /**
+     * The bank returned, rejected, or canceled the transfer. This status can occur at any point in the payout lifecycle.
+     */
+    readonly FAILED: "FAILED";
+    /**
+     * Stedi's banking partner has begun transferring the funds to the external bank account.
+     */
+    readonly IN_TRANSIT: "IN_TRANSIT";
+    /**
+     * The funds have been successfully transferred to the external bank account.
+     */
+    readonly PAID_OUT: "PAID_OUT";
+    /**
+     * Stedi submitted a request to transfer the funds to the external bank account.
+     */
+    readonly PENDING: "PENDING";
+};
+/**
+ * @public
+ */
+export type PayoutStatus = (typeof PayoutStatus)[keyof typeof PayoutStatus];

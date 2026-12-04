@@ -117,6 +117,17 @@ async def main() -> None:
 | `rotate_event_destination_secret` | Rotates the signing secret for a destination. The previous secret remains valid for the period specified by `previousSecretExpiryHours` (or `0` for immediate invalidation) to allow for a graceful transition. |
 | `update_event_destination` | Updates an existing destination configuration. |
 
+### Treasury
+
+| Method | Description |
+| --- | --- |
+| `get_billing_entity` | Retrieves a billing entity, including its legal structure and name, tax ID, and capabilities |
+| `get_payment` | Retrieves a payment, including its status, amount, and transaction details |
+| `get_payout` | Retrieves a payout, including its status, amount, and ACH transfer details |
+| `list_payments` | Lists the payments to your account, with optional filtering and pagination |
+| `list_payouts` | Lists the payouts to your external bank accounts, with optional filtering and pagination |
+| `search_billing_entities` | Lists the billing entities in your Stedi account, with an optional tax ID filter and pagination |
+
 This list grows as Stedi releases more APIs through the SDK.
 
 ## Configuration

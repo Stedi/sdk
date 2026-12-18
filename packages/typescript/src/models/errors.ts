@@ -129,6 +129,35 @@ export class InvalidRequestException extends __BaseException {
 }
 
 /**
+ * The service is temporarily unable to handle the request. Retry with backoff.
+ * @public
+ */
+export class TemporarilyUnavailableException extends __BaseException {
+  public static readonly shapeId: string = "com.stedi.smithy.model.errors#TemporarilyUnavailableException";
+  readonly name = "TemporarilyUnavailableException" as const;
+  readonly $fault = "server" as const;
+  $retryable = {};
+  /**
+   * The number of seconds to wait before retrying. Absent when the service cannot estimate it.
+   * @public
+   */
+  retryAfterSeconds?: number | undefined;
+
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<TemporarilyUnavailableException, __BaseException>) {
+    super({
+      name: "TemporarilyUnavailableException",
+      $fault: "server",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, TemporarilyUnavailableException.prototype);
+    this.retryAfterSeconds = opts.retryAfterSeconds;
+  }
+}
+
+/**
  * The caller has exceeded a rate limit. Retry with backoff.
  * @public
  */

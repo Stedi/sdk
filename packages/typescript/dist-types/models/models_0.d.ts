@@ -413,9 +413,10 @@ export interface ProfessionalClaimSubmissionAttachment {
      */
     attachmentControlNumber?: string | undefined;
     /**
-     * The unique identifier for an attachment file you previously uploaded to Stedi. This value is returned in the `attachmentId` property of the [Create Claim Attachment (275) JSON](https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-submit-claim-attachment) response. Stedi uses it to generate and submit the 275 claim attachment transaction to the payer.
+     * The unique identifier for an attachment file you previously uploaded to Stedi. This value is returned in the `attachmentId` property of the [Create Claim Attachment (275) JSON](https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-create-claim-attachment) response. Stedi uses it to generate and submit the 275 claim attachment transaction to the payer.
      *  - This property is required when you're submitting attachment files through Stedi.
      *  - You must include either this property or `attachmentControlNumber` in the request, but not both. Including both properties will result in an error.
+     *  - For [paper claims](https://www.stedi.com/docs/healthcare/submit-paper-claims), the attachment must be a PDF. Otherwise, Stedi rejects the claim with an HTTP `400` error.
      * @public
      */
     attachmentId?: string | undefined;
@@ -886,10 +887,17 @@ export interface ProfessionalClaimSubmissionEncounter {
  */
 export interface ProfessionalClaimSubmissionInsured {
     /**
-     * **[CMS-1500 Box 1]** The type of health insurance plan being billed. Pick the type that best matches the plan and payer. For most commercial payers, use `OTHER`.
+     * **[CMS-1500 Box 1]** The type of health insurance plan being billed. Pick the type that best matches the plan and payer. For most commercial payers, use `OTHER` and set `claimFilingIndicator` to the exact plan type.
      * @public
      */
     insuranceType: ProfessionalClaimSubmissionInsuranceType | undefined;
+    /**
+     * The type of plan being billed, such as commercial insurance, Blue Cross Blue Shield, or an HMO.
+     *   - If `insuranceType` is `OTHER`, set this to the plan's actual type, such as `COMMERCIAL_INSURANCE`. If you leave it out, Stedi sends `ZZ` (Mutually Defined), which some payers reject.
+     *   - Otherwise, either omit this property or set it to the value that matches `insuranceType`, which is `MEDICARE_PART_B` for `MEDICARE`, `MEDICAID` for `MEDICAID`, `TRICARE` for `TRICARE`, `VETERANS_AFFAIRS_PLAN` for `CHAMPVA`, or `WORKERS_COMPENSATION_HEALTH_CLAIM` for `FECA_BLK_LUNG`. Stedi rejects any other combination.
+     * @public
+     */
+    claimFilingIndicator?: ProfessionalClaimSubmissionClaimFilingIndicator | undefined;
     /**
      * **[CMS-1500 Box 1a]** The member ID for the insured's insurance policy, typically found on the insurance card. For Medicare claims, this is the insured's Medicare Beneficiary Identifier (MBI).
      * @public
@@ -1127,7 +1135,7 @@ export interface ProfessionalClaimSubmissionPatient {
 export interface ProfessionalClaimSubmissionPayer {
     /**
      * **[CMS-1500 Carrier Block]** The Stedi payer ID for the payer being billed. Visit the [Payer Network](https://www.stedi.com/healthcare/network) for a complete list.
-     *  - You can send requests using the primary payer ID, the Stedi payer ID, or any alias listed in the payer record.
+     *  - You can send requests using the primary payer ID, the Stedi payer ID, or any payer ID alias listed in the payer record. Stedi routes requests that use an [alias](https://www.stedi.com/docs/healthcare/supported-payers#payer-id-aliases) to the correct payer, so you don't need to maintain your own mapping of payer IDs.
      *  - You must include leading 0 characters. Payer IDs are alphanumeric strings and must be treated as complete strings, not integers. For example, use `00540` for SISCO, not `540`.
      * @public
      */
@@ -1452,7 +1460,7 @@ export interface ProfessionalClaimSubmissionServiceLine {
      */
     purchasedService?: ProfessionalClaimSubmissionPurchasedService | undefined;
     /**
-     * A control number you assign to this service line for your own tracking. Each must be unique within the claim. If you don't set it, Stedi sets it for you – a random ULID.
+     * A control number you assign to this service line for your own tracking. Each must be unique within the claim. If you don't set it, Stedi sets it for you - a random ULID.
      * @public
      */
     lineItemControlNumber?: string | undefined;
@@ -1560,6 +1568,58 @@ export interface CreateProfessionalClaimSubmissionInput {
     idempotencyKey?: string | undefined;
 }
 /**
+ * Identifiers for an attachment in the claim.
+ * @public
+ */
+export interface ClaimSubmissionAttachmentReference {
+    /**
+     * The attachment control number included in the claim submission. The payer uses this number to match the attachment to the claim.
+     *   - If you submitted the claim with an `attachmentId` from the [Create Claim Attachment (275) JSON](https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-create-claim-attachment) endpoint, Stedi generated this value. You can use it to find the attachment in the payer's portal.
+     *   - If you submitted the claim with your own `attachmentControlNumber`, this is the value you supplied. Use it when submitting the attachment to the payer through the payer's portal or other methods.
+     * @public
+     */
+    attachmentControlNumber: string | undefined;
+    /**
+     * The `attachmentId` you included in the claim submission. Use it to match attachments you submitted through Stedi to their auto-generated control numbers.
+     *
+     * This property isn't present when you submitted the claim with your own `attachmentControlNumber`.
+     * @public
+     */
+    attachmentId?: string | undefined;
+}
+/**
+ * Identifiers for a service line in the claim.
+ * @public
+ */
+export interface ClaimSubmissionServiceLineReference {
+    /**
+     * The number of the service line in the claim, starting at 1. It matches the service line's position in the `serviceLines` array in the claim submission.
+     * @public
+     */
+    lineNumber: number | undefined;
+    /**
+     * A unique identifier for the service line, matching the value provided for the `serviceLines[].lineItemControlNumber` property in the claim submission. If you didn't provide a value for `lineItemControlNumber`, this property contains a ULID that Stedi generated for the service line.
+     * @public
+     */
+    lineItemControlNumber?: string | undefined;
+}
+/**
+ * Identifiers for the claim and its service lines and attachments, as Stedi sent them to the payer.
+ * @public
+ */
+export interface ClaimSubmissionReferences {
+    /**
+     * Identifiers for the claim's [attachments](https://www.stedi.com/docs/healthcare/submit-claim-attachments), at the claim level and the service line level.
+     * @public
+     */
+    attachments: ClaimSubmissionAttachmentReference[] | undefined;
+    /**
+     * Identifiers for the claim's service lines.
+     * @public
+     */
+    serviceLines: ClaimSubmissionServiceLineReference[] | undefined;
+}
+/**
  * The response to a professional claim submission.
  * @public
  */
@@ -1581,6 +1641,11 @@ export interface CreateProfessionalClaimSubmissionOutput {
      * @public
      */
     errors?: ClaimRejectionError[] | undefined;
+    /**
+     * Identifiers for the claim and its service lines and attachments, as Stedi sent them to the payer. Stedi only returns this object when it sends the claim to the payer.
+     * @public
+     */
+    references?: ClaimSubmissionReferences | undefined;
 }
 /**
  * A single way in which the request failed validation.
@@ -1606,7 +1671,7 @@ export interface GetProfessionalClaimSubmissionInput {
     /**
      * A unique identifier for a specific submission of a claim within Stedi. Stedi generates a submission ID for the initial submission and then a new submission ID for every resubmission of the same claim. This is different from the claim ID, which doesn't change throughout the claim's lifecycle.
      *
-     * You can retrieve this ID from the `submissionId` property in the [Professional Claims CMS-1500 JSON submission endpoint](/docs/healthcare/api-reference/post-healthcare-claims-cms-1500-json) response.
+     * You can retrieve this ID from the `submissionId` property in the [Create Professional Claim JSON endpoint](https://www.stedi.com/docs/healthcare/api-reference/post-create-professional-claim-json) response.
      * @public
      */
     id: string | undefined;
@@ -1953,10 +2018,10 @@ export interface ClaimSummary {
     patientName?: ClaimPatientName | undefined;
     /**
      * The claim's current processing status.
-     *   - `SUBMITTED`: You submitted the claim to Stedi but haven't yet received a 277CA response from Stedi or the payer.
+     *   - `SUBMITTED`: You submitted the claim to Stedi, but the payer hasn't yet acknowledged receipt. A receipt acknowledgment from Stedi or an intermediary clearinghouse doesn't change this status.
      *   - `REJECTED`: Either Stedi or the payer rejected the claim before the start of adjudication. This can happen even when the payer has acknowledged receipt.
      *   - `ACCEPTED`: The payer has accepted the claim into their adjudication system and it's currently being processed or adjudicated.
-     *   - `RECEIVED`: The clearinghouse or payer has acknowledged receipt of the claim. This doesn't mean the claim has been accepted for adjudication.
+     *   - `RECEIVED`: The payer has acknowledged receipt of the claim. This doesn't mean the claim has been accepted for adjudication.
      *   - `PROCESSED`: The payer has adjudicated the claim. Check `totalClaimPaidAmount` to see how much was paid.
      *   - `DENIED`: The payer has denied the claim.
      *   - `UNKNOWN`: Stedi can't determine a single status for this claim, usually because the payer's responses are mixed or incomplete.
@@ -2098,7 +2163,7 @@ export declare namespace ClaimTimelineEvent {
  */
 export interface GetClaimInput {
     /**
-     * A unique identifier for the claim within Stedi. You can retrieve this ID from the `claimId` property in the Create Professional Claim Submission JSON endpoint response or from the List Claims lifecycle endpoint.
+     * A unique identifier for the claim within Stedi. You can retrieve this ID from the `claimId` property in the Create Professional Claim JSON endpoint response or from the List Claims lifecycle endpoint.
      * @public
      */
     id: string | undefined;
@@ -2130,10 +2195,10 @@ export interface GetClaimOutput {
     patientName?: ClaimPatientName | undefined;
     /**
      * The claim's current processing status.
-     *   - `SUBMITTED`: You submitted the claim to Stedi but haven't yet received a 277CA response from Stedi or the payer.
+     *   - `SUBMITTED`: You submitted the claim to Stedi, but the payer hasn't yet acknowledged receipt. A receipt acknowledgment from Stedi or an intermediary clearinghouse doesn't change this status.
      *   - `REJECTED`: Either Stedi or the payer rejected the claim before the start of adjudication. This can happen even when the payer has acknowledged receipt.
      *   - `ACCEPTED`: The payer has accepted the claim into their adjudication system and it's currently being processed or adjudicated.
-     *   - `RECEIVED`: The clearinghouse or payer has acknowledged receipt of the claim. This doesn't mean the claim has been accepted for adjudication.
+     *   - `RECEIVED`: The payer has acknowledged receipt of the claim. This doesn't mean the claim has been accepted for adjudication.
      *   - `PROCESSED`: The payer has adjudicated the claim. Check `totalClaimPaidAmount` to see how much was paid.
      *   - `DENIED`: The payer has denied the claim.
      *   - `UNKNOWN`: Stedi can't determine a single status for this claim, usually because the payer's responses are mixed or incomplete.
@@ -2230,8 +2295,8 @@ export interface ListClaimsInput {
     pageToken?: string | undefined;
     /**
      * Filter for claims with specific statuses. You can include this parameter multiple times to filter for multiple statuses.
-     *   - `SUBMITTED`: You submitted the claim to Stedi but haven't yet received a 277CA response from Stedi or the payer.
-     *   - `RECEIVED`: The clearinghouse or payer has acknowledged receipt of the claim. This doesn't mean the claim has been accepted for adjudication.
+     *   - `SUBMITTED`: You submitted the claim to Stedi, but the payer hasn't yet acknowledged receipt. A receipt acknowledgment from Stedi or an intermediary clearinghouse doesn't change this status.
+     *   - `RECEIVED`: The payer has acknowledged receipt of the claim. This doesn't mean the claim has been accepted for adjudication.
      *   - `ACCEPTED`: The payer has accepted the claim into their adjudication system and it's currently being processed or adjudicated.
      *   - `REJECTED`: Either Stedi or the payer rejected the claim before the start of adjudication. This can happen even when the payer has acknowledged receipt.
      *   - `PROCESSED`: The payer has adjudicated the claim. Check `totalClaimPaidAmount` to see how much was paid.

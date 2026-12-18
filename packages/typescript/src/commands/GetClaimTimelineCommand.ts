@@ -137,6 +137,9 @@ export interface GetClaimTimelineCommandOutput extends GetClaimTimelineOutput, _
  * @throws {@link NotFoundException} (client fault)
  *  The requested resource does not exist.
  *
+ * @throws {@link TemporarilyUnavailableException} (server fault)
+ *  The service is temporarily unable to handle the request. Retry with backoff.
+ *
  * @throws {@link TooManyRequestsException} (client fault)
  *  The caller has exceeded a rate limit. Retry with backoff.
  *
@@ -200,7 +203,7 @@ export interface GetClaimTimelineCommandOutput extends GetClaimTimelineOutput, _
  * *\/
  * ```
  *
- * @internal
+ * @public
  */
 export class GetClaimTimelineCommand extends command<GetClaimTimelineCommandInput, GetClaimTimelineCommandOutput>(
   _ep2,

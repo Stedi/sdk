@@ -19,7 +19,12 @@ const _CPN = "ClaimPatientName";
 const _CRE = "ClaimRejectionError";
 const _CREl = "ClaimRejectionErrors";
 const _CS = "ClaimSummary";
+const _CSAR = "ClaimSubmissionAttachmentReference";
+const _CSARl = "ClaimSubmissionAttachmentReferences";
+const _CSR = "ClaimSubmissionReferences";
 const _CSS = "ClaimSubmissionSummary";
+const _CSSLR = "ClaimSubmissionServiceLineReference";
+const _CSSLRl = "ClaimSubmissionServiceLineReferences";
 const _CSl = "ClaimSummaries";
 const _CTE = "ClaimTimelineEvents";
 const _CTEl = "ClaimTimelineEvent";
@@ -302,6 +307,7 @@ const _PTa = "PayoutTransaction";
 const _Pa = "Payout";
 const _Pay = "Payments";
 const _Payo = "Payouts";
+const _RA = "Retry-After";
 const _REDS = "RotateEventDestinationSecret";
 const _REDSI = "RotateEventDestinationSecretInput";
 const _REDSO = "RotateEventDestinationSecretOutput";
@@ -311,6 +317,7 @@ const _SBEO = "SearchBillingEntitiesOutput";
 const _SPN = "SoleProprietorName";
 const _TIS = "TaxIdString";
 const _TMRE = "TooManyRequestsException";
+const _TUE = "TemporarilyUnavailableException";
 const _UED = "UpdateEventDestination";
 const _UEDI = "UpdateEventDestinationInput";
 const _UEDO = "UpdateEventDestinationOutput";
@@ -514,6 +521,7 @@ const _lICN = "lineItemControlNumber";
 const _lMP = "lastMenstrualPeriod";
 const _lN = "locationNumber";
 const _lNa = "lastName";
+const _lNi = "lineNumber";
 const _lS = "lastSeen";
 const _lSN = "linkSequenceNumber";
 const _lV = "latestVisit";
@@ -633,7 +641,8 @@ const _pre = "prescription";
 const _pu = "purpose";
 const _q = "quantity";
 const _qu = "qualifier";
-const _r = "resubmission";
+const _r = "references";
+const _rAS = "retryAfterSeconds";
 const _rB = "reportedBy";
 const _rC = "relinquishedCare";
 const _rE = "relatedEntities";
@@ -653,8 +662,9 @@ const _rTS = "relationToSubscriber";
 const _rTSe = "reassociationTraceSegment";
 const _rTW = "returnedToWork";
 const _ra = "range";
-const _re = "referral";
-const _ref = "reference";
+const _re = "resubmission";
+const _ref = "referral";
+const _refe = "reference";
 const _rel = "relationship";
 const _res = "reserve";
 const _reso = "resource";
@@ -764,6 +774,7 @@ import {
   InternalServerException,
   InvalidRequestException,
   NotFoundException,
+  TemporarilyUnavailableException,
   TooManyRequestsException,
   ValidationException,
 } from "../models/errors";
@@ -849,6 +860,12 @@ export var NotFoundException$: StaticErrorSchema = [-3, n2, _NFE,
   [0], 1
 ];
 n2_registry.registerError(NotFoundException$, NotFoundException);
+export var TemporarilyUnavailableException$: StaticErrorSchema = [-3, n2, _TUE,
+  { [_e]: _se, [_hE]: 503 },
+  [_m, _rAS],
+  [0, [1, { [_hH]: _RA }]], 1
+];
+n2_registry.registerError(TemporarilyUnavailableException$, TemporarilyUnavailableException);
 export var TooManyRequestsException$: StaticErrorSchema = [-3, n2, _TMRE,
   { [_e]: _c, [_hE]: 429 },
   [_m],
@@ -899,8 +916,8 @@ export var CreateProfessionalClaimSubmissionInput$: StaticStructureSchema = [3, 
 ];
 export var CreateProfessionalClaimSubmissionOutput$: StaticStructureSchema = [3, n4, _CPCSO,
   0,
-  [_cI, _sI, _er],
-  [0, 0, () => ClaimRejectionErrors], 2
+  [_cI, _sI, _er, _r],
+  [0, 0, () => ClaimRejectionErrors, () => ClaimSubmissionReferences$], 2
 ];
 export var GetProfessionalClaimSubmissionInput$: StaticStructureSchema = [3, n4, _GPCSI,
   0,
@@ -969,13 +986,13 @@ export var ProfessionalClaimSubmissionDrugIdentification$: StaticStructureSchema
 ];
 export var ProfessionalClaimSubmissionEncounter$: StaticStructureSchema = [3, n4, _PCSEr,
   0,
-  [_pDC, _pPOS, _aDC, _pCa, _cC, _eRC, _cD, _rP, _pRP, _sP, _cNl, _at, _r, _rN],
+  [_pDC, _pPOS, _aDC, _pCa, _cC, _eRC, _cD, _rP, _pRP, _sP, _cNl, _at, _re, _rN],
   [0, 0, 64 | 0, () => ProfessionalClaimSubmissionPatientCondition$, 64 | 0, 64 | 0, () => ProfessionalClaimSubmissionClinicalDates$, [() => ProfessionalClaimSubmissionReferringProvider$, 0], [() => ProfessionalClaimSubmissionReferringProvider$, 0], [() => ProfessionalClaimSubmissionSupervisingProvider$, 0], [() => ProfessionalClaimSubmissionClaimNote$, 0], () => ProfessionalClaimSubmissionAttachmentList, () => ProfessionalClaimSubmissionResubmission$, () => ProfessionalClaimSubmissionReferenceNumbers$], 1
 ];
 export var ProfessionalClaimSubmissionInsured$: StaticStructureSchema = [3, n4, _PCSI,
   0,
-  [_iTn, _n, _pRLC, _mI, _ad, _pOGN, _dOB, _g, _ss, _pCCN, _pNl],
-  [0, [() => ProfessionalClaimSubmissionQualifiedName$, 0], 0, [() => ProfessionalClaimSubmissionMemberId, 0], [() => ProfessionalClaimSubmissionAddress$, 0], [() => ProfessionalClaimSubmissionPolicyOrGroupNumber, 0], [() => ProfessionalClaimSubmissionDateOfBirth, 0], [() => ProfessionalClaimSubmissionGenderCode, 0], [() => ProfessionalClaimSubmissionSsn, 0], [() => ProfessionalClaimSubmissionPropertyCasualtyClaimNumber, 0], [() => ProfessionalClaimSubmissionPlanName, 0]], 3
+  [_iTn, _n, _pRLC, _cFI, _mI, _ad, _pOGN, _dOB, _g, _ss, _pCCN, _pNl],
+  [0, [() => ProfessionalClaimSubmissionQualifiedName$, 0], 0, 0, [() => ProfessionalClaimSubmissionMemberId, 0], [() => ProfessionalClaimSubmissionAddress$, 0], [() => ProfessionalClaimSubmissionPolicyOrGroupNumber, 0], [() => ProfessionalClaimSubmissionDateOfBirth, 0], [() => ProfessionalClaimSubmissionGenderCode, 0], [() => ProfessionalClaimSubmissionSsn, 0], [() => ProfessionalClaimSubmissionPropertyCasualtyClaimNumber, 0], [() => ProfessionalClaimSubmissionPlanName, 0]], 3
 ];
 export var ProfessionalClaimSubmissionOrderingProvider$: StaticStructureSchema = [3, n4, _PCSOP,
   0,
@@ -1044,7 +1061,7 @@ export var ProfessionalClaimSubmissionPurchasedServiceProviderIdentifiers$: Stat
 ];
 export var ProfessionalClaimSubmissionReferenceNumbers$: StaticStructureSchema = [3, n4, _PCSRN,
   0,
-  [_pAr, _re, _cl, _mC],
+  [_pAr, _ref, _cl, _mC],
   [0, 0, 0, 0]
 ];
 export var ProfessionalClaimSubmissionReferringProvider$: StaticStructureSchema = [3, n4, _PCSRP,
@@ -1121,6 +1138,21 @@ export var ClaimDateRange$: StaticStructureSchema = [3, n7, _CDR,
   0,
   [_sta, _end],
   [0, 0], 1
+];
+export var ClaimSubmissionAttachmentReference$: StaticStructureSchema = [3, n7, _CSAR,
+  0,
+  [_aCN, _aI],
+  [0, 0], 1
+];
+export var ClaimSubmissionReferences$: StaticStructureSchema = [3, n7, _CSR,
+  0,
+  [_at, _sL],
+  [() => ClaimSubmissionAttachmentReferences, () => ClaimSubmissionServiceLineReferences], 2
+];
+export var ClaimSubmissionServiceLineReference$: StaticStructureSchema = [3, n7, _CSSLR,
+  0,
+  [_lNi, _lICN],
+  [1, 0], 1
 ];
 export var ClaimAcknowledgmentSummary$: StaticStructureSchema = [3, n8, _CAS,
   0,
@@ -1234,7 +1266,7 @@ export var EligibilityCheckRequestEncounterDates$: StaticStructureSchema = [3, n
 ];
 export var EligibilityCheckRequestEntityProvider$: StaticStructureSchema = [3, n11, _ECREP,
   0,
-  [_cod, _ref],
+  [_cod, _refe],
   [0, 0]
 ];
 export var EligibilityCheckRequestPlaceOfService$: StaticStructureSchema = [3, n11, _ECRPOS,
@@ -1399,7 +1431,7 @@ export var EligibilityCheckEligibilityStatus$: StaticStructureSchema = [3, n12, 
 ];
 export var EligibilityCheckEntityProvider$: StaticStructureSchema = [3, n12, _ECEP,
   0,
-  [_cod, _ref],
+  [_cod, _refe],
   [0, 0]
 ];
 export var EligibilityCheckExclusion$: StaticStructureSchema = [3, n12, _ECE,
@@ -1913,6 +1945,12 @@ var ProfessionalClaimSubmissionServiceLinePriorAuthorizationNumbers: StaticListS
 var ProfessionalClaimSubmissionServiceLines: StaticListSchema = [1, n4, _PCSSLr,
   0, [() => ProfessionalClaimSubmissionServiceLine$,
     0]
+];
+var ClaimSubmissionAttachmentReferences: StaticListSchema = [1, n7, _CSARl,
+  0, () => ClaimSubmissionAttachmentReference$
+];
+var ClaimSubmissionServiceLineReferences: StaticListSchema = [1, n7, _CSSLRl,
+  0, () => ClaimSubmissionServiceLineReference$
 ];
 var ClaimPatientControlNumbersList = 64 | 0;
 var ClaimStatusList = 64 | 0;

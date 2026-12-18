@@ -78,6 +78,7 @@ export interface GetProfessionalClaimSubmissionCommandOutput extends GetProfessi
  * //     },
  * //     insured: { // ProfessionalClaimSubmissionInsured
  * //       insuranceType: "MEDICARE" || "MEDICAID" || "TRICARE" || "CHAMPVA" || "FECA_BLK_LUNG" || "OTHER", // required
+ * //       claimFilingIndicator: "OTHER_NON_FEDERAL_PROGRAMS" || "PREFERRED_PROVIDER_ORGANIZATION" || "POINT_OF_SERVICE" || "EXCLUSIVE_PROVIDER_ORGANIZATION" || "INDEMNITY_INSURANCE" || "HMO_MEDICARE_RISK" || "DENTAL_MAINTENANCE_ORGANIZATION" || "AUTOMOBILE_MEDICAL" || "BLUE_CROSS_BLUE_SHIELD" || "TRICARE" || "COMMERCIAL_INSURANCE" || "DISABILITY" || "FEDERAL_EMPLOYEES_PROGRAM" || "HEALTH_MAINTENANCE_ORGANIZATION" || "LIABILITY_MEDICAL" || "MEDICARE_PART_A" || "MEDICARE_PART_B" || "MEDICAID" || "OTHER_FEDERAL_PROGRAM" || "TITLE_V" || "VETERANS_AFFAIRS_PLAN" || "WORKERS_COMPENSATION_HEALTH_CLAIM" || "MUTUALLY_DEFINED",
  * //       memberId: "STRING_VALUE",
  * //       name: {//  Union: only one key present
  * //         organization: "STRING_VALUE",
@@ -421,6 +422,9 @@ export interface GetProfessionalClaimSubmissionCommandOutput extends GetProfessi
  * @throws {@link NotFoundException} (client fault)
  *  The requested resource does not exist.
  *
+ * @throws {@link TemporarilyUnavailableException} (server fault)
+ *  The service is temporarily unable to handle the request. Retry with backoff.
+ *
  * @throws {@link TooManyRequestsException} (client fault)
  *  The caller has exceeded a rate limit. Retry with backoff.
  *
@@ -573,6 +577,7 @@ export interface GetProfessionalClaimSubmissionCommandOutput extends GetProfessi
  *         postalCode: "627010001",
  *         state: "IL"
  *       },
+ *       claimFilingIndicator: "COMMERCIAL_INSURANCE",
  *       dateOfBirth: "1982-04-12",
  *       gender: "FEMALE",
  *       insuranceType: "OTHER",
@@ -767,7 +772,7 @@ export interface GetProfessionalClaimSubmissionCommandOutput extends GetProfessi
  * *\/
  * ```
  *
- * @internal
+ * @public
  */
 export class GetProfessionalClaimSubmissionCommand extends command<GetProfessionalClaimSubmissionCommandInput, GetProfessionalClaimSubmissionCommandOutput>(
   _ep2,

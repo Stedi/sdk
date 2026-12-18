@@ -11,6 +11,7 @@
   },
   "insured": {
     "insuranceType": "OTHER",
+    "claimFilingIndicator": "COMMERCIAL_INSURANCE",
     "memberId": "U7777788888",
     "name": { "person": { "firstName": "John", "lastName": "Anon" } },
     "address": {

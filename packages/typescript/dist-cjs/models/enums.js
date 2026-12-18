@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.EligibilityCheckServiceDeliveryLimitQuantityQualifier = exports.EligibilityCheckServiceDeliveryLimitPeriodQualifier = exports.EligibilityCheckServiceDeliveryLimitFrequencyQualifier = exports.EligibilityCheckServiceDeliveryLimitSchedule = exports.EligibilityCheckServiceDeliveryLimitPattern = exports.EligibilityCheckResponseServiceCodeSystem = exports.EligibilityCheckRelatedEntityIdentifierCode = exports.EligibilityCheckEntityRelationship = exports.EligibilityCheckPriorAuthIndicator = exports.EligibilityCheckNetworkIndicator = exports.EligibilityCheckInsuranceType = exports.EligibilityCheckDiagnosisCodeSystem = exports.EligibilityCheckCoverageLevel = exports.EligibilityCheckPayerEntityIdentifierCode = exports.EligibilityCheckTraceType = exports.EligibilityCheckResponseErrorLocation = exports.EligibilityCheckDependentRelationship = exports.EligibilityCheckEntityProviderCode = exports.EligibilityCheckMaintenanceIndicator = exports.EligibilityCheckResponsePatientGender = exports.EligibilityCheckRequestProviderType = exports.EligibilityCheckRequestServiceCodeSystem = exports.EligibilityCheckPlaceOfServiceCode = exports.EligibilityCheckRequestDependentRelationship = exports.EligibilityCheckRequestEntityProviderCode = exports.EligibilityCheckRequestPatientGender = exports.ClaimStatus = exports.ClaimPaymentInformationStatusCode = exports.ClaimStatusReportedBy = exports.ClaimType = exports.ClaimAcknowledgmentStatus = exports.ProfessionalClaimSubmissionPurchasedServiceProviderEntityType = exports.ProfessionalClaimSubmissionDrugIdentificationUnitOfMeasure = exports.ProfessionalClaimSubmissionPurpose = exports.ProfessionalClaimSubmissionPatientRelationshipToInsured = exports.ProfessionalClaimSubmissionResponsibilityLevel = exports.ProfessionalClaimSubmissionOtherInsuredRelationshipToInsured = exports.ProfessionalClaimSubmissionMedicareSecondaryInsuranceType = exports.ProfessionalClaimSubmissionClaimFilingIndicator = exports.ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = exports.ProfessionalClaimSubmissionInsuranceType = exports.ProfessionalClaimSubmissionGenderCode = exports.ProfessionalClaimSubmissionClaimFrequencyCode = exports.ProfessionalClaimSubmissionEPSDTReferralConditionIndicator = exports.ProfessionalClaimSubmissionAttachmentTransmissionCode = exports.ProfessionalClaimSubmissionAttachmentReportTypeCode = exports.ProfessionalClaimSubmissionProviderSignature = exports.ProfessionalClaimSubmissionProviderAcceptsAssignment = exports.ProfessionalClaimSubmissionReleaseOfInformationCode = exports.ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator = void 0;
+exports.EligibilityCheckServiceDeliveryLimitQuantityQualifier = exports.EligibilityCheckServiceDeliveryLimitPeriodQualifier = exports.EligibilityCheckServiceDeliveryLimitFrequencyQualifier = exports.EligibilityCheckServiceDeliveryLimitSchedule = exports.EligibilityCheckServiceDeliveryLimitPattern = exports.EligibilityCheckResponseServiceCodeSystem = exports.EligibilityCheckRelatedEntityIdentifierCode = exports.EligibilityCheckEntityRelationship = exports.EligibilityCheckPriorAuthIndicator = exports.EligibilityCheckNetworkIndicator = exports.EligibilityCheckInsuranceType = exports.EligibilityCheckDiagnosisCodeSystem = exports.EligibilityCheckCoverageLevel = exports.EligibilityCheckPayerEntityIdentifierCode = exports.EligibilityCheckTraceType = exports.EligibilityCheckResponseErrorLocation = exports.EligibilityCheckDependentRelationship = exports.EligibilityCheckEntityProviderCode = exports.EligibilityCheckMaintenanceIndicator = exports.EligibilityCheckResponsePatientGender = exports.EligibilityCheckRequestProviderType = exports.EligibilityCheckRequestServiceCodeSystem = exports.EligibilityCheckPlaceOfServiceCode = exports.EligibilityCheckRequestDependentRelationship = exports.EligibilityCheckRequestEntityProviderCode = exports.EligibilityCheckRequestPatientGender = exports.ClaimStatus = exports.ClaimPaymentInformationStatusCode = exports.ClaimStatusReportedBy = exports.ClaimType = exports.ClaimAcknowledgmentStatus = exports.ProfessionalClaimSubmissionPurchasedServiceProviderEntityType = exports.ProfessionalClaimSubmissionDrugIdentificationUnitOfMeasure = exports.ProfessionalClaimSubmissionPurpose = exports.ProfessionalClaimSubmissionPatientRelationshipToInsured = exports.ProfessionalClaimSubmissionResponsibilityLevel = exports.ProfessionalClaimSubmissionOtherInsuredRelationshipToInsured = exports.ProfessionalClaimSubmissionMedicareSecondaryInsuranceType = exports.ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = exports.ProfessionalClaimSubmissionInsuranceType = exports.ProfessionalClaimSubmissionGenderCode = exports.ProfessionalClaimSubmissionClaimFilingIndicator = exports.ProfessionalClaimSubmissionClaimFrequencyCode = exports.ProfessionalClaimSubmissionEPSDTReferralConditionIndicator = exports.ProfessionalClaimSubmissionAttachmentTransmissionCode = exports.ProfessionalClaimSubmissionAttachmentReportTypeCode = exports.ProfessionalClaimSubmissionProviderSignature = exports.ProfessionalClaimSubmissionProviderAcceptsAssignment = exports.ProfessionalClaimSubmissionReleaseOfInformationCode = exports.ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator = void 0;
 exports.PayoutStatus = exports.TransactionPurpose = exports.AchSettlementSchedule = exports.PaymentStatus = exports.BillingEntityCapability = exports.EventDestinationsEventStatus = exports.EventDestinationsEventPayloadObjectType = exports.EventDestinationsEventEnvironment = exports.EventDestinationsDestinationStatus = exports.EventDestinationsDestinationInputStatus = exports.EligibilityCheckProviderEntityIdentifierCode = exports.EligibilityCheckCoverageStatus = exports.EligibilityCheckInvalidEntryReasonCode = exports.EligibilityCheckQuantityQualifier = exports.EligibilityCheckTimePeriod = void 0;
 exports.ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator = {
     NO: "NO",
@@ -101,22 +101,6 @@ exports.ProfessionalClaimSubmissionClaimFrequencyCode = {
     CANCELLATION_OF_PRIOR_CLAIM: "CANCELLATION_OF_PRIOR_CLAIM",
     REPLACEMENT_OF_PRIOR_CLAIM: "REPLACEMENT_OF_PRIOR_CLAIM",
 };
-exports.ProfessionalClaimSubmissionGenderCode = {
-    FEMALE: "FEMALE",
-    MALE: "MALE",
-    UNKNOWN: "UNKNOWN",
-};
-exports.ProfessionalClaimSubmissionInsuranceType = {
-    CHAMPVA: "CHAMPVA",
-    FECA_BLK_LUNG: "FECA_BLK_LUNG",
-    MEDICAID: "MEDICAID",
-    MEDICARE: "MEDICARE",
-    OTHER: "OTHER",
-    TRICARE: "TRICARE",
-};
-exports.ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = {
-    PRIMARY: "PRIMARY",
-};
 exports.ProfessionalClaimSubmissionClaimFilingIndicator = {
     AUTOMOBILE_MEDICAL: "AUTOMOBILE_MEDICAL",
     BLUE_CROSS_BLUE_SHIELD: "BLUE_CROSS_BLUE_SHIELD",
@@ -141,6 +125,22 @@ exports.ProfessionalClaimSubmissionClaimFilingIndicator = {
     TRICARE: "TRICARE",
     VETERANS_AFFAIRS_PLAN: "VETERANS_AFFAIRS_PLAN",
     WORKERS_COMPENSATION_HEALTH_CLAIM: "WORKERS_COMPENSATION_HEALTH_CLAIM",
+};
+exports.ProfessionalClaimSubmissionGenderCode = {
+    FEMALE: "FEMALE",
+    MALE: "MALE",
+    UNKNOWN: "UNKNOWN",
+};
+exports.ProfessionalClaimSubmissionInsuranceType = {
+    CHAMPVA: "CHAMPVA",
+    FECA_BLK_LUNG: "FECA_BLK_LUNG",
+    MEDICAID: "MEDICAID",
+    MEDICARE: "MEDICARE",
+    OTHER: "OTHER",
+    TRICARE: "TRICARE",
+};
+exports.ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = {
+    PRIMARY: "PRIMARY",
 };
 exports.ProfessionalClaimSubmissionMedicareSecondaryInsuranceType = {
     BLACK_LUNG: "BLACK_LUNG",

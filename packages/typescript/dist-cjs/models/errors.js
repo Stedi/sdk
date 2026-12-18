@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ValidationException = exports.EventDestinationsLimitExceededException = exports.ContentTooLargeException = exports.EligibilityCheckThrottledException = exports.EligibilityCheckSerializationException = exports.EligibilityCheckNonUsOriginException = exports.EligibilityCheckInvalidParticipantException = exports.NotFoundException = exports.TooManyRequestsException = exports.InvalidRequestException = exports.InternalServerException = exports.ForbiddenException = exports.ConflictException = exports.AuthenticationFailedException = void 0;
+exports.ValidationException = exports.EventDestinationsLimitExceededException = exports.ContentTooLargeException = exports.EligibilityCheckThrottledException = exports.EligibilityCheckSerializationException = exports.EligibilityCheckNonUsOriginException = exports.EligibilityCheckInvalidParticipantException = exports.NotFoundException = exports.TooManyRequestsException = exports.TemporarilyUnavailableException = exports.InvalidRequestException = exports.InternalServerException = exports.ForbiddenException = exports.ConflictException = exports.AuthenticationFailedException = void 0;
 const StediServiceException_1 = require("./StediServiceException");
 class AuthenticationFailedException extends StediServiceException_1.StediServiceException {
     static shapeId = "com.stedi.smithy.model.errors#AuthenticationFailedException";
@@ -75,6 +75,23 @@ class InvalidRequestException extends StediServiceException_1.StediServiceExcept
     }
 }
 exports.InvalidRequestException = InvalidRequestException;
+class TemporarilyUnavailableException extends StediServiceException_1.StediServiceException {
+    static shapeId = "com.stedi.smithy.model.errors#TemporarilyUnavailableException";
+    name = "TemporarilyUnavailableException";
+    $fault = "server";
+    $retryable = {};
+    retryAfterSeconds;
+    constructor(opts) {
+        super({
+            name: "TemporarilyUnavailableException",
+            $fault: "server",
+            ...opts,
+        });
+        Object.setPrototypeOf(this, TemporarilyUnavailableException.prototype);
+        this.retryAfterSeconds = opts.retryAfterSeconds;
+    }
+}
+exports.TemporarilyUnavailableException = TemporarilyUnavailableException;
 class TooManyRequestsException extends StediServiceException_1.StediServiceException {
     static shapeId = "com.stedi.smithy.model.errors#TooManyRequestsException";
     name = "TooManyRequestsException";

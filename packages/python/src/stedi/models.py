@@ -9,6 +9,7 @@ from typing import Any, ClassVar, Literal, Self, Union
 from smithy_core.deserializers import ShapeDeserializer
 from smithy_core.documents import TypeRegistry
 from smithy_core.exceptions import ModeledError, SerializationError
+from smithy_core.response import EMPTY_RESPONSE_METADATA, ResponseMetadata
 from smithy_core.schemas import APIOperation, Schema
 from smithy_core.serializers import ShapeSerializer
 from smithy_core.shapes import ShapeID
@@ -23,6 +24,9 @@ from ._private.schemas import (
     CLAIM_PATIENT_NAME as _SCHEMA_CLAIM_PATIENT_NAME,
     CLAIM_PAYMENT_INFORMATION_SUMMARY as _SCHEMA_CLAIM_PAYMENT_INFORMATION_SUMMARY,
     CLAIM_REJECTION_ERROR as _SCHEMA_CLAIM_REJECTION_ERROR,
+    CLAIM_SUBMISSION_ATTACHMENT_REFERENCE as _SCHEMA_CLAIM_SUBMISSION_ATTACHMENT_REFERENCE,
+    CLAIM_SUBMISSION_REFERENCES as _SCHEMA_CLAIM_SUBMISSION_REFERENCES,
+    CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE as _SCHEMA_CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE,
     CLAIM_SUBMISSION_SUMMARY as _SCHEMA_CLAIM_SUBMISSION_SUMMARY,
     CLAIM_SUMMARY as _SCHEMA_CLAIM_SUMMARY,
     CLAIM_TIMELINE_EVENT as _SCHEMA_CLAIM_TIMELINE_EVENT,
@@ -259,6 +263,7 @@ from ._private.schemas import (
     SEARCH_BILLING_ENTITIES_INPUT as _SCHEMA_SEARCH_BILLING_ENTITIES_INPUT,
     SEARCH_BILLING_ENTITIES_OUTPUT as _SCHEMA_SEARCH_BILLING_ENTITIES_OUTPUT,
     SOLE_PROPRIETOR_NAME as _SCHEMA_SOLE_PROPRIETOR_NAME,
+    TEMPORARILY_UNAVAILABLE_EXCEPTION as _SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION,
     TOO_MANY_REQUESTS_EXCEPTION as _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
     UPDATE_EVENT_DESTINATION as _SCHEMA_UPDATE_EVENT_DESTINATION,
     UPDATE_EVENT_DESTINATION_INPUT as _SCHEMA_UPDATE_EVENT_DESTINATION_INPUT,
@@ -345,14 +350,14 @@ class ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator(Unknow
       because there is no signature on file.
     """
     NO = "NO"
-    """The insured has not authorized assignment of benefits.    """
+    """The insured has not authorized assignment of benefits."""
     NOT_APPLICABLE = "NOT_APPLICABLE"
     """
     Assignment of benefits does not apply, typically because there is no
     signature on file.
     """
     YES = "YES"
-    """The insured has authorized assignment of benefits.    """
+    """The insured has authorized assignment of benefits."""
 
 class ProfessionalClaimSubmissionReleaseOfInformationCode(UnknownEnumMixin, StrEnum):
     """
@@ -415,35 +420,35 @@ class ProfessionalClaimSubmissionProviderSignature(UnknownEnumMixin, StrEnum):
       signature on file.
     """
     ON_FILE = "ON_FILE"
-    """The provider has the rendering provider's signature on file.    """
+    """The provider has the rendering provider's signature on file."""
     NOT_ON_FILE = "NOT_ON_FILE"
-    """The provider does not have the rendering provider's signature on file.    """
+    """The provider does not have the rendering provider's signature on file."""
 
 @dataclass(kw_only=True)
 class ProfessionalClaimSubmissionAuthorization:
     """Signature and assignment-of-benefits indicators for the claim."""
 
-    patient_releases_medical_info: ProfessionalClaimSubmissionReleaseOfInformationCode
+    patient_releases_medical_info: str
     """
     **[CMS-1500 Box 12]** Whether the provider has the patient's
     signature on file authorizing the release of medical information needed
     to process the claim.
     """
 
-    insured_authorizes_assignment: ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator
+    insured_authorizes_assignment: str
     """
     **[CMS-1500 Box 13]** Whether the insured has authorized payment of
     benefits directly to the provider.
     """
 
-    provider_accepts_assignment: ProfessionalClaimSubmissionProviderAcceptsAssignment
+    provider_accepts_assignment: str
     """
     **[CMS-1500 Box 27]** Whether the billing provider agrees to be paid
     under the payer's terms. Providers who are contracted with the payer
     are usually required to accept assignment.
     """
 
-    provider_signature: ProfessionalClaimSubmissionProviderSignature
+    provider_signature: str
     """
     **[CMS-1500 Box 31]** Whether the provider has the rendering
     provider's signature on file. When `ON_FILE`, the generated CMS-1500
@@ -1446,130 +1451,130 @@ class ProfessionalClaimSubmissionAttachmentReportTypeCode(UnknownEnumMixin, StrE
     for a complete list of values and their descriptions.
     """
     REPORT_JUSTIFYING_TREATMENT = "REPORT_JUSTIFYING_TREATMENT"
-    """Report justifying treatment beyond utilization guidelines.    """
+    """Report justifying treatment beyond utilization guidelines."""
     DRUGS_ADMINISTERED = "DRUGS_ADMINISTERED"
-    """Drugs administered.    """
+    """Drugs administered."""
     TREATMENT_DIAGNOSIS = "TREATMENT_DIAGNOSIS"
-    """Treatment diagnosis.    """
+    """Treatment diagnosis."""
     INITIAL_ASSESSMENT = "INITIAL_ASSESSMENT"
-    """Initial assessment.    """
+    """Initial assessment."""
     FUNCTIONAL_GOALS = "FUNCTIONAL_GOALS"
-    """Functional goals.    """
+    """Functional goals."""
     PLAN_OF_TREATMENT = "PLAN_OF_TREATMENT"
-    """Plan of treatment.    """
+    """Plan of treatment."""
     PROGRESS_REPORT = "PROGRESS_REPORT"
-    """Progress report.    """
+    """Progress report."""
     CONTINUED_TREATMENT = "CONTINUED_TREATMENT"
-    """Continued treatment.    """
+    """Continued treatment."""
     CHEMICAL_ANALYSIS = "CHEMICAL_ANALYSIS"
-    """Chemical analysis.    """
+    """Chemical analysis."""
     CERTIFIED_TEST_REPORT = "CERTIFIED_TEST_REPORT"
-    """Certified test report.    """
+    """Certified test report."""
     JUSTIFICATION_FOR_ADMISSION = "JUSTIFICATION_FOR_ADMISSION"
-    """Justification for admission.    """
+    """Justification for admission."""
     RECOVERY_PLAN = "RECOVERY_PLAN"
-    """Recovery plan.    """
+    """Recovery plan."""
     ALLERGIES_SENSITIVITIES = "ALLERGIES_SENSITIVITIES"
-    """Allergies or sensitivities document.    """
+    """Allergies or sensitivities document."""
     AUTOPSY_REPORT = "AUTOPSY_REPORT"
-    """Autopsy report.    """
+    """Autopsy report."""
     AMBULANCE_CERTIFICATION = "AMBULANCE_CERTIFICATION"
-    """Ambulance certification.    """
+    """Ambulance certification."""
     ADMISSION_SUMMARY = "ADMISSION_SUMMARY"
-    """Admission summary.    """
+    """Admission summary."""
     PRESCRIPTION = "PRESCRIPTION"
-    """Prescription.    """
+    """Prescription."""
     PHYSICIAN_ORDER = "PHYSICIAN_ORDER"
-    """Physician order.    """
+    """Physician order."""
     REFERRAL_FORM = "REFERRAL_FORM"
-    """Referral form.    """
+    """Referral form."""
     BENCHMARK_TESTING_RESULTS = "BENCHMARK_TESTING_RESULTS"
-    """Benchmark testing results.    """
+    """Benchmark testing results."""
     BASELINE = "BASELINE"
-    """Baseline.    """
+    """Baseline."""
     BLANKET_TEST_RESULTS = "BLANKET_TEST_RESULTS"
-    """Blanket test results.    """
+    """Blanket test results."""
     CHIROPRACTIC_JUSTIFICATION = "CHIROPRACTIC_JUSTIFICATION"
-    """Chiropractic justification.    """
+    """Chiropractic justification."""
     CONSENT_FORMS = "CONSENT_FORMS"
-    """Consent forms.    """
+    """Consent forms."""
     CERTIFICATION = "CERTIFICATION"
-    """Certification.    """
+    """Certification."""
     DRUG_PROFILE = "DRUG_PROFILE"
-    """Drug profile document.    """
+    """Drug profile document."""
     DENTAL_MODELS = "DENTAL_MODELS"
-    """Dental models.    """
+    """Dental models."""
     DME_PRESCRIPTION = "DME_PRESCRIPTION"
-    """Durable medical equipment prescription.    """
+    """Durable medical equipment prescription."""
     DIAGNOSTIC_REPORT = "DIAGNOSTIC_REPORT"
-    """Diagnostic report.    """
+    """Diagnostic report."""
     DISCHARGE_MONITORING = "DISCHARGE_MONITORING"
-    """Discharge monitoring report.    """
+    """Discharge monitoring report."""
     DISCHARGE_SUMMARY = "DISCHARGE_SUMMARY"
-    """Discharge summary.    """
+    """Discharge summary."""
     EXPLANATION_OF_BENEFITS = "EXPLANATION_OF_BENEFITS"
     """
     Explanation of benefits, for coordination of benefits or Medicare
     secondary payer.
     """
     HEALTH_CERTIFICATE = "HEALTH_CERTIFICATE"
-    """Health certificate.    """
+    """Health certificate."""
     HEALTH_CLINIC_RECORDS = "HEALTH_CLINIC_RECORDS"
-    """Health clinic records.    """
+    """Health clinic records."""
     IMMUNIZATION_RECORD = "IMMUNIZATION_RECORD"
-    """Immunization record.    """
+    """Immunization record."""
     STATE_IMMUNIZATION_RECORDS = "STATE_IMMUNIZATION_RECORDS"
-    """State school immunization records.    """
+    """State school immunization records."""
     LABORATORY_RESULTS = "LABORATORY_RESULTS"
-    """Laboratory results.    """
+    """Laboratory results."""
     MEDICAL_RECORD_ATTACHMENT = "MEDICAL_RECORD_ATTACHMENT"
-    """Medical record attachment.    """
+    """Medical record attachment."""
     MODELS = "MODELS"
-    """Models.    """
+    """Models."""
     NURSING_NOTES = "NURSING_NOTES"
-    """Nursing notes.    """
+    """Nursing notes."""
     OPERATIVE_NOTE = "OPERATIVE_NOTE"
-    """Operative note.    """
+    """Operative note."""
     OXYGEN_CONTENT_AVERAGING = "OXYGEN_CONTENT_AVERAGING"
-    """Oxygen content averaging report.    """
+    """Oxygen content averaging report."""
     ORDERS_TREATMENTS = "ORDERS_TREATMENTS"
-    """Orders and treatments document.    """
+    """Orders and treatments document."""
     PHYSICAL_EXAMINATION = "PHYSICAL_EXAMINATION"
-    """Objective physical examination document, including vital signs.    """
+    """Objective physical examination document, including vital signs."""
     OXYGEN_THERAPY_CERTIFICATION = "OXYGEN_THERAPY_CERTIFICATION"
-    """Oxygen therapy certification.    """
+    """Oxygen therapy certification."""
     SUPPORT_DATA = "SUPPORT_DATA"
-    """Support data for the claim.    """
+    """Support data for the claim."""
     PATHOLOGY_REPORT = "PATHOLOGY_REPORT"
-    """Pathology report.    """
+    """Pathology report."""
     MEDICAL_HISTORY = "MEDICAL_HISTORY"
-    """Patient medical history document.    """
+    """Patient medical history document."""
     PARENTERAL_ENTERAL_CERTIFICATION = "PARENTERAL_ENTERAL_CERTIFICATION"
-    """Parenteral or enteral certification.    """
+    """Parenteral or enteral certification."""
     PHYSICAL_THERAPY_NOTES = "PHYSICAL_THERAPY_NOTES"
-    """Physical therapy notes.    """
+    """Physical therapy notes."""
     PROSTHETICS_ORTHOTIC_CERTIFICATION = "PROSTHETICS_ORTHOTIC_CERTIFICATION"
-    """Prosthetics or orthotic certification.    """
+    """Prosthetics or orthotic certification."""
     PARAMEDICAL_RESULTS = "PARAMEDICAL_RESULTS"
-    """Paramedical results.    """
+    """Paramedical results."""
     PHYSICIAN_REPORT = "PHYSICIAN_REPORT"
-    """Physician's report.    """
+    """Physician's report."""
     PHYSICAL_THERAPY_CERTIFICATION = "PHYSICAL_THERAPY_CERTIFICATION"
-    """Physical therapy certification.    """
+    """Physical therapy certification."""
     RADIOLOGY_FILMS = "RADIOLOGY_FILMS"
-    """Radiology films.    """
+    """Radiology films."""
     RADIOLOGY_REPORTS = "RADIOLOGY_REPORTS"
-    """Radiology reports.    """
+    """Radiology reports."""
     TESTS_ANALYSIS_REPORT = "TESTS_ANALYSIS_REPORT"
-    """Report of tests and analysis.    """
+    """Report of tests and analysis."""
     RENEWABLE_OXYGEN_CONTENT = "RENEWABLE_OXYGEN_CONTENT"
-    """Renewable oxygen content averaging report.    """
+    """Renewable oxygen content averaging report."""
     SYMPTOMS_DOCUMENT = "SYMPTOMS_DOCUMENT"
-    """Symptoms document.    """
+    """Symptoms document."""
     DEATH_NOTIFICATION = "DEATH_NOTIFICATION"
-    """Death notification.    """
+    """Death notification."""
     PHOTOGRAPHS = "PHOTOGRAPHS"
-    """Photographs.    """
+    """Photographs."""
 
 class ProfessionalClaimSubmissionAttachmentTransmissionCode(UnknownEnumMixin, StrEnum):
     """
@@ -1589,15 +1594,15 @@ class ProfessionalClaimSubmissionAttachmentTransmissionCode(UnknownEnumMixin, St
     on request.
     """
     BY_MAIL = "BY_MAIL"
-    """The attachment is sent by mail.    """
+    """The attachment is sent by mail."""
     ELECTRONICALLY_ONLY = "ELECTRONICALLY_ONLY"
-    """The attachment is sent electronically only.    """
+    """The attachment is sent electronically only."""
     EMAIL = "EMAIL"
-    """The attachment is sent by email.    """
+    """The attachment is sent by email."""
     FILE_TRANSFER = "FILE_TRANSFER"
-    """The attachment is sent by file transfer.    """
+    """The attachment is sent by file transfer."""
     BY_FAX = "BY_FAX"
-    """The attachment is sent by fax.    """
+    """The attachment is sent by fax."""
 
 @dataclass(kw_only=True)
 class ProfessionalClaimSubmissionAttachment:
@@ -1609,10 +1614,10 @@ class ProfessionalClaimSubmissionAttachment:
     for more information.
     """
 
-    report_type_code: ProfessionalClaimSubmissionAttachmentReportTypeCode
+    report_type_code: str
     """The type of report being attached."""
 
-    transmission_code: ProfessionalClaimSubmissionAttachmentTransmissionCode
+    transmission_code: str
     """How you're sending the attachment to the payer."""
 
     attachment_control_number: str | None = None
@@ -1632,7 +1637,7 @@ class ProfessionalClaimSubmissionAttachment:
     The unique identifier for an attachment file you previously uploaded to
     Stedi. This value is returned in the `attachmentId` property of the
     [Create Claim Attachment (275)
-    JSON](https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-submit-claim-attachment)
+    JSON](https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-create-claim-attachment)
     response. Stedi uses it to generate and submit the 275 claim attachment
     transaction to the payer.
 
@@ -1641,6 +1646,10 @@ class ProfessionalClaimSubmissionAttachment:
     - You must include either this property or `attachmentControlNumber` in
       the request, but not both. Including both properties will result in an
       error.
+    - For [paper
+      claims](https://www.stedi.com/docs/healthcare/submit-paper-claims),
+      the attachment must be a PDF. Otherwise, Stedi rejects the claim with
+      an HTTP `400` error.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -2175,22 +2184,22 @@ class ProfessionalClaimSubmissionEPSDTReferralConditionIndicator(UnknownEnumMixi
     - `NOT_USED`: Not used.
     """
     AVAILABLE_NOT_USED = "AVAILABLE_NOT_USED"
-    """A referral was available but not used.    """
+    """A referral was available but not used."""
     UNDER_TREATMENT = "UNDER_TREATMENT"
-    """The patient is under treatment.    """
+    """The patient is under treatment."""
     NEW_SERVICE_REQUESTED = "NEW_SERVICE_REQUESTED"
-    """A new service was requested through a referral.    """
+    """A new service was requested through a referral."""
     NOT_USED = "NOT_USED"
-    """Not used.    """
+    """Not used."""
 
-def _serialize_professional_claim_submission_epsdt_referral_condition_indicator_list(serializer: ShapeSerializer, schema: Schema, value: list[ProfessionalClaimSubmissionEPSDTReferralConditionIndicator]) -> None:
+def _serialize_professional_claim_submission_epsdt_referral_condition_indicator_list(serializer: ShapeSerializer, schema: Schema, value: list[str]) -> None:
     member_schema = schema.members["member"]
     with serializer.begin_list(schema, len(value)) as ls:
         for e in value:
             ls.write_string(member_schema, e)
 
-def _deserialize_professional_claim_submission_epsdt_referral_condition_indicator_list(deserializer: ShapeDeserializer, schema: Schema) -> list[ProfessionalClaimSubmissionEPSDTReferralConditionIndicator]:
-    result: list[ProfessionalClaimSubmissionEPSDTReferralConditionIndicator] = []
+def _deserialize_professional_claim_submission_epsdt_referral_condition_indicator_list(deserializer: ShapeDeserializer, schema: Schema) -> list[str]:
+    result: list[str] = []
     member_schema = schema.members["member"]
     def _read_value(d: ShapeDeserializer):
         if d.is_null():
@@ -2547,9 +2556,9 @@ class ProfessionalClaimSubmissionClaimFrequencyCode(UnknownEnumMixin, StrEnum):
       previously submitted claim.
     """
     REPLACEMENT_OF_PRIOR_CLAIM = "REPLACEMENT_OF_PRIOR_CLAIM"
-    """This claim replaces a previously submitted claim.    """
+    """This claim replaces a previously submitted claim."""
     CANCELLATION_OF_PRIOR_CLAIM = "CANCELLATION_OF_PRIOR_CLAIM"
-    """This claim cancels, or voids, a previously submitted claim.    """
+    """This claim cancels, or voids, a previously submitted claim."""
 
 @dataclass(kw_only=True)
 class ProfessionalClaimSubmissionResubmission:
@@ -2558,7 +2567,7 @@ class ProfessionalClaimSubmissionResubmission:
     previously submitted claim.
     """
 
-    code: ProfessionalClaimSubmissionClaimFrequencyCode | None = None
+    code: str | None = None
     """Whether this claim replaces or cancels a previously submitted claim."""
 
     original_reference_number: str | None = None
@@ -2790,7 +2799,7 @@ class ProfessionalClaimSubmissionEncounter:
     Codes](https://www.nucc.org/index.php/code-sets-mainmenu-41/condition-codes-mainmenu-38).
     """
 
-    epsdt_referral_codes: list[ProfessionalClaimSubmissionEPSDTReferralConditionIndicator] | None = None
+    epsdt_referral_codes: list[str] | None = None
     """
     **[CMS-1500 Box 24h]** Early and Periodic Screening, Diagnosis, and
     Treatment (EPSDT) referral condition indicators for the claim. EPSDT is
@@ -2977,6 +2986,86 @@ class ProfessionalClaimSubmissionEncounter:
     def _smithy_default(cls) -> Self:
         return cls(primary_diagnosis_code="")
 
+class ProfessionalClaimSubmissionClaimFilingIndicator(UnknownEnumMixin, StrEnum):
+    """
+    The type of plan or payer that other coverage is filed under.
+
+    - `MEDICARE_PART_A`: Medicare Part A.
+    - `MEDICARE_PART_B`: Medicare Part B.
+    - `MEDICAID`: Medicaid.
+    - `TRICARE`: TRICARE.
+    - `BLUE_CROSS_BLUE_SHIELD`: Blue Cross Blue Shield.
+    - `COMMERCIAL_INSURANCE`: A commercial insurance company.
+    - `HEALTH_MAINTENANCE_ORGANIZATION`: A health maintenance organization
+      (HMO).
+    - `HMO_MEDICARE_RISK`: An HMO Medicare risk plan.
+    - `PREFERRED_PROVIDER_ORGANIZATION`: A preferred provider organization
+      (PPO).
+    - `POINT_OF_SERVICE`: A point-of-service (POS) plan.
+    - `EXCLUSIVE_PROVIDER_ORGANIZATION`: An exclusive provider organization
+      (EPO).
+    - `INDEMNITY_INSURANCE`: An indemnity insurance plan.
+    - `DENTAL_MAINTENANCE_ORGANIZATION`: A dental maintenance organization.
+    - `AUTOMOBILE_MEDICAL`: Automobile medical coverage.
+    - `LIABILITY_MEDICAL`: Liability medical coverage.
+    - `DISABILITY`: Disability coverage.
+    - `WORKERS_COMPENSATION_HEALTH_CLAIM`: A workers' compensation health
+      claim.
+    - `FEDERAL_EMPLOYEES_PROGRAM`: The Federal Employees Program.
+    - `OTHER_FEDERAL_PROGRAM`: Another federal program.
+    - `OTHER_NON_FEDERAL_PROGRAMS`: Another non-federal program.
+    - `TITLE_V`: A Title V program.
+    - `VETERANS_AFFAIRS_PLAN`: A Veterans Affairs plan.
+    - `MUTUALLY_DEFINED`: A mutually defined plan type agreed on with the
+      payer.
+    """
+    OTHER_NON_FEDERAL_PROGRAMS = "OTHER_NON_FEDERAL_PROGRAMS"
+    """Another non-federal program."""
+    PREFERRED_PROVIDER_ORGANIZATION = "PREFERRED_PROVIDER_ORGANIZATION"
+    """A preferred provider organization (PPO)."""
+    POINT_OF_SERVICE = "POINT_OF_SERVICE"
+    """A point-of-service (POS) plan."""
+    EXCLUSIVE_PROVIDER_ORGANIZATION = "EXCLUSIVE_PROVIDER_ORGANIZATION"
+    """An exclusive provider organization (EPO)."""
+    INDEMNITY_INSURANCE = "INDEMNITY_INSURANCE"
+    """An indemnity insurance plan."""
+    HMO_MEDICARE_RISK = "HMO_MEDICARE_RISK"
+    """An HMO Medicare risk plan."""
+    DENTAL_MAINTENANCE_ORGANIZATION = "DENTAL_MAINTENANCE_ORGANIZATION"
+    """A dental maintenance organization."""
+    AUTOMOBILE_MEDICAL = "AUTOMOBILE_MEDICAL"
+    """Automobile medical coverage."""
+    BLUE_CROSS_BLUE_SHIELD = "BLUE_CROSS_BLUE_SHIELD"
+    """Blue Cross Blue Shield."""
+    TRICARE = "TRICARE"
+    """TRICARE."""
+    COMMERCIAL_INSURANCE = "COMMERCIAL_INSURANCE"
+    """A commercial insurance company."""
+    DISABILITY = "DISABILITY"
+    """Disability coverage."""
+    FEDERAL_EMPLOYEES_PROGRAM = "FEDERAL_EMPLOYEES_PROGRAM"
+    """The Federal Employees Program."""
+    HEALTH_MAINTENANCE_ORGANIZATION = "HEALTH_MAINTENANCE_ORGANIZATION"
+    """A health maintenance organization (HMO)."""
+    LIABILITY_MEDICAL = "LIABILITY_MEDICAL"
+    """Liability medical coverage."""
+    MEDICARE_PART_A = "MEDICARE_PART_A"
+    """Medicare Part A."""
+    MEDICARE_PART_B = "MEDICARE_PART_B"
+    """Medicare Part B."""
+    MEDICAID = "MEDICAID"
+    """Medicaid."""
+    OTHER_FEDERAL_PROGRAM = "OTHER_FEDERAL_PROGRAM"
+    """Another federal program."""
+    TITLE_V = "TITLE_V"
+    """A Title V program."""
+    VETERANS_AFFAIRS_PLAN = "VETERANS_AFFAIRS_PLAN"
+    """A Veterans Affairs plan."""
+    WORKERS_COMPENSATION_HEALTH_CLAIM = "WORKERS_COMPENSATION_HEALTH_CLAIM"
+    """A workers' compensation health claim."""
+    MUTUALLY_DEFINED = "MUTUALLY_DEFINED"
+    """A mutually defined plan type agreed on with the payer."""
+
 class ProfessionalClaimSubmissionGenderCode(UnknownEnumMixin, StrEnum):
     """
     A code indicating the person's sex.
@@ -2988,9 +3077,9 @@ class ProfessionalClaimSubmissionGenderCode(UnknownEnumMixin, StrEnum):
       if the sex doesn't match what they have in their member records.
     """
     MALE = "MALE"
-    """Male.    """
+    """Male."""
     FEMALE = "FEMALE"
-    """Female.    """
+    """Female."""
     UNKNOWN = "UNKNOWN"
     """
     Unknown. Use when the person declines to answer or does not identify as
@@ -3001,10 +3090,11 @@ class ProfessionalClaimSubmissionGenderCode(UnknownEnumMixin, StrEnum):
 class ProfessionalClaimSubmissionInsuranceType(UnknownEnumMixin, StrEnum):
     """
     The type of health insurance plan being billed. Pick the type that best
-    matches the plan and payer. For most commercial payers, use `OTHER`.
+    matches the plan and payer. For most commercial payers, use `OTHER` and
+    set `claimFilingIndicator` to the exact plan type.
 
     - `MEDICARE`: Original Medicare. Don't use this for Medicare Advantage
-      plans -- use `OTHER` instead.
+      plans - use `OTHER` instead.
     - `MEDICAID`: Medicaid.
     - `TRICARE`: TRICARE, the U.S. Department of Defense's health care
       program for military members and their families.
@@ -3019,11 +3109,11 @@ class ProfessionalClaimSubmissionInsuranceType(UnknownEnumMixin, StrEnum):
     """
     MEDICARE = "MEDICARE"
     """
-    Original Medicare. Don't use this for Medicare Advantage plans -- use
+    Original Medicare. Don't use this for Medicare Advantage plans - use
     `OTHER` instead.
     """
     MEDICAID = "MEDICAID"
-    """Medicaid.    """
+    """Medicaid."""
     TRICARE = "TRICARE"
     """
     TRICARE, the U.S. Department of Defense's health care program for
@@ -3053,7 +3143,7 @@ class ProfessionalClaimSubmissionPaymentResponsibilityLevelCode(UnknownEnumMixin
     - `PRIMARY`: The payer is the primary payer for this claim.
     """
     PRIMARY = "PRIMARY"
-    """The payer is the primary payer for this claim.    """
+    """The payer is the primary payer for this claim."""
 
 @dataclass(kw_only=True)
 class ProfessionalClaimSubmissionInsured:
@@ -3063,11 +3153,12 @@ class ProfessionalClaimSubmissionInsured:
     from the patient.
     """
 
-    insurance_type: ProfessionalClaimSubmissionInsuranceType
+    insurance_type: str
     """
     **[CMS-1500 Box 1]** The type of health insurance plan being billed.
     Pick the type that best matches the plan and payer. For most commercial
-    payers, use `OTHER`.
+    payers, use `OTHER` and set `claimFilingIndicator` to the exact plan
+    type.
     """
 
     name: ProfessionalClaimSubmissionQualifiedName
@@ -3078,10 +3169,26 @@ class ProfessionalClaimSubmissionInsured:
     entity, such as the patient's employer.
     """
 
-    payment_responsibility_level_code: ProfessionalClaimSubmissionPaymentResponsibilityLevelCode
+    payment_responsibility_level_code: str
     """
     **[CMS-1500 Box 11]** The payer's responsibility level for this
     claim. This form supports claims to primary payers only.
+    """
+
+    claim_filing_indicator: str | None = None
+    """
+    The type of plan being billed, such as commercial insurance, Blue Cross
+    Blue Shield, or an HMO.
+
+    - If `insuranceType` is `OTHER`, set this to the plan's actual type,
+      such as `COMMERCIAL_INSURANCE`. If you leave it out, Stedi sends `ZZ`
+      (Mutually Defined), which some payers reject.
+    - Otherwise, either omit this property or set it to the value that
+      matches `insuranceType`, which is `MEDICARE_PART_B` for `MEDICARE`,
+      `MEDICAID` for `MEDICAID`, `TRICARE` for `TRICARE`,
+      `VETERANS_AFFAIRS_PLAN` for `CHAMPVA`, or
+      `WORKERS_COMPENSATION_HEALTH_CLAIM` for `FECA_BLK_LUNG`. Stedi rejects
+      any other combination.
     """
 
     member_id: str | None = field(repr=False, default=None)
@@ -3111,7 +3218,7 @@ class ProfessionalClaimSubmissionInsured:
     distinguish the insured from other members with similar names.
     """
 
-    gender: ProfessionalClaimSubmissionGenderCode | None = field(repr=False, default=None)
+    gender: str | None = field(repr=False, default=None)
     """**[CMS-1500 Box 11a]** The insured's sex."""
 
     ssn: str | None = field(repr=False, default=None)
@@ -3138,6 +3245,9 @@ class ProfessionalClaimSubmissionInsured:
 
     def serialize_members(self, serializer: ShapeSerializer):
         serializer.write_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["insuranceType"], self.insurance_type)
+        if self.claim_filing_indicator is not None:
+            serializer.write_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["claimFilingIndicator"], self.claim_filing_indicator)
+
         if self.member_id is not None:
             serializer.write_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["memberId"], self.member_id)
 
@@ -3179,33 +3289,36 @@ class ProfessionalClaimSubmissionInsured:
                     kwargs["insurance_type"] = ProfessionalClaimSubmissionInsuranceType(de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["insuranceType"]))
 
                 case 1:
-                    kwargs["member_id"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["memberId"])
+                    kwargs["claim_filing_indicator"] = ProfessionalClaimSubmissionClaimFilingIndicator(de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["claimFilingIndicator"]))
 
                 case 2:
-                    kwargs["name"] = _ProfessionalClaimSubmissionQualifiedNameDeserializer().deserialize(de)
+                    kwargs["member_id"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["memberId"])
 
                 case 3:
-                    kwargs["address"] = ProfessionalClaimSubmissionAddress.deserialize(de)
+                    kwargs["name"] = _ProfessionalClaimSubmissionQualifiedNameDeserializer().deserialize(de)
 
                 case 4:
-                    kwargs["policy_or_group_number"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["policyOrGroupNumber"])
+                    kwargs["address"] = ProfessionalClaimSubmissionAddress.deserialize(de)
 
                 case 5:
-                    kwargs["date_of_birth"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["dateOfBirth"])
+                    kwargs["policy_or_group_number"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["policyOrGroupNumber"])
 
                 case 6:
-                    kwargs["gender"] = ProfessionalClaimSubmissionGenderCode(de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["gender"]))
+                    kwargs["date_of_birth"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["dateOfBirth"])
 
                 case 7:
-                    kwargs["ssn"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["ssn"])
+                    kwargs["gender"] = ProfessionalClaimSubmissionGenderCode(de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["gender"]))
 
                 case 8:
-                    kwargs["property_casualty_claim_number"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["propertyCasualtyClaimNumber"])
+                    kwargs["ssn"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["ssn"])
 
                 case 9:
-                    kwargs["plan_name"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["planName"])
+                    kwargs["property_casualty_claim_number"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["propertyCasualtyClaimNumber"])
 
                 case 10:
+                    kwargs["plan_name"] = de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["planName"])
+
+                case 11:
                     kwargs["payment_responsibility_level_code"] = ProfessionalClaimSubmissionPaymentResponsibilityLevelCode(de.read_string(_SCHEMA_PROFESSIONAL_CLAIM_SUBMISSION_INSURED.members["paymentResponsibilityLevelCode"]))
 
                 case _:
@@ -3231,13 +3344,13 @@ class ProfessionalClaimSubmissionOtherInsuredAuthorization:
     another policy.
     """
 
-    insured_authorizes_assignment: ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator
+    insured_authorizes_assignment: str
     """
     Whether the other insured has authorized payment of benefits directly to
     the provider.
     """
 
-    patient_releases_medical_info: ProfessionalClaimSubmissionReleaseOfInformationCode
+    patient_releases_medical_info: str
     """
     Whether the provider has the other insured's authorization to release
     medical information needed to process the claim.
@@ -3292,86 +3405,6 @@ class ProfessionalClaimSubmissionOtherInsuredAuthorization:
     def _smithy_default(cls) -> Self:
         return cls(insured_authorizes_assignment=ProfessionalClaimSubmissionBenefitsAssignmentCertificationIndicator._corrected(""), patient_releases_medical_info=ProfessionalClaimSubmissionReleaseOfInformationCode._corrected(""))
 
-class ProfessionalClaimSubmissionClaimFilingIndicator(UnknownEnumMixin, StrEnum):
-    """
-    The type of plan or payer that other coverage is filed under.
-
-    - `MEDICARE_PART_A`: Medicare Part A.
-    - `MEDICARE_PART_B`: Medicare Part B.
-    - `MEDICAID`: Medicaid.
-    - `TRICARE`: TRICARE.
-    - `BLUE_CROSS_BLUE_SHIELD`: Blue Cross Blue Shield.
-    - `COMMERCIAL_INSURANCE`: A commercial insurance company.
-    - `HEALTH_MAINTENANCE_ORGANIZATION`: A health maintenance organization
-      (HMO).
-    - `HMO_MEDICARE_RISK`: An HMO Medicare risk plan.
-    - `PREFERRED_PROVIDER_ORGANIZATION`: A preferred provider organization
-      (PPO).
-    - `POINT_OF_SERVICE`: A point-of-service (POS) plan.
-    - `EXCLUSIVE_PROVIDER_ORGANIZATION`: An exclusive provider organization
-      (EPO).
-    - `INDEMNITY_INSURANCE`: An indemnity insurance plan.
-    - `DENTAL_MAINTENANCE_ORGANIZATION`: A dental maintenance organization.
-    - `AUTOMOBILE_MEDICAL`: Automobile medical coverage.
-    - `LIABILITY_MEDICAL`: Liability medical coverage.
-    - `DISABILITY`: Disability coverage.
-    - `WORKERS_COMPENSATION_HEALTH_CLAIM`: A workers' compensation health
-      claim.
-    - `FEDERAL_EMPLOYEES_PROGRAM`: The Federal Employees Program.
-    - `OTHER_FEDERAL_PROGRAM`: Another federal program.
-    - `OTHER_NON_FEDERAL_PROGRAMS`: Another non-federal program.
-    - `TITLE_V`: A Title V program.
-    - `VETERANS_AFFAIRS_PLAN`: A Veterans Affairs plan.
-    - `MUTUALLY_DEFINED`: A mutually defined plan type agreed on with the
-      payer.
-    """
-    OTHER_NON_FEDERAL_PROGRAMS = "OTHER_NON_FEDERAL_PROGRAMS"
-    """Another non-federal program.    """
-    PREFERRED_PROVIDER_ORGANIZATION = "PREFERRED_PROVIDER_ORGANIZATION"
-    """A preferred provider organization (PPO).    """
-    POINT_OF_SERVICE = "POINT_OF_SERVICE"
-    """A point-of-service (POS) plan.    """
-    EXCLUSIVE_PROVIDER_ORGANIZATION = "EXCLUSIVE_PROVIDER_ORGANIZATION"
-    """An exclusive provider organization (EPO).    """
-    INDEMNITY_INSURANCE = "INDEMNITY_INSURANCE"
-    """An indemnity insurance plan.    """
-    HMO_MEDICARE_RISK = "HMO_MEDICARE_RISK"
-    """An HMO Medicare risk plan.    """
-    DENTAL_MAINTENANCE_ORGANIZATION = "DENTAL_MAINTENANCE_ORGANIZATION"
-    """A dental maintenance organization.    """
-    AUTOMOBILE_MEDICAL = "AUTOMOBILE_MEDICAL"
-    """Automobile medical coverage.    """
-    BLUE_CROSS_BLUE_SHIELD = "BLUE_CROSS_BLUE_SHIELD"
-    """Blue Cross Blue Shield.    """
-    TRICARE = "TRICARE"
-    """TRICARE.    """
-    COMMERCIAL_INSURANCE = "COMMERCIAL_INSURANCE"
-    """A commercial insurance company.    """
-    DISABILITY = "DISABILITY"
-    """Disability coverage.    """
-    FEDERAL_EMPLOYEES_PROGRAM = "FEDERAL_EMPLOYEES_PROGRAM"
-    """The Federal Employees Program.    """
-    HEALTH_MAINTENANCE_ORGANIZATION = "HEALTH_MAINTENANCE_ORGANIZATION"
-    """A health maintenance organization (HMO).    """
-    LIABILITY_MEDICAL = "LIABILITY_MEDICAL"
-    """Liability medical coverage.    """
-    MEDICARE_PART_A = "MEDICARE_PART_A"
-    """Medicare Part A.    """
-    MEDICARE_PART_B = "MEDICARE_PART_B"
-    """Medicare Part B.    """
-    MEDICAID = "MEDICAID"
-    """Medicaid.    """
-    OTHER_FEDERAL_PROGRAM = "OTHER_FEDERAL_PROGRAM"
-    """Another federal program.    """
-    TITLE_V = "TITLE_V"
-    """A Title V program.    """
-    VETERANS_AFFAIRS_PLAN = "VETERANS_AFFAIRS_PLAN"
-    """A Veterans Affairs plan.    """
-    WORKERS_COMPENSATION_HEALTH_CLAIM = "WORKERS_COMPENSATION_HEALTH_CLAIM"
-    """A workers' compensation health claim.    """
-    MUTUALLY_DEFINED = "MUTUALLY_DEFINED"
-    """A mutually defined plan type agreed on with the payer.    """
-
 class ProfessionalClaimSubmissionMedicareSecondaryInsuranceType(UnknownEnumMixin, StrEnum):
     """
     The reason the other coverage makes Medicare the secondary payer.
@@ -3405,22 +3438,22 @@ class ProfessionalClaimSubmissionMedicareSecondaryInsuranceType(UnknownEnumMixin
     with an employer group health plan.
     """
     NO_FAULT_INSURANCE_INCLUDING_AUTO_IS_PRIMARY = "NO_FAULT_INSURANCE_INCLUDING_AUTO_IS_PRIMARY"
-    """No-fault insurance, including automobile coverage, is primary.    """
+    """No-fault insurance, including automobile coverage, is primary."""
     WORKERS_COMPENSATION = "WORKERS_COMPENSATION"
-    """Workers' compensation is primary.    """
+    """Workers' compensation is primary."""
     PUBLIC_HEALTH_SERVICE_OR_OTHER_FEDERAL_AGENCY = "PUBLIC_HEALTH_SERVICE_OR_OTHER_FEDERAL_AGENCY"
-    """A public health service or other federal agency is primary.    """
+    """A public health service or other federal agency is primary."""
     BLACK_LUNG = "BLACK_LUNG"
-    """Black Lung benefits are primary.    """
+    """Black Lung benefits are primary."""
     VETERANS_ADMINISTRATION = "VETERANS_ADMINISTRATION"
-    """Veterans Administration coverage is primary.    """
+    """Veterans Administration coverage is primary."""
     DISABLED_BENEFICIARY_UNDER_AGE_65_WITH_LGHP = "DISABLED_BENEFICIARY_UNDER_AGE_65_WITH_LGHP"
     """
     A disabled beneficiary under age 65 covered by a large group health
     plan.
     """
     OTHER_LIABILITY_INSURANCE_IS_PRIMARY = "OTHER_LIABILITY_INSURANCE_IS_PRIMARY"
-    """Other liability insurance is primary.    """
+    """Other liability insurance is primary."""
 
 @dataclass
 class ProfessionalClaimSubmissionOtherPayerIdPayerId:
@@ -3573,23 +3606,23 @@ class ProfessionalClaimSubmissionOtherInsuredRelationshipToInsured(UnknownEnumMi
     - `UNKNOWN`: The relationship is unknown.
     """
     SPOUSE = "SPOUSE"
-    """The patient is the other insured's spouse.    """
+    """The patient is the other insured's spouse."""
     SELF = "SELF"
-    """The patient is the other insured.    """
+    """The patient is the other insured."""
     CHILD = "CHILD"
-    """The patient is the other insured's child.    """
+    """The patient is the other insured's child."""
     EMPLOYEE = "EMPLOYEE"
-    """The patient is the other insured's employee.    """
+    """The patient is the other insured's employee."""
     UNKNOWN = "UNKNOWN"
-    """The relationship is unknown.    """
+    """The relationship is unknown."""
     ORGAN_DONOR = "ORGAN_DONOR"
-    """The patient is an organ donor.    """
+    """The patient is an organ donor."""
     CADAVER_DONOR = "CADAVER_DONOR"
-    """The patient is a cadaver donor.    """
+    """The patient is a cadaver donor."""
     LIFE_PARTNER = "LIFE_PARTNER"
-    """The patient is the other insured's life partner.    """
+    """The patient is the other insured's life partner."""
     OTHER_RELATIONSHIP = "OTHER_RELATIONSHIP"
-    """The patient has another relationship to the other insured.    """
+    """The patient has another relationship to the other insured."""
 
 class ProfessionalClaimSubmissionResponsibilityLevel(UnknownEnumMixin, StrEnum):
     """
@@ -3600,11 +3633,11 @@ class ProfessionalClaimSubmissionResponsibilityLevel(UnknownEnumMixin, StrEnum):
     - `TERTIARY`: The tertiary payer.
     """
     PRIMARY = "PRIMARY"
-    """The primary payer.    """
+    """The primary payer."""
     SECONDARY = "SECONDARY"
-    """The secondary payer.    """
+    """The secondary payer."""
     TERTIARY = "TERTIARY"
-    """The tertiary payer.    """
+    """The tertiary payer."""
 
 @dataclass(kw_only=True)
 class ProfessionalClaimSubmissionOtherInsured:
@@ -3622,16 +3655,16 @@ class ProfessionalClaimSubmissionOtherInsured:
     member_id: str = field(repr=False)
     """**[CMS-1500 Box 9]** The member ID for the other policy."""
 
-    responsibility_level: ProfessionalClaimSubmissionResponsibilityLevel
+    responsibility_level: str
     """
     The other payer's responsibility level for this claim, relative to the
     payer being billed.
     """
 
-    relationship_to_insured: ProfessionalClaimSubmissionOtherInsuredRelationshipToInsured
+    relationship_to_insured: str
     """How the patient is related to the person insured under the other policy."""
 
-    claim_filing_indicator: ProfessionalClaimSubmissionClaimFilingIndicator
+    claim_filing_indicator: str
     """The type of plan or payer the other coverage is filed under."""
 
     other_payer: ProfessionalClaimSubmissionOtherPayer
@@ -3658,7 +3691,7 @@ class ProfessionalClaimSubmissionOtherInsured:
     Only include when specifically instructed by a payer.
     """
 
-    medicare_secondary_insurance_type: ProfessionalClaimSubmissionMedicareSecondaryInsuranceType | None = None
+    medicare_secondary_insurance_type: str | None = None
     """
     The Medicare secondary payer reason, when the other coverage makes
     Medicare the secondary payer.
@@ -3786,16 +3819,16 @@ class ProfessionalClaimSubmissionPatientRelationshipToInsured(UnknownEnumMixin, 
       insured.
     """
     SPOUSE = "SPOUSE"
-    """The patient is the insured's spouse.    """
+    """The patient is the insured's spouse."""
     CHILD = "CHILD"
-    """The patient is the insured's child.    """
+    """The patient is the insured's child."""
     EMPLOYEE = "EMPLOYEE"
     """
     The patient is the insured's employee, typically for workers'
     compensation claims where the insured is the employer.
     """
     OTHER_RELATIONSHIP = "OTHER_RELATIONSHIP"
-    """The patient has another relationship to the insured.    """
+    """The patient has another relationship to the insured."""
 
 @dataclass(kw_only=True)
 class ProfessionalClaimSubmissionPatient:
@@ -3813,7 +3846,7 @@ class ProfessionalClaimSubmissionPatient:
     the patient from other members with similar names.
     """
 
-    gender: ProfessionalClaimSubmissionGenderCode = field(repr=False)
+    gender: str = field(repr=False)
     """**[CMS-1500 Box 3]** The patient's sex."""
 
     address: ProfessionalClaimSubmissionAddress = field(repr=False)
@@ -3822,7 +3855,7 @@ class ProfessionalClaimSubmissionPatient:
     residence.
     """
 
-    relationship_to_insured: ProfessionalClaimSubmissionPatientRelationshipToInsured
+    relationship_to_insured: str
     """**[CMS-1500 Box 6]** How the patient is related to the insured."""
 
     def serialize(self, serializer: ShapeSerializer):
@@ -3887,7 +3920,11 @@ class ProfessionalClaimSubmissionPayer:
     Network](https://www.stedi.com/healthcare/network) for a complete list.
 
     - You can send requests using the primary payer ID, the Stedi payer ID,
-      or any alias listed in the payer record.
+      or any payer ID alias listed in the payer record. Stedi routes
+      requests that use an
+      [alias](https://www.stedi.com/docs/healthcare/supported-payers#payer-id-aliases)
+      to the correct payer, so you don't need to maintain your own mapping
+      of payer IDs.
     - You must include leading 0 characters. Payer IDs are alphanumeric
       strings and must be treated as complete strings, not integers. For
       example, use `00540` for SISCO, not `540`.
@@ -3979,7 +4016,7 @@ class ProfessionalClaimSubmissionPurpose(UnknownEnumMixin, StrEnum):
     Use this for most submissions.
     """
     REPORTING = "REPORTING"
-    """A reporting-only submission that is not a request for payment.    """
+    """A reporting-only submission that is not a request for payment."""
 
 def _serialize_professional_claim_submission_service_line_diagnosis_codes(serializer: ShapeSerializer, schema: Schema, value: list[str]) -> None:
     member_schema = schema.members["member"]
@@ -4104,15 +4141,15 @@ class ProfessionalClaimSubmissionDrugIdentificationUnitOfMeasure(UnknownEnumMixi
     - `UNIT`: Unit.
     """
     INTERNATIONAL_UNIT = "INTERNATIONAL_UNIT"
-    """International unit.    """
+    """International unit."""
     GRAM = "GRAM"
-    """Gram.    """
+    """Gram."""
     MILLIGRAM = "MILLIGRAM"
-    """Milligram.    """
+    """Milligram."""
     MILLILITER = "MILLILITER"
-    """Milliliter.    """
+    """Milliliter."""
     UNIT = "UNIT"
-    """Unit.    """
+    """Unit."""
 
 @dataclass(kw_only=True)
 class ProfessionalClaimSubmissionDrugIdentification:
@@ -4130,7 +4167,7 @@ class ProfessionalClaimSubmissionDrugIdentification:
     `unitOfMeasure`.
     """
 
-    unit_of_measure: ProfessionalClaimSubmissionDrugIdentificationUnitOfMeasure
+    unit_of_measure: str
     """The unit of measure for `unitCount`."""
 
     association_number: ProfessionalClaimSubmissionPrescriptionOrCompoundDrugAssociationNumber | None = None
@@ -4443,14 +4480,14 @@ class ProfessionalClaimSubmissionProcedureCode:
         return cls(code="")
 
 class ProfessionalClaimSubmissionPurchasedServiceProviderEntityType(UnknownEnumMixin, StrEnum):
-    """Whether a purchased service provider is a person or an organization.    """
+    """Whether a purchased service provider is a person or an organization."""
     PERSON = "PERSON"
     """
     An individual provider, such as a physician who performed a purchased
     interpretation.
     """
     ORGANIZATION = "ORGANIZATION"
-    """An organization, such as an independent laboratory.    """
+    """An organization, such as an independent laboratory."""
 
 @dataclass(kw_only=True)
 class ProfessionalClaimSubmissionPurchasedServiceProviderIdentifiers:
@@ -4500,7 +4537,7 @@ class ProfessionalClaimSubmissionPurchasedServiceProviderIdentifiers:
 class ProfessionalClaimSubmissionPurchasedServiceProvider:
     """The outside provider the billing provider bought the service from."""
 
-    entity_type: ProfessionalClaimSubmissionPurchasedServiceProviderEntityType
+    entity_type: str
     """Whether the outside provider is a person or an organization."""
 
     identifiers: ProfessionalClaimSubmissionPurchasedServiceProviderIdentifiers
@@ -4851,7 +4888,7 @@ class ProfessionalClaimSubmissionServiceLine:
     """
     A control number you assign to this service line for your own tracking.
     Each must be unique within the claim. If you don't set it, Stedi sets
-    it for you -- a random ULID.
+    it for you - a random ULID.
     """
 
     drug_identification: ProfessionalClaimSubmissionDrugIdentification | None = None
@@ -5093,7 +5130,7 @@ class ProfessionalClaimSubmissionSubmitter:
 class CreateProfessionalClaimSubmissionInput:
     """The request to submit a professional claim."""
 
-    purpose: ProfessionalClaimSubmissionPurpose | None = None
+    purpose: str | None = None
     """
     **[CMS-1500 Carrier Block]** The purpose of the submission. Use
     `CHARGEABLE` for standard fee-for-service claims, which covers most
@@ -5264,6 +5301,202 @@ class CreateProfessionalClaimSubmissionInput:
         return kwargs
 
 @dataclass(kw_only=True)
+class ClaimSubmissionAttachmentReference:
+    """Identifiers for an attachment in the claim."""
+
+    attachment_control_number: str
+    """
+    The attachment control number included in the claim submission. The
+    payer uses this number to match the attachment to the claim.
+
+    - If you submitted the claim with an `attachmentId` from the [Create
+      Claim Attachment (275)
+      JSON](https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-create-claim-attachment)
+      endpoint, Stedi generated this value. You can use it to find the
+      attachment in the payer's portal.
+    - If you submitted the claim with your own `attachmentControlNumber`,
+      this is the value you supplied. Use it when submitting the attachment
+      to the payer through the payer's portal or other methods.
+    """
+
+    attachment_id: str | None = None
+    """
+    The `attachmentId` you included in the claim submission. Use it to match
+    attachments you submitted through Stedi to their auto-generated control
+    numbers.
+
+    This property isn't present when you submitted the claim with your own
+    `attachmentControlNumber`.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_CLAIM_SUBMISSION_ATTACHMENT_REFERENCE, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_CLAIM_SUBMISSION_ATTACHMENT_REFERENCE.members["attachmentControlNumber"], self.attachment_control_number)
+        if self.attachment_id is not None:
+            serializer.write_string(_SCHEMA_CLAIM_SUBMISSION_ATTACHMENT_REFERENCE.members["attachmentId"], self.attachment_id)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["attachment_control_number"] = de.read_string(_SCHEMA_CLAIM_SUBMISSION_ATTACHMENT_REFERENCE.members["attachmentControlNumber"])
+
+                case 1:
+                    kwargs["attachment_id"] = de.read_string(_SCHEMA_CLAIM_SUBMISSION_ATTACHMENT_REFERENCE.members["attachmentId"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_CLAIM_SUBMISSION_ATTACHMENT_REFERENCE, consumer=_consumer)
+        if "attachment_control_number" not in kwargs:
+            kwargs["attachment_control_number"] = ""
+        return kwargs
+
+def _serialize_claim_submission_attachment_references(serializer: ShapeSerializer, schema: Schema, value: list[ClaimSubmissionAttachmentReference]) -> None:
+    member_schema = schema.members["member"]
+    with serializer.begin_list(schema, len(value)) as ls:
+        for e in value:
+            ls.write_struct(member_schema, e)
+
+def _deserialize_claim_submission_attachment_references(deserializer: ShapeDeserializer, schema: Schema) -> list[ClaimSubmissionAttachmentReference]:
+    result: list[ClaimSubmissionAttachmentReference] = []
+    def _read_value(d: ShapeDeserializer):
+        if d.is_null():
+            d.read_null()
+
+        else:
+            result.append(ClaimSubmissionAttachmentReference.deserialize(d))
+    deserializer.read_list(schema, _read_value)
+    return result
+
+@dataclass(kw_only=True)
+class ClaimSubmissionServiceLineReference:
+    """Identifiers for a service line in the claim."""
+
+    line_number: int
+    """
+    The number of the service line in the claim, starting at 1. It matches
+    the service line's position in the `serviceLines` array in the claim
+    submission.
+    """
+
+    line_item_control_number: str | None = None
+    """
+    A unique identifier for the service line, matching the value provided
+    for the `serviceLines[].lineItemControlNumber` property in the claim
+    submission. If you didn't provide a value for `lineItemControlNumber`,
+    this property contains a ULID that Stedi generated for the service line.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_integer(_SCHEMA_CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE.members["lineNumber"], self.line_number)
+        if self.line_item_control_number is not None:
+            serializer.write_string(_SCHEMA_CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE.members["lineItemControlNumber"], self.line_item_control_number)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["line_number"] = de.read_integer(_SCHEMA_CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE.members["lineNumber"])
+
+                case 1:
+                    kwargs["line_item_control_number"] = de.read_string(_SCHEMA_CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE.members["lineItemControlNumber"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE, consumer=_consumer)
+        if "line_number" not in kwargs:
+            kwargs["line_number"] = 0
+        return kwargs
+
+def _serialize_claim_submission_service_line_references(serializer: ShapeSerializer, schema: Schema, value: list[ClaimSubmissionServiceLineReference]) -> None:
+    member_schema = schema.members["member"]
+    with serializer.begin_list(schema, len(value)) as ls:
+        for e in value:
+            ls.write_struct(member_schema, e)
+
+def _deserialize_claim_submission_service_line_references(deserializer: ShapeDeserializer, schema: Schema) -> list[ClaimSubmissionServiceLineReference]:
+    result: list[ClaimSubmissionServiceLineReference] = []
+    def _read_value(d: ShapeDeserializer):
+        if d.is_null():
+            d.read_null()
+
+        else:
+            result.append(ClaimSubmissionServiceLineReference.deserialize(d))
+    deserializer.read_list(schema, _read_value)
+    return result
+
+@dataclass(kw_only=True)
+class ClaimSubmissionReferences:
+    """
+    Identifiers for the claim and its service lines and attachments, as
+    Stedi sent them to the payer.
+    """
+
+    attachments: list[ClaimSubmissionAttachmentReference]
+    """
+    Identifiers for the claim's
+    [attachments](https://www.stedi.com/docs/healthcare/submit-claim-attachments),
+    at the claim level and the service line level.
+    """
+
+    service_lines: list[ClaimSubmissionServiceLineReference]
+    """Identifiers for the claim's service lines."""
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_CLAIM_SUBMISSION_REFERENCES, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        _serialize_claim_submission_attachment_references(serializer, _SCHEMA_CLAIM_SUBMISSION_REFERENCES.members["attachments"], self.attachments)
+        _serialize_claim_submission_service_line_references(serializer, _SCHEMA_CLAIM_SUBMISSION_REFERENCES.members["serviceLines"], self.service_lines)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["attachments"] = _deserialize_claim_submission_attachment_references(de, _SCHEMA_CLAIM_SUBMISSION_REFERENCES.members["attachments"])
+
+                case 1:
+                    kwargs["service_lines"] = _deserialize_claim_submission_service_line_references(de, _SCHEMA_CLAIM_SUBMISSION_REFERENCES.members["serviceLines"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_CLAIM_SUBMISSION_REFERENCES, consumer=_consumer)
+        if "attachments" not in kwargs:
+            kwargs["attachments"] = []
+        if "service_lines" not in kwargs:
+            kwargs["service_lines"] = []
+        return kwargs
+
+@dataclass(kw_only=True)
 class CreateProfessionalClaimSubmissionOutput:
     """The response to a professional claim submission."""
 
@@ -5296,6 +5529,22 @@ class CreateProfessionalClaimSubmissionOutput:
       claim to the payer.
     """
 
+    references: ClaimSubmissionReferences | None = None
+    """
+    Identifiers for the claim and its service lines and attachments, as
+    Stedi sent them to the payer. Stedi only returns this object when it
+    sends the claim to the payer.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_CREATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT, self)
 
@@ -5304,6 +5553,9 @@ class CreateProfessionalClaimSubmissionOutput:
         serializer.write_string(_SCHEMA_CREATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT.members["submissionId"], self.submission_id)
         if self.errors is not None:
             _serialize_claim_rejection_errors(serializer, _SCHEMA_CREATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT.members["errors"], self.errors)
+
+        if self.references is not None:
+            serializer.write_struct(_SCHEMA_CREATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT.members["references"], self.references)
 
     @classmethod
     def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
@@ -5323,6 +5575,9 @@ class CreateProfessionalClaimSubmissionOutput:
 
                 case 2:
                     kwargs["errors"] = _deserialize_claim_rejection_errors(de, _SCHEMA_CREATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT.members["errors"])
+
+                case 3:
+                    kwargs["references"] = ClaimSubmissionReferences.deserialize(de)
 
                 case _:
                     logger.debug("Unexpected member schema: %s", schema)
@@ -5565,6 +5820,52 @@ class InvalidRequestException(ServiceError):
         return kwargs
 
 @dataclass(kw_only=True)
+class TemporarilyUnavailableException(ServiceError):
+    """
+    The service is temporarily unable to handle the request. Retry with
+    backoff.
+    """
+
+    fault: Literal["client", "server"] | None = "server"
+    is_retry_safe: bool | None = True
+
+    retry_after_seconds: int | None = None
+    """
+    The number of seconds to wait before retrying. Absent when the service
+    cannot estimate it.
+    """
+
+    def serialize(self, serializer: ShapeSerializer):
+        serializer.write_struct(_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION, self)
+
+    def serialize_members(self, serializer: ShapeSerializer):
+        serializer.write_string(_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION.members["message"], self.message)
+        if self.retry_after_seconds is not None:
+            serializer.write_integer(_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION.members["retryAfterSeconds"], self.retry_after_seconds)
+
+    @classmethod
+    def deserialize(cls, deserializer: ShapeDeserializer) -> Self:
+        return cls(**cls.deserialize_kwargs(deserializer))
+
+    @classmethod
+    def deserialize_kwargs(cls, deserializer: ShapeDeserializer) -> dict[str, Any]:
+        kwargs: dict[str, Any] = {}
+
+        def _consumer(schema: Schema, de: ShapeDeserializer) -> None:
+            match schema.expect_member_index():
+                case 0:
+                    kwargs["message"] = de.read_string(_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION.members["message"])
+
+                case 1:
+                    kwargs["retry_after_seconds"] = de.read_integer(_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION.members["retryAfterSeconds"])
+
+                case _:
+                    logger.debug("Unexpected member schema: %s", schema)
+
+        deserializer.read_struct(_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION, consumer=_consumer)
+        return kwargs
+
+@dataclass(kw_only=True)
 class TooManyRequestsException(ServiceError):
     """The caller has exceeded a rate limit. Retry with backoff."""
 
@@ -5609,6 +5910,7 @@ ShapeID("com.stedi.smithy.model.errors#ConflictException"): ConflictException,
 ShapeID("com.stedi.smithy.model.errors#ForbiddenException"): ForbiddenException,
 ShapeID("com.stedi.smithy.model.errors#InternalServerException"): InternalServerException,
 ShapeID("com.stedi.smithy.model.errors#InvalidRequestException"): InvalidRequestException,
+ShapeID("com.stedi.smithy.model.errors#TemporarilyUnavailableException"): TemporarilyUnavailableException,
 ShapeID("com.stedi.smithy.model.errors#TooManyRequestsException"): TooManyRequestsException,
         }),
         effective_auth_schemes = [
@@ -5621,6 +5923,7 @@ _SCHEMA_CONFLICT_EXCEPTION,
 _SCHEMA_FORBIDDEN_EXCEPTION,
 _SCHEMA_INTERNAL_SERVER_EXCEPTION,
 _SCHEMA_INVALID_REQUEST_EXCEPTION,
+_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION,
 _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
         ]
 )
@@ -5637,9 +5940,9 @@ class GetProfessionalClaimSubmissionInput:
     different from the claim ID, which doesn't change throughout the
     claim's lifecycle.
 
-    You can retrieve this ID from the `submissionId` property in the
-    [Professional Claims CMS-1500 JSON submission
-    endpoint](/docs/healthcare/api-reference/post-healthcare-claims-cms-1500-json)
+    You can retrieve this ID from the `submissionId` property in the [Create
+    Professional Claim JSON
+    endpoint](https://www.stedi.com/docs/healthcare/api-reference/post-create-professional-claim-json)
     response.
     """
 
@@ -5673,7 +5976,7 @@ class GetProfessionalClaimSubmissionInput:
 class ProfessionalClaimSubmissionData:
     """A professional claim in the Stedi JSON format."""
 
-    purpose: ProfessionalClaimSubmissionPurpose
+    purpose: str
     """
     **[CMS-1500 Carrier Block]** The purpose of the submission. Use
     `CHARGEABLE` for standard fee-for-service claims, which covers most
@@ -5861,6 +6164,15 @@ class GetProfessionalClaimSubmissionOutput:
     stedi_payer_id: str | None = None
     """The payer identifier in Stedi's system."""
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_GET_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT, self)
 
@@ -5955,6 +6267,7 @@ ShapeID("com.stedi.smithy.model.errors#ForbiddenException"): ForbiddenException,
 ShapeID("com.stedi.smithy.model.errors#InternalServerException"): InternalServerException,
 ShapeID("com.stedi.smithy.model.errors#InvalidRequestException"): InvalidRequestException,
 ShapeID("com.stedi.smithy.model.errors#NotFoundException"): NotFoundException,
+ShapeID("com.stedi.smithy.model.errors#TemporarilyUnavailableException"): TemporarilyUnavailableException,
 ShapeID("com.stedi.smithy.model.errors#TooManyRequestsException"): TooManyRequestsException,
         }),
         effective_auth_schemes = [
@@ -5967,6 +6280,7 @@ _SCHEMA_FORBIDDEN_EXCEPTION,
 _SCHEMA_INTERNAL_SERVER_EXCEPTION,
 _SCHEMA_INVALID_REQUEST_EXCEPTION,
 _SCHEMA_NOT_FOUND_EXCEPTION,
+_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION,
 _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
         ]
 )
@@ -5975,7 +6289,7 @@ _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
 class ValidateProfessionalClaimSubmissionInput:
     """The request to validate a professional claim."""
 
-    purpose: ProfessionalClaimSubmissionPurpose | None = None
+    purpose: str | None = None
     """
     **[CMS-1500 Carrier Block]** The purpose of the submission. Use
     `CHARGEABLE` for standard fee-for-service claims, which covers most
@@ -6141,6 +6455,15 @@ class ValidateProfessionalClaimSubmissionOutput:
     when the claim passes Stedi's pre-submission checks.
     """
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT, self)
 
@@ -6178,6 +6501,7 @@ VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION = APIOperation(
 ShapeID("com.stedi.smithy.model.errors#ForbiddenException"): ForbiddenException,
 ShapeID("com.stedi.smithy.model.errors#InternalServerException"): InternalServerException,
 ShapeID("com.stedi.smithy.model.errors#InvalidRequestException"): InvalidRequestException,
+ShapeID("com.stedi.smithy.model.errors#TemporarilyUnavailableException"): TemporarilyUnavailableException,
 ShapeID("com.stedi.smithy.model.errors#TooManyRequestsException"): TooManyRequestsException,
         }),
         effective_auth_schemes = [
@@ -6189,6 +6513,7 @@ ShapeID("smithy.api#httpBearerAuth"),
 _SCHEMA_FORBIDDEN_EXCEPTION,
 _SCHEMA_INTERNAL_SERVER_EXCEPTION,
 _SCHEMA_INVALID_REQUEST_EXCEPTION,
+_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION,
 _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
         ]
 )
@@ -6335,7 +6660,7 @@ class ClaimAcknowledgmentSummary:
     id: str
     """A unique identifier for the acknowledgment within Stedi."""
 
-    status: ClaimAcknowledgmentStatus
+    status: str
     """
     The status the clearinghouse or payer reported for the claim in the
     277CA.
@@ -6352,7 +6677,7 @@ class ClaimAcknowledgmentSummary:
       carries a status category code Stedi doesn't recognize.
     """
 
-    reported_by: ClaimStatusReportedBy
+    reported_by: str
     """
     The entity that reported the status in the 277CA.
 
@@ -6528,13 +6853,13 @@ class ClaimPaymentInformationStatusCode(UnknownEnumMixin, StrEnum):
       paying it.
     """
     PROCESSED_AS_PRIMARY = "PROCESSED_AS_PRIMARY"
-    """The payer processed the claim as the primary payer.    """
+    """The payer processed the claim as the primary payer."""
     PROCESSED_AS_SECONDARY = "PROCESSED_AS_SECONDARY"
-    """The payer processed the claim as the secondary payer.    """
+    """The payer processed the claim as the secondary payer."""
     PROCESSED_AS_TERTIARY = "PROCESSED_AS_TERTIARY"
-    """The payer processed the claim as the tertiary payer.    """
+    """The payer processed the claim as the tertiary payer."""
     DENIED = "DENIED"
-    """The payer denied the claim.    """
+    """The payer denied the claim."""
     PROCESSED_AS_PRIMARY_FORWARDED_TO_ADDITIONAL_PAYERS = "PROCESSED_AS_PRIMARY_FORWARDED_TO_ADDITIONAL_PAYERS"
     """
     The payer processed the claim as the primary payer and forwarded it to
@@ -6561,7 +6886,7 @@ class ClaimPaymentInformationStatusCode(UnknownEnumMixin, StrEnum):
     additional payers.
     """
     PREDETERMINATION_PRICING_ONLY = "PREDETERMINATION_PRICING_ONLY"
-    """The payer priced the claim without paying it.    """
+    """The payer priced the claim without paying it."""
 
 @dataclass(kw_only=True)
 class ClaimPaymentInformationSummary:
@@ -6576,7 +6901,7 @@ class ClaimPaymentInformationSummary:
     Stedi.
     """
 
-    status_code: ClaimPaymentInformationStatusCode
+    status_code: str
     """The status the payer assigned to the claim."""
 
     total_claim_charge_amount: str
@@ -6674,11 +6999,11 @@ class ClaimStatus(UnknownEnumMixin, StrEnum):
     """
     The claim's current processing status.
 
-    - `SUBMITTED`: You submitted the claim to Stedi but haven't yet
-      received a 277CA response from Stedi or the payer.
-    - `RECEIVED`: The clearinghouse or payer has acknowledged receipt of the
-      claim. This doesn't mean the claim has been accepted for
-      adjudication.
+    - `SUBMITTED`: You submitted the claim to Stedi, but the payer hasn't
+      yet acknowledged receipt. A receipt acknowledgment from Stedi or an
+      intermediary clearinghouse doesn't change this status.
+    - `RECEIVED`: The payer has acknowledged receipt of the claim. This
+      doesn't mean the claim has been accepted for adjudication.
     - `ACCEPTED`: The payer has accepted the claim into their adjudication
       system and it's currently being processed or adjudicated.
     - `REJECTED`: Either Stedi or the payer rejected the claim before the
@@ -6691,15 +7016,9 @@ class ClaimStatus(UnknownEnumMixin, StrEnum):
       usually because the payer's responses are mixed or incomplete.
     """
     SUBMITTED = "SUBMITTED"
-    """
-    You submitted the claim. No clearinghouse or payer has acknowledged it
-    yet.
-    """
+    """You submitted the claim. The payer hasn't acknowledged it yet."""
     RECEIVED = "RECEIVED"
-    """
-    A clearinghouse or the payer received the claim but hasn't yet accepted
-    or rejected it.
-    """
+    """The payer received the claim but hasn't yet accepted or rejected it."""
     ACCEPTED = "ACCEPTED"
     """
     A clearinghouse or the payer accepted the claim. Check
@@ -6717,7 +7036,7 @@ class ClaimStatus(UnknownEnumMixin, StrEnum):
     `totalClaimPaidAmount` for the amount.
     """
     DENIED = "DENIED"
-    """The payer adjudicated the claim and denied it in an 835 ERA.    """
+    """The payer adjudicated the claim and denied it in an 835 ERA."""
     UNKNOWN = "UNKNOWN"
     """
     Stedi couldn't determine the status. The 277CA carries a status
@@ -6725,14 +7044,14 @@ class ClaimStatus(UnknownEnumMixin, StrEnum):
     clear outcome for the claim.
     """
 
-def _serialize_claim_status_list(serializer: ShapeSerializer, schema: Schema, value: list[ClaimStatus]) -> None:
+def _serialize_claim_status_list(serializer: ShapeSerializer, schema: Schema, value: list[str]) -> None:
     member_schema = schema.members["member"]
     with serializer.begin_list(schema, len(value)) as ls:
         for e in value:
             ls.write_string(member_schema, e)
 
-def _deserialize_claim_status_list(deserializer: ShapeDeserializer, schema: Schema) -> list[ClaimStatus]:
-    result: list[ClaimStatus] = []
+def _deserialize_claim_status_list(deserializer: ShapeDeserializer, schema: Schema) -> list[str]:
+    result: list[str] = []
     member_schema = schema.members["member"]
     def _read_value(d: ShapeDeserializer):
         if d.is_null():
@@ -6859,20 +7178,20 @@ class ClaimSummary:
     patient_control_number: str
     """The patient control number you assigned to the claim."""
 
-    status: ClaimStatus
+    status: str
     """
     The claim's current processing status.
 
-    - `SUBMITTED`: You submitted the claim to Stedi but haven't yet
-      received a 277CA response from Stedi or the payer.
+    - `SUBMITTED`: You submitted the claim to Stedi, but the payer hasn't
+      yet acknowledged receipt. A receipt acknowledgment from Stedi or an
+      intermediary clearinghouse doesn't change this status.
     - `REJECTED`: Either Stedi or the payer rejected the claim before the
       start of adjudication. This can happen even when the payer has
       acknowledged receipt.
     - `ACCEPTED`: The payer has accepted the claim into their adjudication
       system and it's currently being processed or adjudicated.
-    - `RECEIVED`: The clearinghouse or payer has acknowledged receipt of the
-      claim. This doesn't mean the claim has been accepted for
-      adjudication.
+    - `RECEIVED`: The payer has acknowledged receipt of the claim. This
+      doesn't mean the claim has been accepted for adjudication.
     - `PROCESSED`: The payer has adjudicated the claim. Check
       `totalClaimPaidAmount` to see how much was paid.
     - `DENIED`: The payer has denied the claim.
@@ -6880,7 +7199,7 @@ class ClaimSummary:
       usually because the payer's responses are mixed or incomplete.
     """
 
-    status_reported_by: ClaimStatusReportedBy
+    status_reported_by: str
     """
     The entity that reported the claim's current status.
 
@@ -6890,7 +7209,7 @@ class ClaimSummary:
       an intermediary clearinghouse between Stedi and the payer.
     """
 
-    type: ClaimType
+    type: str
     """
     The type of claim. Each type corresponds to a different 837 transaction
     set.
@@ -7221,8 +7540,8 @@ class GetClaimInput:
     id: str | None = None
     """
     A unique identifier for the claim within Stedi. You can retrieve this ID
-    from the `claimId` property in the Create Professional Claim Submission
-    JSON endpoint response or from the List Claims lifecycle endpoint.
+    from the `claimId` property in the Create Professional Claim JSON
+    endpoint response or from the List Claims lifecycle endpoint.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -7268,20 +7587,20 @@ class GetClaimOutput:
     patient_control_number: str
     """The patient control number you assigned to the claim."""
 
-    status: ClaimStatus
+    status: str
     """
     The claim's current processing status.
 
-    - `SUBMITTED`: You submitted the claim to Stedi but haven't yet
-      received a 277CA response from Stedi or the payer.
+    - `SUBMITTED`: You submitted the claim to Stedi, but the payer hasn't
+      yet acknowledged receipt. A receipt acknowledgment from Stedi or an
+      intermediary clearinghouse doesn't change this status.
     - `REJECTED`: Either Stedi or the payer rejected the claim before the
       start of adjudication. This can happen even when the payer has
       acknowledged receipt.
     - `ACCEPTED`: The payer has accepted the claim into their adjudication
       system and it's currently being processed or adjudicated.
-    - `RECEIVED`: The clearinghouse or payer has acknowledged receipt of the
-      claim. This doesn't mean the claim has been accepted for
-      adjudication.
+    - `RECEIVED`: The payer has acknowledged receipt of the claim. This
+      doesn't mean the claim has been accepted for adjudication.
     - `PROCESSED`: The payer has adjudicated the claim. Check
       `totalClaimPaidAmount` to see how much was paid.
     - `DENIED`: The payer has denied the claim.
@@ -7289,7 +7608,7 @@ class GetClaimOutput:
       usually because the payer's responses are mixed or incomplete.
     """
 
-    status_reported_by: ClaimStatusReportedBy
+    status_reported_by: str
     """
     The entity that reported the claim's current status.
 
@@ -7299,7 +7618,7 @@ class GetClaimOutput:
       an intermediary clearinghouse between Stedi and the payer.
     """
 
-    type: ClaimType
+    type: str
     """
     The type of claim. Each type corresponds to a different 837 transaction
     set.
@@ -7343,6 +7662,15 @@ class GetClaimOutput:
     The dates of service from the claim's most recent submission. A single
     date of service carries only `start`. Absent when the submitted dates
     aren't valid calendar dates.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -7444,6 +7772,7 @@ ShapeID("com.stedi.smithy.model.errors#ForbiddenException"): ForbiddenException,
 ShapeID("com.stedi.smithy.model.errors#InternalServerException"): InternalServerException,
 ShapeID("com.stedi.smithy.model.errors#InvalidRequestException"): InvalidRequestException,
 ShapeID("com.stedi.smithy.model.errors#NotFoundException"): NotFoundException,
+ShapeID("com.stedi.smithy.model.errors#TemporarilyUnavailableException"): TemporarilyUnavailableException,
 ShapeID("com.stedi.smithy.model.errors#TooManyRequestsException"): TooManyRequestsException,
         }),
         effective_auth_schemes = [
@@ -7456,6 +7785,7 @@ _SCHEMA_FORBIDDEN_EXCEPTION,
 _SCHEMA_INTERNAL_SERVER_EXCEPTION,
 _SCHEMA_INVALID_REQUEST_EXCEPTION,
 _SCHEMA_NOT_FOUND_EXCEPTION,
+_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION,
 _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
         ]
 )
@@ -7537,6 +7867,15 @@ class GetClaimTimelineOutput:
     results. If absent, there are no more results.
     """
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_GET_CLAIM_TIMELINE_OUTPUT, self)
 
@@ -7582,6 +7921,7 @@ ShapeID("com.stedi.smithy.model.errors#ForbiddenException"): ForbiddenException,
 ShapeID("com.stedi.smithy.model.errors#InternalServerException"): InternalServerException,
 ShapeID("com.stedi.smithy.model.errors#InvalidRequestException"): InvalidRequestException,
 ShapeID("com.stedi.smithy.model.errors#NotFoundException"): NotFoundException,
+ShapeID("com.stedi.smithy.model.errors#TemporarilyUnavailableException"): TemporarilyUnavailableException,
 ShapeID("com.stedi.smithy.model.errors#TooManyRequestsException"): TooManyRequestsException,
         }),
         effective_auth_schemes = [
@@ -7594,6 +7934,7 @@ _SCHEMA_FORBIDDEN_EXCEPTION,
 _SCHEMA_INTERNAL_SERVER_EXCEPTION,
 _SCHEMA_INVALID_REQUEST_EXCEPTION,
 _SCHEMA_NOT_FOUND_EXCEPTION,
+_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION,
 _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
         ]
 )
@@ -7611,16 +7952,16 @@ class ListClaimsInput:
     specified, Stedi returns the first page of results.
     """
 
-    status: list[ClaimStatus] | None = None
+    status: list[str] | None = None
     """
     Filter for claims with specific statuses. You can include this parameter
     multiple times to filter for multiple statuses.
 
-    - `SUBMITTED`: You submitted the claim to Stedi but haven't yet
-      received a 277CA response from Stedi or the payer.
-    - `RECEIVED`: The clearinghouse or payer has acknowledged receipt of the
-      claim. This doesn't mean the claim has been accepted for
-      adjudication.
+    - `SUBMITTED`: You submitted the claim to Stedi, but the payer hasn't
+      yet acknowledged receipt. A receipt acknowledgment from Stedi or an
+      intermediary clearinghouse doesn't change this status.
+    - `RECEIVED`: The payer has acknowledged receipt of the claim. This
+      doesn't mean the claim has been accepted for adjudication.
     - `ACCEPTED`: The payer has accepted the claim into their adjudication
       system and it's currently being processed or adjudicated.
     - `REJECTED`: Either Stedi or the payer rejected the claim before the
@@ -7720,6 +8061,15 @@ class ListClaimsOutput:
     results. If absent, there are no more results.
     """
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_LIST_CLAIMS_OUTPUT, self)
 
@@ -7764,6 +8114,7 @@ LIST_CLAIMS = APIOperation(
 ShapeID("com.stedi.smithy.model.errors#ForbiddenException"): ForbiddenException,
 ShapeID("com.stedi.smithy.model.errors#InternalServerException"): InternalServerException,
 ShapeID("com.stedi.smithy.model.errors#InvalidRequestException"): InvalidRequestException,
+ShapeID("com.stedi.smithy.model.errors#TemporarilyUnavailableException"): TemporarilyUnavailableException,
 ShapeID("com.stedi.smithy.model.errors#TooManyRequestsException"): TooManyRequestsException,
         }),
         effective_auth_schemes = [
@@ -7775,6 +8126,7 @@ ShapeID("smithy.api#httpBearerAuth"),
 _SCHEMA_FORBIDDEN_EXCEPTION,
 _SCHEMA_INTERNAL_SERVER_EXCEPTION,
 _SCHEMA_INVALID_REQUEST_EXCEPTION,
+_SCHEMA_TEMPORARILY_UNAVAILABLE_EXCEPTION,
 _SCHEMA_TOO_MANY_REQUESTS_EXCEPTION,
         ]
 )
@@ -8066,11 +8418,11 @@ class EligibilityCheckRequestAddress:
         return kwargs
 
 class EligibilityCheckRequestPatientGender(UnknownEnumMixin, StrEnum):
-    """Code indicating the patient's gender.    """
+    """Code indicating the patient's gender."""
     FEMALE = "FEMALE"
-    """Female    """
+    """Female"""
     MALE = "MALE"
-    """Male    """
+    """Male"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckRequestDependentPersonName:
@@ -8189,47 +8541,47 @@ class EligibilityCheckRequestEntityProviderCode(UnknownEnumMixin, StrEnum):
     for a complete list.
     """
     ADMITTING = "ADMITTING"
-    """Admitting    """
+    """Admitting"""
     ATTENDING = "ATTENDING"
-    """Attending    """
+    """Attending"""
     BILLING = "BILLING"
-    """Billing    """
+    """Billing"""
     CONSULTING = "CONSULTING"
-    """Consulting    """
+    """Consulting"""
     COVERING = "COVERING"
-    """Covering    """
+    """Covering"""
     HOSPITAL = "HOSPITAL"
-    """Hospital    """
+    """Hospital"""
     HOME_HEALTH_CARE = "HOME_HEALTH_CARE"
-    """Home Health Care    """
+    """Home Health Care"""
     LABORATORY = "LABORATORY"
-    """Laboratory    """
+    """Laboratory"""
     OTHER_PHYSICIAN = "OTHER_PHYSICIAN"
-    """Other Physician    """
+    """Other Physician"""
     PHARMACIST = "PHARMACIST"
-    """Pharmacist    """
+    """Pharmacist"""
     PHARMACY = "PHARMACY"
-    """Pharmacy    """
+    """Pharmacy"""
     PRIMARY_CARE_PHYSICIAN = "PRIMARY_CARE_PHYSICIAN"
-    """Primary Care Physician    """
+    """Primary Care Physician"""
     PERFORMING = "PERFORMING"
-    """Performing    """
+    """Performing"""
     RURAL_HEALTH_CLINIC = "RURAL_HEALTH_CLINIC"
-    """Rural Health Clinic    """
+    """Rural Health Clinic"""
     REFERRING = "REFERRING"
-    """Referring    """
+    """Referring"""
     SUBMITTING = "SUBMITTING"
-    """Submitting    """
+    """Submitting"""
     SKILLED_NURSING_FACILITY = "SKILLED_NURSING_FACILITY"
-    """Skilled Nursing Facility    """
+    """Skilled Nursing Facility"""
     SUPERVISING = "SUPERVISING"
-    """Supervising    """
+    """Supervising"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckRequestEntityProvider:
     """Information about a provider's role and taxonomy."""
 
-    code: EligibilityCheckRequestEntityProviderCode | None = None
+    code: str | None = None
     """
     A code indicating the type of provider. Visit [Eligibility code
     lists](https://www.stedi.com/docs/healthcare/eligibility-code-lists#provider-codes)
@@ -8272,13 +8624,13 @@ class EligibilityCheckRequestEntityProvider:
         return kwargs
 
 class EligibilityCheckRequestDependentRelationship(UnknownEnumMixin, StrEnum):
-    """The dependent's relationship to the subscriber.    """
+    """The dependent's relationship to the subscriber."""
     SPOUSE = "SPOUSE"
-    """Spouse    """
+    """Spouse"""
     CHILD = "CHILD"
-    """Child    """
+    """Child"""
     OTHER_ADULT = "OTHER_ADULT"
-    """Other Adult    """
+    """Other Adult"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckRequestDependent:
@@ -8313,7 +8665,7 @@ class EligibilityCheckRequestDependent:
     name: EligibilityCheckRequestDependentName
     """The dependent's name."""
 
-    relation_to_subscriber: EligibilityCheckRequestDependentRelationship | None = None
+    relation_to_subscriber: str | None = None
     """The dependent's relationship to the subscriber."""
 
     date_of_birth: str | None = None
@@ -8324,7 +8676,7 @@ class EligibilityCheckRequestDependent:
     when it's not provided.
     """
 
-    gender: EligibilityCheckRequestPatientGender | None = None
+    gender: str | None = None
     """Code indicating the dependent's gender."""
 
     birth_sequence_number: int | None = None
@@ -8548,115 +8900,115 @@ class EligibilityCheckPlaceOfServiceCode(UnknownEnumMixin, StrEnum):
     providers may deliver services.
     """
     PHARMACY = "01"
-    """Pharmacy    """
+    """Pharmacy"""
     TELEHEALTH_PROVIDED_OTHER_THAN_PATIENT_HOME = "02"
-    """Telehealth Provided Other than in Patient's Home    """
+    """Telehealth Provided Other than in Patient's Home"""
     SCHOOL = "03"
-    """School    """
+    """School"""
     HOMELESS_SHELTER = "04"
-    """Homeless Shelter    """
+    """Homeless Shelter"""
     INDIAN_HEALTH_SERVICE_FREE_STANDING_FACILITY = "05"
-    """Indian Health Service Free-standing Facility    """
+    """Indian Health Service Free-standing Facility"""
     INDIAN_HEALTH_SERVICE_PROVIDER_BASED_FACILITY = "06"
-    """Indian Health Service Provider-based Facility    """
+    """Indian Health Service Provider-based Facility"""
     TRIBAL_638_FREE_STANDING_FACILITY = "07"
-    """Tribal 638 Free-standing Facility    """
+    """Tribal 638 Free-standing Facility"""
     TRIBAL_638_PROVIDER_BASED_FACILITY = "08"
-    """Tribal 638 Provider-based Facility    """
+    """Tribal 638 Provider-based Facility"""
     PRISON_CORRECTIONAL_FACILITY = "09"
-    """Prison/Correctional Facility    """
+    """Prison/Correctional Facility"""
     TELEHEALTH_PROVIDED_IN_PATIENT_HOME = "10"
-    """Telehealth Provided in Patient's Home    """
+    """Telehealth Provided in Patient's Home"""
     OFFICE = "11"
-    """Office    """
+    """Office"""
     HOME = "12"
-    """Home    """
+    """Home"""
     ASSISTED_LIVING_FACILITY = "13"
-    """Assisted Living Facility    """
+    """Assisted Living Facility"""
     GROUP_HOME = "14"
-    """Group Home    """
+    """Group Home"""
     MOBILE_UNIT = "15"
-    """Mobile Unit    """
+    """Mobile Unit"""
     TEMPORARY_LODGING = "16"
-    """Temporary Lodging    """
+    """Temporary Lodging"""
     WALK_IN_RETAIL_HEALTH_CLINIC = "17"
-    """Walk-in Retail Health Clinic    """
+    """Walk-in Retail Health Clinic"""
     PLACE_OF_EMPLOYMENT_WORKSITE = "18"
-    """Place of Employment-Worksite    """
+    """Place of Employment-Worksite"""
     OFF_CAMPUS_OUTPATIENT_HOSPITAL = "19"
-    """Off Campus-Outpatient Hospital    """
+    """Off Campus-Outpatient Hospital"""
     URGENT_CARE_FACILITY = "20"
-    """Urgent Care Facility    """
+    """Urgent Care Facility"""
     INPATIENT_HOSPITAL = "21"
-    """Inpatient Hospital    """
+    """Inpatient Hospital"""
     OUTPATIENT_HOSPITAL = "22"
-    """On Campus-Outpatient Hospital    """
+    """On Campus-Outpatient Hospital"""
     EMERGENCY_ROOM_HOSPITAL = "23"
-    """Emergency Room - Hospital    """
+    """Emergency Room - Hospital"""
     AMBULATORY_SURGICAL_CENTER = "24"
-    """Ambulatory Surgical Center    """
+    """Ambulatory Surgical Center"""
     BIRTHING_CENTER = "25"
-    """Birthing Center    """
+    """Birthing Center"""
     MILITARY_TREATMENT_FACILITY = "26"
-    """Military Treatment Facility    """
+    """Military Treatment Facility"""
     OUTREACH_SITE_STREET = "27"
-    """Outreach Site/Street    """
+    """Outreach Site/Street"""
     SKILLED_NURSING_FACILITY = "31"
-    """Skilled Nursing Facility    """
+    """Skilled Nursing Facility"""
     NURSING_FACILITY = "32"
-    """Nursing Facility    """
+    """Nursing Facility"""
     CUSTODIAL_CARE_FACILITY = "33"
-    """Custodial Care Facility    """
+    """Custodial Care Facility"""
     HOSPICE = "34"
-    """Hospice    """
+    """Hospice"""
     AMBULANCE_LAND = "41"
-    """Ambulance - Land    """
+    """Ambulance - Land"""
     AMBULANCE_AIR_OR_WATER = "42"
-    """Ambulance - Air or Water    """
+    """Ambulance - Air or Water"""
     INDEPENDENT_CLINIC = "49"
-    """Independent Clinic    """
+    """Independent Clinic"""
     FEDERALLY_QUALIFIED_HEALTH_CENTER = "50"
-    """Federally Qualified Health Center    """
+    """Federally Qualified Health Center"""
     INPATIENT_PSYCHIATRIC_FACILITY = "51"
-    """Inpatient Psychiatric Facility    """
+    """Inpatient Psychiatric Facility"""
     PSYCHIATRIC_FACILITY_PARTIAL_HOSPITALIZATION = "52"
-    """Psychiatric Facility - Partial Hospitalization    """
+    """Psychiatric Facility - Partial Hospitalization"""
     COMMUNITY_MENTAL_HEALTH_CENTER = "53"
-    """Community Mental Health Center    """
+    """Community Mental Health Center"""
     INTERMEDIATE_CARE_FACILITY_INDIVIDUALS_WITH_INTELLECTUAL_DISABILITIES = "54"
-    """Intermediate Care Facility/Individuals with Intellectual Disabilities    """
+    """Intermediate Care Facility/Individuals with Intellectual Disabilities"""
     RESIDENTIAL_SUBSTANCE_ABUSE_TREATMENT_FACILITY = "55"
-    """Residential Substance Abuse Treatment Facility    """
+    """Residential Substance Abuse Treatment Facility"""
     PSYCHIATRIC_RESIDENTIAL_TREATMENT_CENTER = "56"
-    """Psychiatric Residential Treatment Center    """
+    """Psychiatric Residential Treatment Center"""
     NON_RESIDENTIAL_SUBSTANCE_ABUSE_TREATMENT_FACILITY = "57"
-    """Non-residential Substance Abuse Treatment Facility    """
+    """Non-residential Substance Abuse Treatment Facility"""
     NON_RESIDENTIAL_OPIOID_TREATMENT_FACILITY = "58"
-    """Non-residential Opioid Treatment Facility    """
+    """Non-residential Opioid Treatment Facility"""
     MASS_IMMUNIZATION_CENTER = "60"
-    """Mass Immunization Center    """
+    """Mass Immunization Center"""
     COMPREHENSIVE_INPATIENT_REHABILITATION_FACILITY = "61"
-    """Comprehensive Inpatient Rehabilitation Facility    """
+    """Comprehensive Inpatient Rehabilitation Facility"""
     COMPREHENSIVE_OUTPATIENT_REHABILITATION_FACILITY = "62"
-    """Comprehensive Outpatient Rehabilitation Facility    """
+    """Comprehensive Outpatient Rehabilitation Facility"""
     END_STAGE_RENAL_DISEASE_TREATMENT_FACILITY = "65"
-    """End-Stage Renal Disease Treatment Facility    """
+    """End-Stage Renal Disease Treatment Facility"""
     PACE_CENTER = "66"
-    """Programs of All-Inclusive Care for the Elderly (PACE) Center    """
+    """Programs of All-Inclusive Care for the Elderly (PACE) Center"""
     STATE_OR_LOCAL_PUBLIC_HEALTH_CLINIC = "71"
-    """State or Local Public Health Clinic    """
+    """State or Local Public Health Clinic"""
     RURAL_HEALTH_CLINIC = "72"
-    """Rural Health Clinic    """
+    """Rural Health Clinic"""
     INDEPENDENT_LABORATORY = "81"
-    """Independent Laboratory    """
+    """Independent Laboratory"""
     OTHER_PLACE_OF_SERVICE = "99"
-    """Other Place of Service    """
+    """Other Place of Service"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckRequestPlaceOfService:
     """The type of facility where providers deliver the service."""
 
-    code: EligibilityCheckPlaceOfServiceCode
+    code: str
     """The place of service code identifying the type of facility."""
 
     def serialize(self, serializer: ShapeSerializer):
@@ -8692,17 +9044,17 @@ class EligibilityCheckRequestServiceCodeSystem(UnknownEnumMixin, StrEnum):
     service code belongs to.
     """
     STC = "STC"
-    """Service Type Code    """
+    """Service Type Code"""
     CDT = "CDT"
-    """Current Dental Terminology (CDT) procedure code    """
+    """Current Dental Terminology (CDT) procedure code"""
     CPT = "CPT"
-    """Current Procedural Terminology (CPT) procedure code    """
+    """Current Procedural Terminology (CPT) procedure code"""
     NDC = "NDC"
-    """National Drug Code (NDC)    """
+    """National Drug Code (NDC)"""
     HCPCS = "HCPCS"
-    """Healthcare Common Procedure Coding System (HCPCS) code    """
+    """Healthcare Common Procedure Coding System (HCPCS) code"""
     ICD_10_PCS = "ICD-10-PCS"
-    """ICD-10 Procedure Coding System (ICD-10-PCS) code    """
+    """ICD-10 Procedure Coding System (ICD-10-PCS) code"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckRequestService:
@@ -8714,7 +9066,7 @@ class EligibilityCheckRequestService:
     value: str
     """The service or procedure code value."""
 
-    system: EligibilityCheckRequestServiceCodeSystem
+    system: str
     """The code system that the `value` belongs to, such as CPT, HCPCS, or STC."""
 
     def serialize(self, serializer: ShapeSerializer):
@@ -9203,21 +9555,21 @@ class _EligibilityCheckRequestProviderNameDeserializer:
         self._result = value
 
 class EligibilityCheckRequestProviderType(UnknownEnumMixin, StrEnum):
-    """The type of provider making the request.    """
+    """The type of provider making the request."""
     PROVIDER = "PROVIDER"
-    """Provider    """
+    """Provider"""
     THIRD_PARTY_ADMINISTRATOR = "THIRD_PARTY_ADMINISTRATOR"
-    """Third Party Administrator    """
+    """Third Party Administrator"""
     EMPLOYER = "EMPLOYER"
-    """Employer    """
+    """Employer"""
     HOSPITAL = "HOSPITAL"
-    """Hospital    """
+    """Hospital"""
     FACILITY = "FACILITY"
-    """Facility    """
+    """Facility"""
     GATEWAY_PROVIDER = "GATEWAY_PROVIDER"
-    """Gateway Provider    """
+    """Gateway Provider"""
     PLAN_SPONSOR = "PLAN_SPONSOR"
-    """Plan Sponsor    """
+    """Plan Sponsor"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckRequestProvider:
@@ -9254,7 +9606,7 @@ class EligibilityCheckRequestProvider:
     in NPPES.
     """
 
-    type: EligibilityCheckRequestProviderType | None = None
+    type: str | None = None
     """The type of provider making the request."""
 
     npi: str | None = None
@@ -9915,7 +10267,7 @@ class EligibilityCheckRequestSubscriber:
     date_of_birth: str | None = None
     """The subscriber's date of birth."""
 
-    gender: EligibilityCheckRequestPatientGender | None = None
+    gender: str | None = None
     """Code indicating the subscriber's gender."""
 
     birth_sequence_number: int | None = None
@@ -10764,13 +11116,13 @@ class EligibilityCheckPatientAttributeDateRanges:
         return kwargs
 
 class EligibilityCheckResponsePatientGender(UnknownEnumMixin, StrEnum):
-    """Code indicating the patient's gender.    """
+    """Code indicating the patient's gender."""
     FEMALE = "FEMALE"
-    """Female    """
+    """Female"""
     MALE = "MALE"
-    """Male    """
+    """Male"""
     REPORTED_UNKNOWN = "UNKNOWN"
-    """Unknown. The payer stated that the patient's gender is unknown.    """
+    """Unknown. The payer stated that the patient's gender is unknown."""
 
 class EligibilityCheckMaintenanceIndicator(UnknownEnumMixin, StrEnum):
     """
@@ -10796,7 +11148,7 @@ class EligibilityCheckMaintenance:
     identifying information differs from what you submitted.
     """
 
-    indicator: EligibilityCheckMaintenanceIndicator | None = None
+    indicator: str | None = None
     """
     Whether the payer signaled that the patient's identifying information
     differs from what you submitted.
@@ -10937,47 +11289,47 @@ class EligibilityCheckEntityProviderCode(UnknownEnumMixin, StrEnum):
     for a complete list.
     """
     ADMITTING = "ADMITTING"
-    """Admitting    """
+    """Admitting"""
     ATTENDING = "ATTENDING"
-    """Attending    """
+    """Attending"""
     BILLING = "BILLING"
-    """Billing    """
+    """Billing"""
     CONSULTING = "CONSULTING"
-    """Consulting    """
+    """Consulting"""
     COVERING = "COVERING"
-    """Covering    """
+    """Covering"""
     HOSPITAL = "HOSPITAL"
-    """Hospital    """
+    """Hospital"""
     HOME_HEALTH_CARE = "HOME_HEALTH_CARE"
-    """Home Health Care    """
+    """Home Health Care"""
     LABORATORY = "LABORATORY"
-    """Laboratory    """
+    """Laboratory"""
     OTHER_PHYSICIAN = "OTHER_PHYSICIAN"
-    """Other Physician    """
+    """Other Physician"""
     PHARMACIST = "PHARMACIST"
-    """Pharmacist    """
+    """Pharmacist"""
     PHARMACY = "PHARMACY"
-    """Pharmacy    """
+    """Pharmacy"""
     PRIMARY_CARE_PHYSICIAN = "PRIMARY_CARE_PHYSICIAN"
-    """Primary Care Physician    """
+    """Primary Care Physician"""
     PERFORMING = "PERFORMING"
-    """Performing    """
+    """Performing"""
     RURAL_HEALTH_CLINIC = "RURAL_HEALTH_CLINIC"
-    """Rural Health Clinic    """
+    """Rural Health Clinic"""
     REFERRING = "REFERRING"
-    """Referring    """
+    """Referring"""
     SUBMITTING = "SUBMITTING"
-    """Submitting    """
+    """Submitting"""
     SKILLED_NURSING_FACILITY = "SKILLED_NURSING_FACILITY"
-    """Skilled Nursing Facility    """
+    """Skilled Nursing Facility"""
     SUPERVISING = "SUPERVISING"
-    """Supervising    """
+    """Supervising"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckEntityProvider:
     """Information about a provider associated with the related entity."""
 
-    code: EligibilityCheckEntityProviderCode | None = None
+    code: str | None = None
     """
     A code that communicates the entity's role in the type of benefits
     information in the response. Visit [Eligibility code
@@ -11021,26 +11373,26 @@ class EligibilityCheckEntityProvider:
         return kwargs
 
 class EligibilityCheckDependentRelationship(UnknownEnumMixin, StrEnum):
-    """The dependent's relationship to the subscriber.    """
+    """The dependent's relationship to the subscriber."""
     SPOUSE = "SPOUSE"
-    """Spouse    """
+    """Spouse"""
     CHILD = "CHILD"
-    """Child    """
+    """Child"""
     EMPLOYEE = "EMPLOYEE"
-    """Employee    """
+    """Employee"""
     REPORTED_UNKNOWN = "UNKNOWN"
     """
     Unknown. The payer reported that relationship information is
     unavailable.
     """
     ORGAN_DONOR = "ORGAN_DONOR"
-    """Organ Donor    """
+    """Organ Donor"""
     CADAVER_DONOR = "CADAVER_DONOR"
-    """Cadaver Donor    """
+    """Cadaver Donor"""
     LIFE_PARTNER = "LIFE_PARTNER"
-    """Life Partner    """
+    """Life Partner"""
     OTHER_RELATIONSHIP = "OTHER_RELATIONSHIP"
-    """Other Relationship    """
+    """Other Relationship"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckDependent:
@@ -11072,7 +11424,7 @@ class EligibilityCheckDependent:
     example, `1985-03-15` represents March 15, 1985.
     """
 
-    gender: EligibilityCheckResponsePatientGender | None = None
+    gender: str | None = None
     """Code indicating the patient's gender."""
 
     birth_sequence_number: int | None = None
@@ -11088,7 +11440,7 @@ class EligibilityCheckDependent:
     patient's identifying information differs from what you submitted.
     """
 
-    relation_to_subscriber: EligibilityCheckDependentRelationship | None = None
+    relation_to_subscriber: str | None = None
     """The dependent's relationship to the subscriber."""
 
     additional_information: EligibilityCheckDependentAdditionalInformation | None = None
@@ -11175,22 +11527,22 @@ class EligibilityCheckDependent:
         return kwargs
 
 class EligibilityCheckResponseErrorLocation(UnknownEnumMixin, StrEnum):
-    """The location in the 271 response where an error occurred.    """
+    """The location in the 271 response where an error occurred."""
     ENVELOPE = "ENVELOPE"
-    """Error from the 2000A loop (envelope/information source level).    """
+    """Error from the 2000A loop (envelope/information source level)."""
     PAYER = "PAYER"
-    """Error from the 2100A loop (payer name level).    """
+    """Error from the 2100A loop (payer name level)."""
     PROVIDER = "PROVIDER"
-    """Error from the 2100B loop (provider/information receiver level).    """
+    """Error from the 2100B loop (provider/information receiver level)."""
     SUBSCRIBER = "SUBSCRIBER"
-    """Error from the 2100C loop (subscriber name level).    """
+    """Error from the 2100C loop (subscriber name level)."""
     SUBSCRIBER_BENEFITS = "SUBSCRIBER_BENEFITS"
     """
     Error from the 2110C loop (subscriber eligibility/benefit information
     level).
     """
     DEPENDENT = "DEPENDENT"
-    """Error from the 2100D loop (dependent name level).    """
+    """Error from the 2100D loop (dependent name level)."""
     DEPENDENT_BENEFITS = "DEPENDENT_BENEFITS"
     """
     Error from the 2110D loop (dependent eligibility/benefit information
@@ -11210,7 +11562,7 @@ class EligibilityCheckResponseError:
     followup_action: str
     """The recommended follow-up action."""
 
-    location: EligibilityCheckResponseErrorLocation
+    location: str
     """The location in the 271 response where the error occurred."""
 
     possible_resolutions: str | None = None
@@ -11284,7 +11636,7 @@ def _deserialize_eligibility_check_response_error_list(deserializer: ShapeDeseri
     return result
 
 class EligibilityCheckTraceType(UnknownEnumMixin, StrEnum):
-    """Which transaction a trace number refers to.    """
+    """Which transaction a trace number refers to."""
     CURRENT_TRANSACTION = "CURRENT_TRANSACTION"
     """
     Current Transaction Trace Numbers. The payer assigned this trace number
@@ -11303,7 +11655,7 @@ class EligibilityCheckSubscriberTraceNumber:
     from the request.
     """
 
-    type: EligibilityCheckTraceType | None = None
+    type: str | None = None
     """
     Whether the payer assigned this trace number to the current transaction
     (`CURRENT_TRANSACTION`) or is echoing one from the original request
@@ -11725,17 +12077,17 @@ class _EligibilityCheckPersonOrOrganizationNameDeserializer:
         self._result = value
 
 class EligibilityCheckPayerEntityIdentifierCode(UnknownEnumMixin, StrEnum):
-    """The entity identifier code for the payer.    """
+    """The entity identifier code for the payer."""
     THIRD_PARTY_ADMINISTRATOR = "THIRD_PARTY_ADMINISTRATOR"
-    """Third Party Administrator    """
+    """Third Party Administrator"""
     EMPLOYER = "EMPLOYER"
-    """Employer    """
+    """Employer"""
     GATEWAY_PROVIDER = "GATEWAY_PROVIDER"
-    """Gateway Provider    """
+    """Gateway Provider"""
     PLAN_SPONSOR = "PLAN_SPONSOR"
-    """Plan Sponsor    """
+    """Plan Sponsor"""
     PAYER = "PAYER"
-    """Payer    """
+    """Payer"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckPayer:
@@ -11746,7 +12098,7 @@ class EligibilityCheckPayer:
     contact information.
     """
 
-    type: EligibilityCheckPayerEntityIdentifierCode
+    type: str
     """The entity identifier code for the payer."""
 
     name: EligibilityCheckPersonOrOrganizationName | None = None
@@ -12030,25 +12382,25 @@ class EligibilityCheckEligibilityAndBenefitAdditionalInformation:
         return kwargs
 
 class EligibilityCheckCoverageLevel(UnknownEnumMixin, StrEnum):
-    """Code indicating the level of coverage for the patient.    """
+    """Code indicating the level of coverage for the patient."""
     CHILDREN_ONLY = "CHILDREN_ONLY"
-    """Children Only    """
+    """Children Only"""
     DEPENDENTS_ONLY = "DEPENDENTS_ONLY"
-    """Dependents Only    """
+    """Dependents Only"""
     EMPLOYEE_AND_CHILDREN = "EMPLOYEE_AND_CHILDREN"
-    """Employee and Children    """
+    """Employee and Children"""
     EMPLOYEE_ONLY = "EMPLOYEE_ONLY"
-    """Employee Only    """
+    """Employee Only"""
     EMPLOYEE_AND_SPOUSE = "EMPLOYEE_AND_SPOUSE"
-    """Employee and Spouse    """
+    """Employee and Spouse"""
     FAMILY = "FAMILY"
-    """Family    """
+    """Family"""
     INDIVIDUAL = "INDIVIDUAL"
-    """Individual    """
+    """Individual"""
     SPOUSE_AND_CHILDREN = "SPOUSE_AND_CHILDREN"
-    """Spouse and Children    """
+    """Spouse and Children"""
     SPOUSE_ONLY = "SPOUSE_ONLY"
-    """Spouse Only    """
+    """Spouse Only"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckEligibilityAndBenefitDateRanges:
@@ -12267,7 +12619,7 @@ def _deserialize_eligibility_check_diagnosis_codes(deserializer: ShapeDeserializ
     return result
 
 class EligibilityCheckDiagnosisCodeSystem(UnknownEnumMixin, StrEnum):
-    """The code system for diagnosis codes. Only supports ICD-10-CM.    """
+    """The code system for diagnosis codes. Only supports ICD-10-CM."""
     ICD_10_CM = "ICD-10-CM"
     """
     International Classification of Diseases, 10th Revision, Clinical
@@ -12281,7 +12633,7 @@ class EligibilityCheckDiagnosis:
     and one or more diagnosis codes.
     """
 
-    code_system: EligibilityCheckDiagnosisCodeSystem
+    code_system: str
     """The code system for diagnosis codes. Only supports ICD-10-CM."""
 
     codes: list[EligibilityCheckDiagnosisCode]
@@ -12321,13 +12673,13 @@ class EligibilityCheckDiagnosis:
         return kwargs
 
 class EligibilityCheckInsuranceType(UnknownEnumMixin, StrEnum):
-    """Code identifying the type of insurance policy.    """
+    """Code identifying the type of insurance policy."""
     DISABILITY = "DISABILITY"
-    """Disability    """
+    """Disability"""
     MEDICARE_POINT_OF_SERVICE_POS = "MEDICARE_POINT_OF_SERVICE_POS"
-    """Medicare Point of Service (POS)    """
+    """Medicare Point of Service (POS)"""
     MULTIPLE_OPTIONS_HEALTH_PLAN = "MULTIPLE_OPTIONS_HEALTH_PLAN"
-    """Multiple Options Health Plan    """
+    """Multiple Options Health Plan"""
     MEDICARE_SECONDARY_WORKING_AGED_BENEFICIARY_OR_SPOUSE_WITH_EMPLOYER_GROUP_HEALTH_PLAN = "MEDICARE_SECONDARY_WORKING_AGED_BENEFICIARY_OR_SPOUSE_WITH_EMPLOYER_GROUP_HEALTH_PLAN"
     """
     Medicare Secondary Working Aged Beneficiary or Spouse with Employer
@@ -12339,95 +12691,95 @@ class EligibilityCheckInsuranceType(UnknownEnumMixin, StrEnum):
     Coordination Period with an Employer's Group Health Plan
     """
     MEDICARE_SECONDARY_NOFAULT_INSURANCE_INCLUDING_AUTO_IS_PRIMARY = "MEDICARE_SECONDARY_NOFAULT_INSURANCE_INCLUDING_AUTO_IS_PRIMARY"
-    """Medicare Secondary, No-fault Insurance including Auto is Primary    """
+    """Medicare Secondary, No-fault Insurance including Auto is Primary"""
     MEDICARE_SECONDARY_WORKERS_COMPENSATION = "MEDICARE_SECONDARY_WORKERS_COMPENSATION"
-    """Medicare Secondary Worker's Compensation    """
+    """Medicare Secondary Worker's Compensation"""
     MEDICARE_SECONDARY_PUBLIC_HEALTH_SERVICE_PHS_OR_OTHER_FEDERAL_AGENCY = "MEDICARE_SECONDARY_PUBLIC_HEALTH_SERVICE_PHS_OR_OTHER_FEDERAL_AGENCY"
-    """Medicare Secondary Public Health Service (PHS) or Other Federal Agency    """
+    """Medicare Secondary Public Health Service (PHS) or Other Federal Agency"""
     MEDICARE_SECONDARY_BLACK_LUNG = "MEDICARE_SECONDARY_BLACK_LUNG"
-    """Medicare Secondary Black Lung    """
+    """Medicare Secondary Black Lung"""
     MEDICARE_SECONDARY_VETERANS_ADMINISTRATION = "MEDICARE_SECONDARY_VETERANS_ADMINISTRATION"
-    """Medicare Secondary Veteran's Administration    """
+    """Medicare Secondary Veteran's Administration"""
     MEDICARE_SECONDARY_DISABLED_BENEFICIARY_UNDER_AGE_65_WITH_LARGE_GROUP_HEALTH_PLAN_LGHP = "MEDICARE_SECONDARY_DISABLED_BENEFICIARY_UNDER_AGE_65_WITH_LARGE_GROUP_HEALTH_PLAN_LGHP"
     """
     Medicare Secondary Disabled Beneficiary Under Age 65 with Large Group
     Health Plan (LGHP)
     """
     MEDICARE_SECONDARY_OTHER_LIABILITY_INSURANCE_IS_PRIMARY = "MEDICARE_SECONDARY_OTHER_LIABILITY_INSURANCE_IS_PRIMARY"
-    """Medicare Secondary, Other Liability Insurance is Primary    """
+    """Medicare Secondary, Other Liability Insurance is Primary"""
     AUTO_INSURANCE_POLICY = "AUTO_INSURANCE_POLICY"
-    """Auto Insurance Policy    """
+    """Auto Insurance Policy"""
     COMMERCIAL = "COMMERCIAL"
-    """Commercial    """
+    """Commercial"""
     CONSOLIDATED_OMNIBUS_BUDGET_RECONCILIATION_ACT_COBRA = "CONSOLIDATED_OMNIBUS_BUDGET_RECONCILIATION_ACT_COBRA"
-    """Consolidated Omnibus Budget Reconciliation Act (COBRA)    """
+    """Consolidated Omnibus Budget Reconciliation Act (COBRA)"""
     MEDICARE_CONDITIONALLY_PRIMARY = "MEDICARE_CONDITIONALLY_PRIMARY"
-    """Medicare Conditionally Primary    """
+    """Medicare Conditionally Primary"""
     DISABILITY_BENEFITS = "DISABILITY_BENEFITS"
-    """Disability Benefits    """
+    """Disability Benefits"""
     EXCLUSIVE_PROVIDER_ORGANIZATION = "EXCLUSIVE_PROVIDER_ORGANIZATION"
-    """Exclusive Provider Organization    """
+    """Exclusive Provider Organization"""
     FAMILY_OR_FRIENDS = "FAMILY_OR_FRIENDS"
-    """Family or Friends    """
+    """Family or Friends"""
     GROUP_POLICY = "GROUP_POLICY"
-    """Group Policy    """
+    """Group Policy"""
     HEALTH_MAINTENANCE_ORGANIZATION_HMO = "HEALTH_MAINTENANCE_ORGANIZATION_HMO"
-    """Health Maintenance Organization (HMO)    """
+    """Health Maintenance Organization (HMO)"""
     HEALTH_MAINTENANCE_ORGANIZATION_HMO_MEDICARE_RISK = "HEALTH_MAINTENANCE_ORGANIZATION_HMO_MEDICARE_RISK"
-    """Health Maintenance Organization (HMO) - Medicare Risk    """
+    """Health Maintenance Organization (HMO) - Medicare Risk"""
     SPECIAL_LOW_INCOME_MEDICARE_BENEFICIARY = "SPECIAL_LOW_INCOME_MEDICARE_BENEFICIARY"
-    """Special Low Income Medicare Beneficiary    """
+    """Special Low Income Medicare Beneficiary"""
     INDEMNITY = "INDEMNITY"
-    """Indemnity    """
+    """Indemnity"""
     INDIVIDUAL_POLICY = "INDIVIDUAL_POLICY"
-    """Individual Policy    """
+    """Individual Policy"""
     LONG_TERM_CARE = "LONG_TERM_CARE"
-    """Long Term Care    """
+    """Long Term Care"""
     LONG_TERM_POLICY = "LONG_TERM_POLICY"
-    """Long Term Policy    """
+    """Long Term Policy"""
     LIFE_INSURANCE = "LIFE_INSURANCE"
-    """Life Insurance    """
+    """Life Insurance"""
     LITIGATION = "LITIGATION"
-    """Litigation    """
+    """Litigation"""
     MEDICARE_PART_A = "MEDICARE_PART_A"
-    """Medicare Part A    """
+    """Medicare Part A"""
     MEDICARE_PART_B = "MEDICARE_PART_B"
-    """Medicare Part B    """
+    """Medicare Part B"""
     MEDICAID = "MEDICAID"
-    """Medicaid    """
+    """Medicaid"""
     MEDIGAP_PART_A = "MEDIGAP_PART_A"
-    """Medigap Part A    """
+    """Medigap Part A"""
     MEDIGAP_PART_B = "MEDIGAP_PART_B"
-    """Medigap Part B    """
+    """Medigap Part B"""
     MEDICARE_PRIMARY = "MEDICARE_PRIMARY"
-    """Medicare Primary    """
+    """Medicare Primary"""
     OTHER = "OTHER"
     """
     Other. When Medicare or a Medicare Part D administrator returns this
     value, it indicates Medicare Part D coverage.
     """
     PROPERTY_INSURANCE_PERSONAL = "PROPERTY_INSURANCE_PERSONAL"
-    """Property Insurance - Personal    """
+    """Property Insurance - Personal"""
     PERSONAL = "PERSONAL"
-    """Personal    """
+    """Personal"""
     PERSONAL_PAYMENT_CASH_NO_INSURANCE = "PERSONAL_PAYMENT_CASH_NO_INSURANCE"
-    """Personal Payment (Cash - No Insurance)    """
+    """Personal Payment (Cash - No Insurance)"""
     PREFERRED_PROVIDER_ORGANIZATION_PPO = "PREFERRED_PROVIDER_ORGANIZATION_PPO"
-    """Preferred Provider Organization (PPO)    """
+    """Preferred Provider Organization (PPO)"""
     POINT_OF_SERVICE_POS = "POINT_OF_SERVICE_POS"
-    """Point of Service (POS)    """
+    """Point of Service (POS)"""
     QUALIFIED_MEDICARE_BENEFICIARY = "QUALIFIED_MEDICARE_BENEFICIARY"
-    """Qualified Medicare Beneficiary    """
+    """Qualified Medicare Beneficiary"""
     PROPERTY_INSURANCE_REAL = "PROPERTY_INSURANCE_REAL"
-    """Property Insurance - Real    """
+    """Property Insurance - Real"""
     SUPPLEMENTAL_POLICY = "SUPPLEMENTAL_POLICY"
-    """Supplemental Policy    """
+    """Supplemental Policy"""
     TAX_EQUITY_FISCAL_RESPONSIBILITY_ACT_TEFRA = "TAX_EQUITY_FISCAL_RESPONSIBILITY_ACT_TEFRA"
-    """Tax Equity Fiscal Responsibility Act (TEFRA)    """
+    """Tax Equity Fiscal Responsibility Act (TEFRA)"""
     WORKERS_COMPENSATION = "WORKERS_COMPENSATION"
-    """Workers Compensation    """
+    """Workers Compensation"""
     WRAP_UP_POLICY = "WRAP_UP_POLICY"
-    """Wrap Up Policy    """
+    """Wrap Up Policy"""
 
 def _serialize_eligibility_check_messages(serializer: ShapeSerializer, schema: Schema, value: list[str]) -> None:
     member_schema = schema.members["member"]
@@ -12478,7 +12830,7 @@ class EligibilityCheckNetwork:
     indicator and plan network identification.
     """
 
-    indicator: EligibilityCheckNetworkIndicator | None = None
+    indicator: str | None = None
     """Code indicating whether the benefit is in-network or out-of-network."""
 
     id: str | None = None
@@ -12533,7 +12885,7 @@ class EligibilityCheckPlaceOfService:
     across the healthcare industry.
     """
 
-    code: EligibilityCheckPlaceOfServiceCode | None = None
+    code: str | None = None
     """The place of service code identifying the type of facility."""
 
     name: str | None = None
@@ -12605,74 +12957,74 @@ class EligibilityCheckPriorAuthIndicator(UnknownEnumMixin, StrEnum):
     """
 
 class EligibilityCheckEntityRelationship(UnknownEnumMixin, StrEnum):
-    """Code specifying the relationship between the entity and the patient.    """
+    """Code specifying the relationship between the entity and the patient."""
     PARENT = "PARENT"
-    """Parent    """
+    """Parent"""
     CHILD = "CHILD"
-    """Child    """
+    """Child"""
     DOMESTIC_PARTNER = "DOMESTIC_PARTNER"
-    """Domestic Partner    """
+    """Domestic Partner"""
     SPOUSE = "SPOUSE"
-    """Spouse    """
+    """Spouse"""
     EMPLOYEE = "EMPLOYEE"
-    """Employee    """
+    """Employee"""
     OTHER = "OTHER"
-    """Other    """
+    """Other"""
     UNKNOWN_RELATIONSHIP = "UNKNOWN_RELATIONSHIP"
-    """Unknown    """
+    """Unknown"""
 
 class EligibilityCheckRelatedEntityIdentifierCode(UnknownEnumMixin, StrEnum):
-    """The entity identifier code for the benefit related entity.    """
+    """The entity identifier code for the benefit related entity."""
     CONTRACTED_SERVICE_PROVIDER = "CONTRACTED_SERVICE_PROVIDER"
-    """Contracted Service Provider    """
+    """Contracted Service Provider"""
     PREFERRED_PROVIDER_ORGANIZATION = "PREFERRED_PROVIDER_ORGANIZATION"
-    """Preferred Provider Organization    """
+    """Preferred Provider Organization"""
     PROVIDER = "PROVIDER"
-    """Provider    """
+    """Provider"""
     THIRD_PARTY_ADMINISTRATOR = "THIRD_PARTY_ADMINISTRATOR"
-    """Third Party Administrator    """
+    """Third Party Administrator"""
     EMPLOYER = "EMPLOYER"
-    """Employer    """
+    """Employer"""
     OTHER_PHYSICIAN = "OTHER_PHYSICIAN"
-    """Other Physician    """
+    """Other Physician"""
     FACILITY = "FACILITY"
-    """Facility    """
+    """Facility"""
     GATEWAY_PROVIDER = "GATEWAY_PROVIDER"
-    """Gateway Provider    """
+    """Gateway Provider"""
     GROUP = "GROUP"
-    """Group    """
+    """Group"""
     INDEPENDENT_PHYSICIANS_ASSOCIATION = "INDEPENDENT_PHYSICIANS_ASSOCIATION"
-    """Independent Physicians Association    """
+    """Independent Physicians Association"""
     INSURED_OR_SUBSCRIBER = "INSURED_OR_SUBSCRIBER"
-    """Insured or Subscriber    """
+    """Insured or Subscriber"""
     LEGAL_REPRESENTATIVE = "LEGAL_REPRESENTATIVE"
-    """Legal Representative    """
+    """Legal Representative"""
     ORIGIN_CARRIER = "ORIGIN_CARRIER"
-    """Origin Carrier    """
+    """Origin Carrier"""
     PRIMARY_CARE_PROVIDER = "PRIMARY_CARE_PROVIDER"
-    """Primary Care Provider    """
+    """Primary Care Provider"""
     PRIOR_INSURANCE_CARRIER = "PRIOR_INSURANCE_CARRIER"
-    """Prior Insurance Carrier    """
+    """Prior Insurance Carrier"""
     PLAN_SPONSOR = "PLAN_SPONSOR"
-    """Plan Sponsor    """
+    """Plan Sponsor"""
     PAYER = "PAYER"
-    """Payer    """
+    """Payer"""
     PRIMARY_PAYER = "PRIMARY_PAYER"
-    """Primary Payer    """
+    """Primary Payer"""
     SECONDARY_PAYER = "SECONDARY_PAYER"
-    """Secondary Payer    """
+    """Secondary Payer"""
     TERTIARY_PAYER = "TERTIARY_PAYER"
-    """Tertiary Payer    """
+    """Tertiary Payer"""
     PARTY_PERFORMING_VERIFICATION = "PARTY_PERFORMING_VERIFICATION"
-    """Party Performing Verification    """
+    """Party Performing Verification"""
     VENDOR = "VENDOR"
-    """Vendor    """
+    """Vendor"""
     ORGANIZATION_COMPLETING_CONFIGURATION_CHANGE = "ORGANIZATION_COMPLETING_CONFIGURATION_CHANGE"
-    """Organization Completing Configuration Change    """
+    """Organization Completing Configuration Change"""
     UTILIZATION_MANAGEMENT_ORGANIZATION = "UTILIZATION_MANAGEMENT_ORGANIZATION"
-    """Utilization Management Organization    """
+    """Utilization Management Organization"""
     MANAGED_CARE_ORGANIZATION = "MANAGED_CARE_ORGANIZATION"
-    """Managed Care Organization    """
+    """Managed Care Organization"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckRelatedEntity:
@@ -12681,13 +13033,13 @@ class EligibilityCheckRelatedEntity:
     be a provider, an individual, an organization, or another payer.
     """
 
-    type: EligibilityCheckRelatedEntityIdentifierCode
+    type: str
     """The entity identifier code for the benefit related entity."""
 
     name: EligibilityCheckPersonOrOrganizationName | None = None
     """The entity's name, as either a person or an organization."""
 
-    relationship: EligibilityCheckEntityRelationship | None = None
+    relationship: str | None = None
     """Code specifying the relationship between the entity and the patient."""
 
     address: EligibilityCheckAddress | None = None
@@ -12987,7 +13339,7 @@ class EligibilityCheckResponseServiceCodeSystem(UnknownEnumMixin, StrEnum):
     by the American Medical Association.
     """
     NDC = "NDC"
-    """National Drug Code (NDC), the drug identifier maintained by the FDA.    """
+    """National Drug Code (NDC), the drug identifier maintained by the FDA."""
     HCPCS = "HCPCS"
     """
     Healthcare Common Procedure Coding System (HCPCS), the procedure and
@@ -13012,7 +13364,7 @@ class EligibilityCheckServiceOrProcedure:
     definition: str | None = None
     """The human-readable definition of the code."""
 
-    system: EligibilityCheckResponseServiceCodeSystem | None = None
+    system: str | None = None
     """The code system that the `value` belongs to, such as CPT, HCPCS, or STC."""
 
     range: EligibilityCheckServiceCodeRange | None = None
@@ -13072,21 +13424,21 @@ class EligibilityCheckServiceDeliveryLimitPattern(UnknownEnumMixin, StrEnum):
     for a complete list.
     """
     FIRST_SHIFT = "FIRST_SHIFT"
-    """1st Shift (Normal Working Hours)    """
+    """1st Shift (Normal Working Hours)"""
     SECOND_SHIFT = "SECOND_SHIFT"
-    """2nd Shift    """
+    """2nd Shift"""
     THIRD_SHIFT = "THIRD_SHIFT"
-    """3rd Shift    """
+    """3rd Shift"""
     AM = "AM"
-    """A.M.    """
+    """A.M."""
     PM = "PM"
-    """P.M.    """
+    """P.M."""
     AS_DIRECTED = "AS_DIRECTED"
-    """As Directed    """
+    """As Directed"""
     ANY_SHIFT = "ANY_SHIFT"
-    """Any Shift    """
+    """Any Shift"""
     NONE = "NONE"
-    """None. Also used to cancel or override a previously sent pattern.    """
+    """None. Also used to cancel or override a previously sent pattern."""
 
 class EligibilityCheckServiceDeliveryLimitSchedule(UnknownEnumMixin, StrEnum):
     """
@@ -13096,51 +13448,51 @@ class EligibilityCheckServiceDeliveryLimitSchedule(UnknownEnumMixin, StrEnum):
     for a complete list.
     """
     FIRST_WEEK_OF_THE_MONTH = "FIRST_WEEK_OF_THE_MONTH"
-    """1st Week of the Month    """
+    """1st Week of the Month"""
     SECOND_WEEK_OF_THE_MONTH = "SECOND_WEEK_OF_THE_MONTH"
-    """2nd Week of the Month    """
+    """2nd Week of the Month"""
     THIRD_WEEK_OF_THE_MONTH = "THIRD_WEEK_OF_THE_MONTH"
-    """3rd Week of the Month    """
+    """3rd Week of the Month"""
     FOURTH_WEEK_OF_THE_MONTH = "FOURTH_WEEK_OF_THE_MONTH"
-    """4th Week of the Month    """
+    """4th Week of the Month"""
     FIFTH_WEEK_OF_THE_MONTH = "FIFTH_WEEK_OF_THE_MONTH"
-    """5th Week of the Month    """
+    """5th Week of the Month"""
     FIRST_AND_THIRD_WEEKS_OF_THE_MONTH = "FIRST_AND_THIRD_WEEKS_OF_THE_MONTH"
-    """1st & 3rd Weeks of the Month    """
+    """1st & 3rd Weeks of the Month"""
     SECOND_AND_FOURTH_WEEKS_OF_THE_MONTH = "SECOND_AND_FOURTH_WEEKS_OF_THE_MONTH"
-    """2nd & 4th Weeks of the Month    """
+    """2nd & 4th Weeks of the Month"""
     FIRST_WORKING_DAY_OF_PERIOD = "FIRST_WORKING_DAY_OF_PERIOD"
-    """1st Working Day of Period    """
+    """1st Working Day of Period"""
     LAST_WORKING_DAY_OF_PERIOD = "LAST_WORKING_DAY_OF_PERIOD"
-    """Last Working Day of Period    """
+    """Last Working Day of Period"""
     MONDAY_THROUGH_FRIDAY = "MONDAY_THROUGH_FRIDAY"
-    """Monday through Friday    """
+    """Monday through Friday"""
     MONDAY_THROUGH_SATURDAY = "MONDAY_THROUGH_SATURDAY"
-    """Monday through Saturday    """
+    """Monday through Saturday"""
     MONDAY_THROUGH_SUNDAY = "MONDAY_THROUGH_SUNDAY"
-    """Monday through Sunday    """
+    """Monday through Sunday"""
     MONDAY = "MONDAY"
-    """Monday    """
+    """Monday"""
     TUESDAY = "TUESDAY"
-    """Tuesday    """
+    """Tuesday"""
     WEDNESDAY = "WEDNESDAY"
-    """Wednesday    """
+    """Wednesday"""
     THURSDAY = "THURSDAY"
-    """Thursday    """
+    """Thursday"""
     FRIDAY = "FRIDAY"
-    """Friday    """
+    """Friday"""
     SATURDAY = "SATURDAY"
-    """Saturday    """
+    """Saturday"""
     SUNDAY = "SUNDAY"
-    """Sunday    """
+    """Sunday"""
     MONDAY_THROUGH_THURSDAY = "MONDAY_THROUGH_THURSDAY"
-    """Monday through Thursday    """
+    """Monday through Thursday"""
     IMMEDIATELY = "IMMEDIATELY"
-    """Immediately    """
+    """Immediately"""
     AS_DIRECTED = "AS_DIRECTED"
-    """As Directed    """
+    """As Directed"""
     DAILY_MONDAY_THROUGH_FRIDAY = "DAILY_MONDAY_THROUGH_FRIDAY"
-    """Daily Mon. through Fri.    """
+    """Daily Mon. through Fri."""
     HALF_MONDAY_AND_HALF_THURSDAY = "HALF_MONDAY_AND_HALF_THURSDAY"
     """
     1/2 Mon. & 1/2 Thurs. The service is split, with half delivered on
@@ -13157,19 +13509,19 @@ class EligibilityCheckServiceDeliveryLimitSchedule(UnknownEnumMixin, StrEnum):
     Wednesday and half on Friday.
     """
     ONCE_ANYTIME_MONDAY_THROUGH_FRIDAY = "ONCE_ANYTIME_MONDAY_THROUGH_FRIDAY"
-    """Once Anytime Mon. through Fri.    """
+    """Once Anytime Mon. through Fri."""
     TUESDAY_THROUGH_FRIDAY = "TUESDAY_THROUGH_FRIDAY"
-    """Tuesday through Friday    """
+    """Tuesday through Friday"""
     MONDAY_TUESDAY_AND_THURSDAY = "MONDAY_TUESDAY_AND_THURSDAY"
-    """Monday, Tuesday and Thursday    """
+    """Monday, Tuesday and Thursday"""
     MONDAY_TUESDAY_AND_FRIDAY = "MONDAY_TUESDAY_AND_FRIDAY"
-    """Monday, Tuesday and Friday    """
+    """Monday, Tuesday and Friday"""
     WEDNESDAY_AND_THURSDAY = "WEDNESDAY_AND_THURSDAY"
-    """Wednesday and Thursday    """
+    """Wednesday and Thursday"""
     MONDAY_WEDNESDAY_AND_THURSDAY = "MONDAY_WEDNESDAY_AND_THURSDAY"
-    """Monday, Wednesday and Thursday    """
+    """Monday, Wednesday and Thursday"""
     TUESDAY_THURSDAY_AND_FRIDAY = "TUESDAY_THURSDAY_AND_FRIDAY"
-    """Tuesday, Thursday and Friday    """
+    """Tuesday, Thursday and Friday"""
     HALF_TUESDAY_AND_HALF_FRIDAY = "HALF_TUESDAY_AND_HALF_FRIDAY"
     """
     1/2 Tue. & 1/2 Fri. The service is split, with half delivered on Tuesday
@@ -13186,14 +13538,14 @@ class EligibilityCheckServiceDeliveryLimitSchedule(UnknownEnumMixin, StrEnum):
     on Monday, Wednesday, and Friday.
     """
     WHENEVER_NECESSARY = "WHENEVER_NECESSARY"
-    """Whenever Necessary    """
+    """Whenever Necessary"""
     HALF_BY_WEDNESDAY_BALANCE_BY_FRIDAY = "HALF_BY_WEDNESDAY_BALANCE_BY_FRIDAY"
     """
     1/2 By Wed., Bal. By Fri. Half the service is delivered by Wednesday and
     the balance by Friday.
     """
     NONE = "NONE"
-    """None. Also used to cancel or override a previously sent pattern.    """
+    """None. Also used to cancel or override a previously sent pattern."""
 
 @dataclass(kw_only=True)
 class EligibilityCheckServiceDeliveryLimitDelivery:
@@ -13202,10 +13554,10 @@ class EligibilityCheckServiceDeliveryLimitDelivery:
     like Monday through Friday during AM hours, or first week of the month.
     """
 
-    schedule: EligibilityCheckServiceDeliveryLimitSchedule | None = None
+    schedule: str | None = None
     """The days or calendar pattern on which the service can be delivered."""
 
-    pattern: EligibilityCheckServiceDeliveryLimitPattern | None = None
+    pattern: str | None = None
     """The time of day at which the service can be delivered."""
 
     def serialize(self, serializer: ShapeSerializer):
@@ -13241,17 +13593,17 @@ class EligibilityCheckServiceDeliveryLimitDelivery:
         return kwargs
 
 class EligibilityCheckServiceDeliveryLimitFrequencyQualifier(UnknownEnumMixin, StrEnum):
-    """The unit of measurement for the frequency.    """
+    """The unit of measurement for the frequency."""
     DAYS = "DAYS"
-    """Days    """
+    """Days"""
     MONTHS = "MONTHS"
-    """Months    """
+    """Months"""
     VISIT = "VISIT"
-    """Visit    """
+    """Visit"""
     WEEK = "WEEK"
-    """Week    """
+    """Week"""
     YEARS = "YEARS"
-    """Years    """
+    """Years"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckServiceDeliveryLimitFrequency:
@@ -13267,7 +13619,7 @@ class EligibilityCheckServiceDeliveryLimitFrequency:
     every two months.
     """
 
-    qualifier: EligibilityCheckServiceDeliveryLimitFrequencyQualifier | None = None
+    qualifier: str | None = None
     """The unit of measure for `value`."""
 
     def serialize(self, serializer: ShapeSerializer):
@@ -13309,48 +13661,48 @@ class EligibilityCheckServiceDeliveryLimitPeriodQualifier(UnknownEnumMixin, StrE
     for a complete list.
     """
     HOUR = "HOUR"
-    """Hour    """
+    """Hour"""
     DAY = "DAY"
-    """Day    """
+    """Day"""
     YEARS = "YEARS"
-    """Years    """
+    """Years"""
     SERVICE_YEAR = "SERVICE_YEAR"
     """
     Service Year. The plan's own 12-month benefit year, which may not align
     with the calendar year.
     """
     CALENDAR_YEAR = "CALENDAR_YEAR"
-    """Calendar Year    """
+    """Calendar Year"""
     YEAR_TO_DATE = "YEAR_TO_DATE"
     """
     Year to Date. Accumulated from the start of the year through the date of
     the response.
     """
     CONTRACT = "CONTRACT"
-    """Contract. The term of the patient's contract with the plan.    """
+    """Contract. The term of the patient's contract with the plan."""
     EPISODE = "EPISODE"
-    """Episode. A single episode of care.    """
+    """Episode. A single episode of care."""
     VISIT = "VISIT"
-    """Visit    """
+    """Visit"""
     OUTLIER = "OUTLIER"
-    """Outlier. Applies to care that falls outside the plan's normal limits.    """
+    """Outlier. Applies to care that falls outside the plan's normal limits."""
     REMAINING = "REMAINING"
-    """Remaining. The portion of the limit the patient hasn't used yet.    """
+    """Remaining. The portion of the limit the patient hasn't used yet."""
     EXCEEDED = "EXCEEDED"
-    """Exceeded. The patient has gone past the limit.    """
+    """Exceeded. The patient has gone past the limit."""
     NOT_EXCEEDED = "NOT_EXCEEDED"
-    """Not Exceeded. The patient hasn't reached the limit.    """
+    """Not Exceeded. The patient hasn't reached the limit."""
     LIFETIME = "LIFETIME"
-    """Lifetime    """
+    """Lifetime"""
     LIFETIME_REMAINING = "LIFETIME_REMAINING"
     """
     Lifetime Remaining. The portion of the lifetime limit the patient
     hasn't used yet.
     """
     MONTH = "MONTH"
-    """Month    """
+    """Month"""
     WEEK = "WEEK"
-    """Week    """
+    """Week"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckServiceDeliveryLimitPeriod:
@@ -13365,7 +13717,7 @@ class EligibilityCheckServiceDeliveryLimitPeriod:
     `qualifier` is `MONTH`.
     """
 
-    qualifier: EligibilityCheckServiceDeliveryLimitPeriodQualifier | None = None
+    qualifier: str | None = None
     """The type of time period `value` counts."""
 
     def serialize(self, serializer: ShapeSerializer):
@@ -13401,17 +13753,17 @@ class EligibilityCheckServiceDeliveryLimitPeriod:
         return kwargs
 
 class EligibilityCheckServiceDeliveryLimitQuantityQualifier(UnknownEnumMixin, StrEnum):
-    """The type of quantity for the benefit.    """
+    """The type of quantity for the benefit."""
     DAYS = "DAYS"
-    """Days    """
+    """Days"""
     UNITS = "UNITS"
-    """Units    """
+    """Units"""
     HOURS = "HOURS"
-    """Hours    """
+    """Hours"""
     MONTH = "MONTH"
-    """Month    """
+    """Month"""
     VISITS = "VISITS"
-    """Visits    """
+    """Visits"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckServiceDeliveryLimitQuantity:
@@ -13426,7 +13778,7 @@ class EligibilityCheckServiceDeliveryLimitQuantity:
     `qualifier` is `VISITS`.
     """
 
-    qualifier: EligibilityCheckServiceDeliveryLimitQuantityQualifier | None = None
+    qualifier: str | None = None
     """The unit of measure for `value`."""
 
     def serialize(self, serializer: ShapeSerializer):
@@ -13661,14 +14013,14 @@ class EligibilityCheckBenefitDescription:
     or identifiers in `additionalInformation`.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -13677,7 +14029,7 @@ class EligibilityCheckBenefitDescription:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -13882,14 +14234,14 @@ class EligibilityCheckBenefitDisclaimer:
     response.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -13898,7 +14250,7 @@ class EligibilityCheckBenefitDisclaimer:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -14101,14 +14453,14 @@ class EligibilityCheckCannotProcess:
     the payer doesn't support.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -14117,7 +14469,7 @@ class EligibilityCheckCannotProcess:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -14322,14 +14674,14 @@ class EligibilityCheckCardReportedStolen:
     with the patient's information until they resolve the issue.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -14338,7 +14690,7 @@ class EligibilityCheckCardReportedStolen:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -14541,13 +14893,13 @@ class EligibilityCheckTimePeriod(UnknownEnumMixin, StrEnum):
     for a complete list.
     """
     HOUR = "HOUR"
-    """Hour    """
+    """Hour"""
     DAY = "DAY"
-    """Day    """
+    """Day"""
     N24_HOURS = "24_HOURS"
-    """24 Hours    """
+    """24 Hours"""
     YEARS = "YEARS"
-    """Years    """
+    """Years"""
     SERVICE_YEAR = "SERVICE_YEAR"
     """
     Service Year. The plan's own 12-month benefit year, which may not align
@@ -14564,35 +14916,35 @@ class EligibilityCheckTimePeriod(UnknownEnumMixin, StrEnum):
     the response.
     """
     CONTRACT = "CONTRACT"
-    """Contract. The term of the patient's contract with the plan.    """
+    """Contract. The term of the patient's contract with the plan."""
     EPISODE = "EPISODE"
-    """Episode. A single episode of care.    """
+    """Episode. A single episode of care."""
     VISIT = "VISIT"
-    """Visit    """
+    """Visit"""
     OUTLIER = "OUTLIER"
-    """Outlier. Applies to care that falls outside the plan's normal limits.    """
+    """Outlier. Applies to care that falls outside the plan's normal limits."""
     REMAINING = "REMAINING"
     """
     Remaining. For a deductible, this is the amount the patient still owes
     rather than their total for the year.
     """
     EXCEEDED = "EXCEEDED"
-    """Exceeded. The patient has gone past the limit.    """
+    """Exceeded. The patient has gone past the limit."""
     NOT_EXCEEDED = "NOT_EXCEEDED"
-    """Not Exceeded. The patient hasn't reached the limit.    """
+    """Not Exceeded. The patient hasn't reached the limit."""
     LIFETIME = "LIFETIME"
-    """Lifetime    """
+    """Lifetime"""
     LIFETIME_REMAINING = "LIFETIME_REMAINING"
     """
     Lifetime Remaining. The portion of the lifetime limit the patient
     hasn't used yet.
     """
     MONTH = "MONTH"
-    """Month    """
+    """Month"""
     WEEK = "WEEK"
-    """Week    """
+    """Week"""
     ADMISSION = "ADMISSION"
-    """Admission. Applies per hospital admission.    """
+    """Admission. Applies per hospital admission."""
 
 @dataclass(kw_only=True)
 class EligibilityCheckCoInsurance:
@@ -14609,14 +14961,14 @@ class EligibilityCheckCoInsurance:
     0.80 for 80%).
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -14625,7 +14977,7 @@ class EligibilityCheckCoInsurance:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -14689,7 +15041,7 @@ class EligibilityCheckCoInsurance:
     to specific diagnoses from the patient's diagnosis list.
     """
 
-    time_period: EligibilityCheckTimePeriod | None = None
+    time_period: str | None = None
     """
     Code specifying the time period for the benefit information. Visit
     [Eligibility code
@@ -14831,14 +15183,14 @@ class EligibilityCheckContactFollowingEntityForInformation:
     in the `relatedEntities` array.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -14847,7 +15199,7 @@ class EligibilityCheckContactFollowingEntityForInformation:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -15043,29 +15395,29 @@ def _deserialize_eligibility_check_contact_following_entity_for_informations(des
     return result
 
 class EligibilityCheckQuantityQualifier(UnknownEnumMixin, StrEnum):
-    """Code indicating the type of quantity for the benefit.    """
+    """Code indicating the type of quantity for the benefit."""
     MINIMUM = "MINIMUM"
-    """Minimum    """
+    """Minimum"""
     QUANTITY_USED = "QUANTITY_USED"
     """
     Quantity Used. The portion of the benefit the patient has already
     consumed.
     """
     COVERED_ACTUAL = "COVERED_ACTUAL"
-    """Covered - Actual. A confirmed count of covered units.    """
+    """Covered - Actual. A confirmed count of covered units."""
     COVERED_ESTIMATED = "COVERED_ESTIMATED"
-    """Covered - Estimated. An estimated count of covered units.    """
+    """Covered - Estimated. An estimated count of covered units."""
     NUMBER_OF_CO_INSURANCE_DAYS = "NUMBER_OF_CO_INSURANCE_DAYS"
-    """Number of Co-insurance Days    """
+    """Number of Co-insurance Days"""
     DEDUCTIBLE_BLOOD_UNITS = "DEDUCTIBLE_BLOOD_UNITS"
     """
     Deductible Blood Units. The number of units of blood the patient must
     pay for before the plan covers them.
     """
     DAYS = "DAYS"
-    """Days    """
+    """Days"""
     HOURS = "HOURS"
-    """Hours    """
+    """Hours"""
     LIFE_TIME_RESERVE_ACTUAL = "LIFE_TIME_RESERVE_ACTUAL"
     """
     Life-time Reserve - Actual. A confirmed count of Medicare lifetime
@@ -15077,17 +15429,17 @@ class EligibilityCheckQuantityQualifier(UnknownEnumMixin, StrEnum):
     reserve days.
     """
     MAXIMUM = "MAXIMUM"
-    """Maximum    """
+    """Maximum"""
     MONTH = "MONTH"
-    """Month    """
+    """Month"""
     NUMBER_OF_SERVICES_OR_PROCEDURES = "NUMBER_OF_SERVICES_OR_PROCEDURES"
-    """Number of Services or Procedures    """
+    """Number of Services or Procedures"""
     QUANTITY_APPROVED = "QUANTITY_APPROVED"
-    """Quantity Approved. The number of units the payer has authorized.    """
+    """Quantity Approved. The number of units the payer has authorized."""
     VISITS = "VISITS"
-    """Visits    """
+    """Visits"""
     YEARS = "YEARS"
-    """Years    """
+    """Years"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckQuantity:
@@ -15102,7 +15454,7 @@ class EligibilityCheckQuantity:
     `VISITS`.
     """
 
-    qualifier: EligibilityCheckQuantityQualifier | None = None
+    qualifier: str | None = None
     """The unit of measure for `value`."""
 
     def serialize(self, serializer: ShapeSerializer):
@@ -15148,14 +15500,14 @@ class EligibilityCheckCoPayment:
     amount: str
     """The monetary amount for this benefit."""
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -15164,7 +15516,7 @@ class EligibilityCheckCoPayment:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -15228,7 +15580,7 @@ class EligibilityCheckCoPayment:
     to specific diagnoses from the patient's diagnosis list.
     """
 
-    time_period: EligibilityCheckTimePeriod | None = None
+    time_period: str | None = None
     """
     Code specifying the time period for the benefit information. Visit
     [Eligibility code
@@ -15387,14 +15739,14 @@ class EligibilityCheckCostContainment:
     amount: str
     """The monetary amount for this benefit."""
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -15403,7 +15755,7 @@ class EligibilityCheckCostContainment:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -15467,7 +15819,7 @@ class EligibilityCheckCostContainment:
     to specific diagnoses from the patient's diagnosis list.
     """
 
-    time_period: EligibilityCheckTimePeriod | None = None
+    time_period: str | None = None
     """
     Code specifying the time period for the benefit information. Visit
     [Eligibility code
@@ -15626,14 +15978,14 @@ class EligibilityCheckCoverageBasis:
     or identifiers in `additionalInformation`.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -15642,7 +15994,7 @@ class EligibilityCheckCoverageBasis:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -15851,14 +16203,14 @@ class EligibilityCheckDeductible:
     amount: str
     """The monetary amount for this benefit."""
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -15867,7 +16219,7 @@ class EligibilityCheckDeductible:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -15931,7 +16283,7 @@ class EligibilityCheckDeductible:
     to specific diagnoses from the patient's diagnosis list.
     """
 
-    time_period: EligibilityCheckTimePeriod | None = None
+    time_period: str | None = None
     """
     Code specifying the time period for the benefit information. Visit
     [Eligibility code
@@ -16085,14 +16437,14 @@ class EligibilityCheckExclusion:
     request.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -16101,7 +16453,7 @@ class EligibilityCheckExclusion:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -16305,14 +16657,14 @@ class EligibilityCheckHealthCareFacility:
     `relatedEntities` array. Rarely returned.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -16321,7 +16673,7 @@ class EligibilityCheckHealthCareFacility:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -16517,21 +16869,21 @@ def _deserialize_eligibility_check_health_care_facilities(deserializer: ShapeDes
     return result
 
 class EligibilityCheckInvalidEntryReasonCode(UnknownEnumMixin, StrEnum):
-    """Machine-readable codes identifying why a benefit entry is invalid.    """
+    """Machine-readable codes identifying why a benefit entry is invalid."""
     MISSING_AMOUNT = "MISSING_AMOUNT"
-    """Required amount is missing for a benefit that expects an amount.    """
+    """Required amount is missing for a benefit that expects an amount."""
     MISSING_PERCENT = "MISSING_PERCENT"
-    """Required percent is missing for a benefit that expects a percent.    """
+    """Required percent is missing for a benefit that expects a percent."""
     UNEXPECTED_AMOUNT = "UNEXPECTED_AMOUNT"
-    """Benefit has an unexpected amount value.    """
+    """Benefit has an unexpected amount value."""
     UNEXPECTED_PERCENT = "UNEXPECTED_PERCENT"
-    """Benefit has an unexpected percent value.    """
+    """Benefit has an unexpected percent value."""
 
 @dataclass(kw_only=True)
 class EligibilityCheckInvalidEntryReason:
     """A specific reason why a benefit entry is invalid."""
 
-    code: EligibilityCheckInvalidEntryReasonCode
+    code: str
     """A machine-readable code identifying the validation issue."""
 
     description: str
@@ -16599,14 +16951,14 @@ class EligibilityCheckInvalidBenefit:
     invalid_reasons: list[EligibilityCheckInvalidEntryReason]
     """Reasons explaining why this entry is invalid."""
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -16615,7 +16967,7 @@ class EligibilityCheckInvalidBenefit:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -16679,7 +17031,7 @@ class EligibilityCheckInvalidBenefit:
     to specific diagnoses from the patient's diagnosis list.
     """
 
-    time_period: EligibilityCheckTimePeriod | None = None
+    time_period: str | None = None
     """
     Code specifying the time period for the benefit information. Visit
     [Eligibility code
@@ -16950,14 +17302,14 @@ class EligibilityCheckLimitation:
     like \"ANNUAL MAXIMUM\".
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -16966,7 +17318,7 @@ class EligibilityCheckLimitation:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -17030,7 +17382,7 @@ class EligibilityCheckLimitation:
     to specific diagnoses from the patient's diagnosis list.
     """
 
-    time_period: EligibilityCheckTimePeriod | None = None
+    time_period: str | None = None
     """
     Code specifying the time period for the benefit information. Visit
     [Eligibility code
@@ -17198,14 +17550,14 @@ class EligibilityCheckManagedCareCoordinator:
     `relatedEntities` array.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -17214,7 +17566,7 @@ class EligibilityCheckManagedCareCoordinator:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -17417,14 +17769,14 @@ class EligibilityCheckNonCovered:
     `nonCovered` entry doesn't mean that a specific service is covered.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -17433,7 +17785,7 @@ class EligibilityCheckNonCovered:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -17635,14 +17987,14 @@ class EligibilityCheckNotDeemedMedicalNecessity:
     necessary and won't cover it on that basis.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -17651,7 +18003,7 @@ class EligibilityCheckNotDeemedMedicalNecessity:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -17855,14 +18207,14 @@ class EligibilityCheckOtherOrAdditionalPayer:
     `relatedEntities` array.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -17871,7 +18223,7 @@ class EligibilityCheckOtherOrAdditionalPayer:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -18073,14 +18425,14 @@ class EligibilityCheckOtherSourceOfData:
     payer's own system. Rarely returned.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -18089,7 +18441,7 @@ class EligibilityCheckOtherSourceOfData:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -18296,14 +18648,14 @@ class EligibilityCheckOutOfPocket:
     amount: str
     """The monetary amount for this benefit."""
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -18312,7 +18664,7 @@ class EligibilityCheckOutOfPocket:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -18376,7 +18728,7 @@ class EligibilityCheckOutOfPocket:
     to specific diagnoses from the patient's diagnosis list.
     """
 
-    time_period: EligibilityCheckTimePeriod | None = None
+    time_period: str | None = None
     """
     Code specifying the time period for the benefit information. Visit
     [Eligibility code
@@ -18528,14 +18880,14 @@ class EligibilityCheckPreExistingCondition:
     pre-existing condition.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -18544,7 +18896,7 @@ class EligibilityCheckPreExistingCondition:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -18748,14 +19100,14 @@ class EligibilityCheckPrimaryCareProvider:
     information is available in the `relatedEntities` array.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -18764,7 +19116,7 @@ class EligibilityCheckPrimaryCareProvider:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -18963,14 +19315,14 @@ def _deserialize_eligibility_check_primary_care_providers(deserializer: ShapeDes
 class EligibilityCheckPriorYearsHistory:
     """Benefit information relating to a previous coverage year."""
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -18979,7 +19331,7 @@ class EligibilityCheckPriorYearsHistory:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -19184,14 +19536,14 @@ class EligibilityCheckReserve:
     patient can use after exhausting a benefit period.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -19200,7 +19552,7 @@ class EligibilityCheckReserve:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -19402,14 +19754,14 @@ class EligibilityCheckSecondSurgicalOpinionRequired:
     benefit is available. This is a precondition for obtaining the benefit.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -19418,7 +19770,7 @@ class EligibilityCheckSecondSurgicalOpinionRequired:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -19621,14 +19973,14 @@ class EligibilityCheckServicesRestrictedToFollowingProvider:
     that provider is in or out of network with the payer.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -19637,7 +19989,7 @@ class EligibilityCheckServicesRestrictedToFollowingProvider:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -19846,14 +20198,14 @@ class EligibilityCheckSpendDown:
     amount: str
     """The monetary amount for this benefit."""
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -19862,7 +20214,7 @@ class EligibilityCheckSpendDown:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -19926,7 +20278,7 @@ class EligibilityCheckSpendDown:
     to specific diagnoses from the patient's diagnosis list.
     """
 
-    time_period: EligibilityCheckTimePeriod | None = None
+    time_period: str | None = None
     """
     Code specifying the time period for the benefit information. Visit
     [Eligibility code
@@ -20077,7 +20429,7 @@ class EligibilityCheckCoverageStatus(UnknownEnumMixin, StrEnum):
     active or inactive for specific services.
     """
     ACTIVE_COVERAGE = "ACTIVE_COVERAGE"
-    """The patient has active coverage for the specified service.    """
+    """The patient has active coverage for the specified service."""
     ACTIVE_FULL_RISK_CAPITATION = "ACTIVE_FULL_RISK_CAPITATION"
     """
     The patient has active coverage under a full risk capitation
@@ -20100,7 +20452,7 @@ class EligibilityCheckCoverageStatus(UnknownEnumMixin, StrEnum):
     patient's eligibility or coverage details.
     """
     INACTIVE = "INACTIVE"
-    """The patient doesn't have active coverage for the specified service.    """
+    """The patient doesn't have active coverage for the specified service."""
     INACTIVE_PENDING_ELIGIBILITY_UPDATE = "INACTIVE_PENDING_ELIGIBILITY_UPDATE"
     """
     The patient's coverage is inactive while the payer updates their
@@ -20121,20 +20473,20 @@ class EligibilityCheckEligibilityStatus:
     coverage level.
     """
 
-    status: EligibilityCheckCoverageStatus
+    status: str
     """
     The patient's coverage status, indicating whether their coverage is
     active or inactive for specific services.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -20143,7 +20495,7 @@ class EligibilityCheckEligibilityStatus:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -20334,14 +20686,14 @@ class EligibilityCheckUnlimited:
     physical therapy visits or unlimited preventive care.
     """
 
-    coverage_level: EligibilityCheckCoverageLevel = EligibilityCheckCoverageLevel("INDIVIDUAL")
+    coverage_level: str = EligibilityCheckCoverageLevel("INDIVIDUAL")
     """
     The level of coverage this benefit applies to, such as `INDIVIDUAL` or
     `FAMILY`. Defaults to `INDIVIDUAL` when the payer doesn't send a
     coverage level.
     """
 
-    insurance_type: EligibilityCheckInsuranceType | None = None
+    insurance_type: str | None = None
     """Code identifying the type of insurance policy."""
 
     network: EligibilityCheckNetwork | None = None
@@ -20350,7 +20702,7 @@ class EligibilityCheckUnlimited:
     indicator and plan network identification.
     """
 
-    prior_auth_indicator: EligibilityCheckPriorAuthIndicator | None = None
+    prior_auth_indicator: str | None = None
     """
     Code indicating whether the benefit is subject to prior authorization or
     certification.
@@ -21279,23 +21631,23 @@ class EligibilityCheckProviderAdditionalInformation:
         return kwargs
 
 class EligibilityCheckProviderEntityIdentifierCode(UnknownEnumMixin, StrEnum):
-    """A code identifying the type of provider.    """
+    """A code identifying the type of provider."""
     PROVIDER = "PROVIDER"
-    """Provider    """
+    """Provider"""
     THIRD_PARTY_ADMINISTRATOR = "THIRD_PARTY_ADMINISTRATOR"
-    """Third Party Administrator    """
+    """Third Party Administrator"""
     EMPLOYER = "EMPLOYER"
-    """Employer    """
+    """Employer"""
     HOSPITAL = "HOSPITAL"
-    """Hospital    """
+    """Hospital"""
     FACILITY = "FACILITY"
-    """Facility    """
+    """Facility"""
     GATEWAY_PROVIDER = "GATEWAY_PROVIDER"
-    """Gateway Provider    """
+    """Gateway Provider"""
     PLAN_SPONSOR = "PLAN_SPONSOR"
-    """Plan Sponsor    """
+    """Plan Sponsor"""
     PAYER = "PAYER"
-    """Payer    """
+    """Payer"""
 
 @dataclass(kw_only=True)
 class EligibilityCheckProvider:
@@ -21308,7 +21660,7 @@ class EligibilityCheckProvider:
     tax ID, or EIN.
     """
 
-    type: EligibilityCheckProviderEntityIdentifierCode
+    type: str
     """A code identifying the type of provider."""
 
     name: EligibilityCheckPersonOrOrganizationName | None = None
@@ -21700,7 +22052,7 @@ class EligibilityCheckSubscriber:
     example, `1985-03-15` represents March 15, 1985.
     """
 
-    gender: EligibilityCheckResponsePatientGender | None = None
+    gender: str | None = None
     """Code indicating the patient's gender."""
 
     birth_sequence_number: int | None = None
@@ -21983,6 +22335,15 @@ class CreateEligibilityCheckOutput:
     errors](https://www.stedi.com/docs/healthcare/eligibility-troubleshooting#payer-aaa-errors)
     specify the reasons for the rejection and any recommended follow-up
     actions.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -22858,11 +23219,11 @@ def _deserialize_event_destinations_event_type_list(deserializer: ShapeDeseriali
     return result
 
 class EventDestinationsDestinationInputStatus(UnknownEnumMixin, StrEnum):
-    """The desired status of a destination, as set by the user.    """
+    """The desired status of a destination, as set by the user."""
     ENABLED = "ENABLED"
-    """The destination is active and will receive event deliveries.    """
+    """The destination is active and will receive event deliveries."""
     DISABLED = "DISABLED"
-    """The destination is paused and will not receive event deliveries.    """
+    """The destination is paused and will not receive event deliveries."""
 
 @dataclass(kw_only=True)
 class CreateEventDestinationInput:
@@ -22898,7 +23259,7 @@ class CreateEventDestinationInput:
     Contact Stedi to change your limits.
     """
 
-    status: EventDestinationsDestinationInputStatus = EventDestinationsDestinationInputStatus("ENABLED")
+    status: str = EventDestinationsDestinationInputStatus("ENABLED")
     """The destination's status upon creation. Default is `ENABLED`."""
 
     idempotency_key: str | None = None
@@ -22981,9 +23342,9 @@ class EventDestinationsDestinationStatus(UnknownEnumMixin, StrEnum):
     `ENABLED` destinations.
     """
     ENABLED = "ENABLED"
-    """The destination is active and will receive event deliveries.    """
+    """The destination is active and will receive event deliveries."""
     DISABLED = "DISABLED"
-    """The destination is paused and will not receive event deliveries.    """
+    """The destination is paused and will not receive event deliveries."""
 
 @dataclass(kw_only=True)
 class CreateEventDestinationOutput:
@@ -22998,7 +23359,7 @@ class CreateEventDestinationOutput:
     updated_at: datetime
     """Last update timestamp for this destination."""
 
-    status: EventDestinationsDestinationStatus
+    status: str
     """
     The destination's current status. Stedi only sends event payloads to
     `ENABLED` destinations.
@@ -23044,6 +23405,15 @@ class CreateEventDestinationOutput:
     """
     The maximum number of concurrent deliveries for this destination.
     Contact Stedi to change your account limits.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -23264,6 +23634,15 @@ class DeleteEventDestinationOutput:
     deleted.
     """
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_DELETE_EVENT_DESTINATION_OUTPUT, self)
 
@@ -23330,7 +23709,7 @@ class EventDestinationsDestinationSummary:
     updated_at: datetime
     """Last update timestamp for this destination."""
 
-    status: EventDestinationsDestinationStatus
+    status: str
     """
     The destination's current status. Stedi only sends event payloads to
     `ENABLED` destinations.
@@ -23468,16 +23847,16 @@ def _deserialize_event_destinations_destination_summary_list(deserializer: Shape
     return result
 
 class EventDestinationsEventEnvironment(UnknownEnumMixin, StrEnum):
-    """The environment in which an event was produced.    """
+    """The environment in which an event was produced."""
     TEST = "TEST"
-    """Test environment.    """
+    """Test environment."""
     PRODUCTION = "PRODUCTION"
-    """Production environment.    """
+    """Production environment."""
 
 class EventDestinationsEventPayloadObjectType(UnknownEnumMixin, StrEnum):
-    """Object type discriminator for event payloads.    """
+    """Object type discriminator for event payloads."""
     V1_EVENT = "v1.event"
-    """Version 1 thin event schema.    """
+    """Version 1 thin event schema."""
 
 @dataclass(kw_only=True)
 class EventDestinationsEventPayloadResourceRef:
@@ -23555,7 +23934,7 @@ class EventDestinationsV1EventPayload:
     exact payload delivered to webhook destinations.
     """
 
-    object: EventDestinationsEventPayloadObjectType
+    object: str
     """
     Object type discriminator. Identifies the schema version of this
     payload.
@@ -23564,7 +23943,7 @@ class EventDestinationsV1EventPayload:
     account: str
     """Stedi account identifier (UUID)."""
 
-    environment: EventDestinationsEventEnvironment
+    environment: str
     """The environment in which the event was produced."""
 
     created: datetime
@@ -23726,7 +24105,7 @@ class _EventDestinationsEventPayloadDeserializer:
         self._result = value
 
 class EventDestinationsEventStatus(UnknownEnumMixin, StrEnum):
-    """The current status of an event.    """
+    """The current status of an event."""
     PENDING = "PENDING"
     """
     Stedi is still trying to deliver the event to one or more event
@@ -23745,14 +24124,14 @@ class EventDestinationsEventStatus(UnknownEnumMixin, StrEnum):
     been successful.
     """
 
-def _serialize_event_destinations_event_status_list(serializer: ShapeSerializer, schema: Schema, value: list[EventDestinationsEventStatus]) -> None:
+def _serialize_event_destinations_event_status_list(serializer: ShapeSerializer, schema: Schema, value: list[str]) -> None:
     member_schema = schema.members["member"]
     with serializer.begin_list(schema, len(value)) as ls:
         for e in value:
             ls.write_string(member_schema, e)
 
-def _deserialize_event_destinations_event_status_list(deserializer: ShapeDeserializer, schema: Schema) -> list[EventDestinationsEventStatus]:
-    result: list[EventDestinationsEventStatus] = []
+def _deserialize_event_destinations_event_status_list(deserializer: ShapeDeserializer, schema: Schema) -> list[str]:
+    result: list[str] = []
     member_schema = schema.members["member"]
     def _read_value(d: ShapeDeserializer):
         if d.is_null():
@@ -23770,7 +24149,7 @@ class EventDestinationsEventSummary:
     id: str
     """The unique identifier for the event, formatted as `evt_{UUID}`."""
 
-    status: EventDestinationsEventStatus
+    status: str
     """
     The current status of the event. Can be:
 
@@ -23921,7 +24300,7 @@ class GetEventDestinationOutput:
     updated_at: datetime
     """Last update timestamp for this destination."""
 
-    status: EventDestinationsDestinationStatus
+    status: str
     """
     The destination's current status. Stedi only sends event payloads to
     `ENABLED` destinations.
@@ -23959,6 +24338,15 @@ class GetEventDestinationOutput:
     """
     The maximum number of concurrent deliveries for this destination.
     Contact Stedi to change your account limits.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -24109,7 +24497,7 @@ class GetEventDestinationEventOutput:
     id: str
     """The unique identifier for the event, formatted as `evt_{UUID}`."""
 
-    status: EventDestinationsEventStatus
+    status: str
     """
     The current status of the event. Can be:
 
@@ -24131,6 +24519,15 @@ class GetEventDestinationEventOutput:
 
     event_payload: EventDestinationsEventPayload
     """The event payload Stedi delivers to event destinations."""
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
 
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_GET_EVENT_DESTINATION_EVENT_OUTPUT, self)
@@ -24264,6 +24661,15 @@ class GetEventDestinationSecretOutput:
     rotation is in progress.
     """
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_GET_EVENT_DESTINATION_SECRET_OUTPUT, self)
 
@@ -24347,7 +24753,7 @@ class ListEventDestinationEventsInput:
     `evt_019d554b-311b-7813-b491-0a8973762eae`.
     """
 
-    status: list[EventDestinationsEventStatus] | None = None
+    status: list[str] | None = None
     """
     Filter results by one or more event statuses. Can be:
 
@@ -24444,6 +24850,15 @@ class ListEventDestinationEventsOutput:
     page of results. If not returned, there are no more results.
     """
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_LIST_EVENT_DESTINATION_EVENTS_OUTPUT, self)
 
@@ -24515,7 +24930,7 @@ class ListEventDestinationsInput:
     of results.
     """
 
-    status: EventDestinationsDestinationStatus | None = None
+    status: str | None = None
     """Filter results by destination status."""
 
     event_type: str | None = None
@@ -24580,6 +24995,15 @@ class ListEventDestinationsOutput:
     """
     Token that you can supply in subsequent requests to retrieve the next
     page of results. If not returned, there are no more results.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -24732,6 +25156,15 @@ class RotateEventDestinationSecretOutput:
     can't rotate again until this timestamp passes.
     """
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_ROTATE_EVENT_DESTINATION_SECRET_OUTPUT, self)
 
@@ -24836,7 +25269,7 @@ class UpdateEventDestinationInput:
     Contact Stedi to change your limits.
     """
 
-    status: EventDestinationsDestinationInputStatus | None = None
+    status: str | None = None
     """
     The destination's status. Set to `ENABLED` to receive event deliveries
     or `DISABLED` to pause them.
@@ -24935,7 +25368,7 @@ class UpdateEventDestinationOutput:
     updated_at: datetime
     """Last update timestamp for this destination."""
 
-    status: EventDestinationsDestinationStatus
+    status: str
     """
     The destination's current status. Stedi only sends event payloads to
     `ENABLED` destinations.
@@ -24973,6 +25406,15 @@ class UpdateEventDestinationOutput:
     """
     The maximum number of concurrent deliveries for this destination.
     Contact Stedi to change your account limits.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -25237,7 +25679,7 @@ class GetBillingEntityInput:
         return kwargs
 
 class BillingEntityCapability(UnknownEnumMixin, StrEnum):
-    """Something the billing entity is set up to receive.    """
+    """Something the billing entity is set up to receive."""
     PAYMENT = "PAYMENT"
     """
     The billing entity can receive payments. Stedi adds this capability once
@@ -25249,14 +25691,14 @@ class BillingEntityCapability(UnknownEnumMixin, StrEnum):
     the entity has an active linked external bank account.
     """
 
-def _serialize_billing_entity_capabilities(serializer: ShapeSerializer, schema: Schema, value: list[BillingEntityCapability]) -> None:
+def _serialize_billing_entity_capabilities(serializer: ShapeSerializer, schema: Schema, value: list[str]) -> None:
     member_schema = schema.members["member"]
     with serializer.begin_list(schema, len(value)) as ls:
         for e in value:
             ls.write_string(member_schema, e)
 
-def _deserialize_billing_entity_capabilities(deserializer: ShapeDeserializer, schema: Schema) -> list[BillingEntityCapability]:
-    result: list[BillingEntityCapability] = []
+def _deserialize_billing_entity_capabilities(deserializer: ShapeDeserializer, schema: Schema) -> list[str]:
+    result: list[str] = []
     member_schema = schema.members["member"]
     def _read_value(d: ShapeDeserializer):
         if d.is_null():
@@ -25561,7 +26003,7 @@ class GetBillingEntityOutput:
     `2026-03-01T10:00:00Z`.
     """
 
-    capabilities: list[BillingEntityCapability]
+    capabilities: list[str]
     """
     Whether the billing entity can receive payments and payouts. Contains
     `PAYMENT` once Stedi approves the entity's onboarding, and `PAYOUT`
@@ -25597,6 +26039,15 @@ class GetBillingEntityOutput:
     application process.
 
     This property is for Stedi's internal use.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -25914,11 +26365,11 @@ class PaymentAchAcceptance:
         return kwargs
 
 class AchSettlementSchedule(UnknownEnumMixin, StrEnum):
-    """When the transfer is scheduled to settle.    """
+    """When the transfer is scheduled to settle."""
     FUTURE_DATED = "FUTURE_DATED"
-    """The transfer is expected to settle on a future date.    """
+    """The transfer is expected to settle on a future date."""
     SAME_DAY = "SAME_DAY"
-    """The transfer is expected to settle the same day.    """
+    """The transfer is expected to settle the same day."""
 
 @dataclass(kw_only=True)
 class PaymentAchSettlement:
@@ -25932,7 +26383,7 @@ class PaymentAchSettlement:
     `audit.settledAt`. For example, `2026-04-04T14:30:00Z`.
     """
 
-    schedule: AchSettlementSchedule
+    schedule: str
     """
     When the transfer is scheduled to settle. Can be:
 
@@ -26207,7 +26658,7 @@ class TransactionPurpose(UnknownEnumMixin, StrEnum):
       less than $1 that a payer sends to verify the account.
     """
     PAYMENT = "PAYMENT"
-    """A payment, such as an Electronic Funds Transfer (EFT) or check deposit.    """
+    """A payment, such as an Electronic Funds Transfer (EFT) or check deposit."""
     VERIFICATION = "VERIFICATION"
     """
     A bank verification transaction, such as a deposit of less than $1 that
@@ -26240,7 +26691,7 @@ class GetPaymentOutput:
     - `check`: Details for a check deposit.
     """
 
-    status: PaymentStatus
+    status: str
     """
     The payment's status. Can be:
 
@@ -26252,7 +26703,7 @@ class GetPaymentOutput:
       status can occur at any point in the payment lifecycle.
     """
 
-    transaction_purpose: TransactionPurpose
+    transaction_purpose: str
     """
     Whether the transaction is a payment (`PAYMENT`) or a bank verification
     transaction (`VERIFICATION`).
@@ -26318,6 +26769,15 @@ class GetPaymentOutput:
     """
     The payer that sent the payment. Absent for check payments, and when
     Stedi can't match the payment to a single payer.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -26686,7 +27146,7 @@ class PayoutAchSubmission:
     bank account. For example, `2026-04-04T17:00:00Z`.
     """
 
-    expected_settlement_schedule: AchSettlementSchedule | None = None
+    expected_settlement_schedule: str | None = None
     """
     When the transfer is expected to settle. Can be:
 
@@ -26913,7 +27373,7 @@ class GetPayoutOutput:
     external_bank_account_id: str
     """The identifier of the external bank account that received the payout."""
 
-    status: PayoutStatus
+    status: str
     """
     The payout's status. Can be:
 
@@ -26949,6 +27409,15 @@ class GetPayoutOutput:
     """
     The number of payments linked to this payout, across all payment
     statuses. Use `ListPayments` with `payoutId` to retrieve them.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -27121,7 +27590,7 @@ class ListPaymentsInput:
     number `10482`.
     """
 
-    status: PaymentStatus | None = None
+    status: str | None = None
     """
     Filter for payments with a specific status. Can be:
 
@@ -27159,7 +27628,7 @@ class ListPaymentsInput:
     for the ERA with the trace number `REASSO456`.
     """
 
-    transaction_purpose: TransactionPurpose | None = None
+    transaction_purpose: str | None = None
     """
     Filter for payments with a specific transaction purpose.
 
@@ -27277,7 +27746,7 @@ class Payment:
     - `check`: Details for a check deposit.
     """
 
-    status: PaymentStatus
+    status: str
     """
     The payment's status. Can be:
 
@@ -27289,7 +27758,7 @@ class Payment:
       status can occur at any point in the payment lifecycle.
     """
 
-    transaction_purpose: TransactionPurpose
+    transaction_purpose: str
     """
     Whether the transaction is a payment (`PAYMENT`) or a bank verification
     transaction (`VERIFICATION`).
@@ -27500,6 +27969,15 @@ class ListPaymentsOutput:
     page of results. If not returned, there are no more results.
     """
 
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
+    """
+
     def serialize(self, serializer: ShapeSerializer):
         serializer.write_struct(_SCHEMA_LIST_PAYMENTS_OUTPUT, self)
 
@@ -27610,7 +28088,7 @@ class ListPayoutsInput:
     returns the payouts that include this payment.
     """
 
-    status: PayoutStatus | None = None
+    status: str | None = None
     """
     Filter for payouts with a specific status. Can be:
 
@@ -27729,7 +28207,7 @@ class Payout:
     external_bank_account_id: str
     """The identifier of the external bank account that received the payout."""
 
-    status: PayoutStatus
+    status: str
     """
     The payout's status. Can be:
 
@@ -27885,6 +28363,15 @@ class ListPayoutsOutput:
     """
     Token that you can supply in subsequent requests to retrieve the next
     page of results. If not returned, there are no more results.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):
@@ -28043,7 +28530,7 @@ class BillingEntitySummary:
     `2026-03-01T10:00:00Z`.
     """
 
-    capabilities: list[BillingEntityCapability]
+    capabilities: list[str]
     """
     Whether the billing entity can receive payments and payouts. Contains
     `PAYMENT` once Stedi approves the entity's onboarding, and `PAYOUT`
@@ -28187,6 +28674,15 @@ class SearchBillingEntitiesOutput:
     """
     Token that you can supply in subsequent requests to retrieve the next
     page of results. If not returned, there are no more results.
+    """
+
+    response_metadata: ResponseMetadata = field(default=EMPTY_RESPONSE_METADATA, repr=False, compare=False)
+    """
+    Metadata about the response that produced this output.
+
+    Use this to recover the request identifiers a service's support team
+    needs in order to investigate a call. Members of the metadata are
+    individually optional.
     """
 
     def serialize(self, serializer: ShapeSerializer):

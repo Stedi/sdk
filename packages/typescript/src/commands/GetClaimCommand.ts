@@ -82,6 +82,9 @@ export interface GetClaimCommandOutput extends GetClaimOutput, __MetadataBearer 
  * @throws {@link NotFoundException} (client fault)
  *  The requested resource does not exist.
  *
+ * @throws {@link TemporarilyUnavailableException} (server fault)
+ *  The service is temporarily unable to handle the request. Retry with backoff.
+ *
  * @throws {@link TooManyRequestsException} (client fault)
  *  The caller has exceeded a rate limit. Retry with backoff.
  *
@@ -121,7 +124,7 @@ export interface GetClaimCommandOutput extends GetClaimOutput, __MetadataBearer 
  * *\/
  * ```
  *
- * @internal
+ * @public
  */
 export class GetClaimCommand extends command<GetClaimCommandInput, GetClaimCommandOutput>(
   _ep2,

@@ -97,22 +97,6 @@ export const ProfessionalClaimSubmissionClaimFrequencyCode = {
     CANCELLATION_OF_PRIOR_CLAIM: "CANCELLATION_OF_PRIOR_CLAIM",
     REPLACEMENT_OF_PRIOR_CLAIM: "REPLACEMENT_OF_PRIOR_CLAIM",
 };
-export const ProfessionalClaimSubmissionGenderCode = {
-    FEMALE: "FEMALE",
-    MALE: "MALE",
-    UNKNOWN: "UNKNOWN",
-};
-export const ProfessionalClaimSubmissionInsuranceType = {
-    CHAMPVA: "CHAMPVA",
-    FECA_BLK_LUNG: "FECA_BLK_LUNG",
-    MEDICAID: "MEDICAID",
-    MEDICARE: "MEDICARE",
-    OTHER: "OTHER",
-    TRICARE: "TRICARE",
-};
-export const ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = {
-    PRIMARY: "PRIMARY",
-};
 export const ProfessionalClaimSubmissionClaimFilingIndicator = {
     AUTOMOBILE_MEDICAL: "AUTOMOBILE_MEDICAL",
     BLUE_CROSS_BLUE_SHIELD: "BLUE_CROSS_BLUE_SHIELD",
@@ -137,6 +121,22 @@ export const ProfessionalClaimSubmissionClaimFilingIndicator = {
     TRICARE: "TRICARE",
     VETERANS_AFFAIRS_PLAN: "VETERANS_AFFAIRS_PLAN",
     WORKERS_COMPENSATION_HEALTH_CLAIM: "WORKERS_COMPENSATION_HEALTH_CLAIM",
+};
+export const ProfessionalClaimSubmissionGenderCode = {
+    FEMALE: "FEMALE",
+    MALE: "MALE",
+    UNKNOWN: "UNKNOWN",
+};
+export const ProfessionalClaimSubmissionInsuranceType = {
+    CHAMPVA: "CHAMPVA",
+    FECA_BLK_LUNG: "FECA_BLK_LUNG",
+    MEDICAID: "MEDICAID",
+    MEDICARE: "MEDICARE",
+    OTHER: "OTHER",
+    TRICARE: "TRICARE",
+};
+export const ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = {
+    PRIMARY: "PRIMARY",
 };
 export const ProfessionalClaimSubmissionMedicareSecondaryInsuranceType = {
     BLACK_LUNG: "BLACK_LUNG",

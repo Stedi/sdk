@@ -8,11 +8,12 @@ from typing import Any
 from smithy_http.aio.aiohttp import AIOHTTPClient
 
 class SharedAIOHTTPClient(AIOHTTPClient):
-    """An ``AIOHTTPClient`` that shares a single HTTP session across copies of the client
-    configuration, instead of opening a new (never-closed) session for each request.
+    """An ``AIOHTTPClient`` that every copy of the client configuration shares as one object.
+    ``AIOHTTPClient``'s own copy wraps the same connection pool in a new session that nothing
+    closes, so each copy logs "Unclosed client session" when it is collected.
 
-    ``owns_session`` is True only when this SDK opened the session (safe to close on exit); False
-    for a caller-supplied session, which the caller owns."""
+    ``owns_session`` is True only when this SDK opened the session, which ``Stedi.close`` closes;
+    False for a caller-supplied session, which the caller owns."""
 
     owns_session: bool = False
 
@@ -20,7 +21,7 @@ class SharedAIOHTTPClient(AIOHTTPClient):
         return self
 
 def default_transport(transport: Any) -> Any:
-    """Return ``transport`` made safe to share across per-request copies of the configuration:
+    """Return ``transport`` made safe to share across copies of the configuration:
 
     - ``None`` -> a new ``SharedAIOHTTPClient`` that owns its session (the default transport);
     - a plain ``AIOHTTPClient`` -> wrapped as a ``SharedAIOHTTPClient`` that keeps the given

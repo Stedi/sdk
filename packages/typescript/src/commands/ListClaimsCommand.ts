@@ -93,6 +93,9 @@ export interface ListClaimsCommandOutput extends ListClaimsOutput, __MetadataBea
  * @throws {@link InvalidRequestException} (client fault)
  *  The request is not valid. Fix the request before retrying.
  *
+ * @throws {@link TemporarilyUnavailableException} (server fault)
+ *  The service is temporarily unable to handle the request. Retry with backoff.
+ *
  * @throws {@link TooManyRequestsException} (client fault)
  *  The caller has exceeded a rate limit. Retry with backoff.
  *
@@ -151,7 +154,7 @@ export interface ListClaimsCommandOutput extends ListClaimsOutput, __MetadataBea
  * *\/
  * ```
  *
- * @internal
+ * @public
  */
 export class ListClaimsCommand extends command<ListClaimsCommandInput, ListClaimsCommandOutput>(
   _ep2,

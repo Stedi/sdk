@@ -2,12 +2,13 @@
 
 from copy import deepcopy
 import logging
+from typing import Any
 
-from smithy_core.aio.client import ClientCall, RequestPipeline
-from smithy_core.aio.retries import RetryStrategyResolver
+from smithy_core.aio.client import AsyncClient, ClientCall, RequestPipeline
+from smithy_core.deserializers import DeserializeableShape
 from smithy_core.exceptions import ExpectationNotMetError
-from smithy_core.interceptors import InterceptorChain
-from smithy_core.types import TypedProperties
+from smithy_core.schemas import APIOperation
+from smithy_core.serializers import SerializeableShape
 from smithy_http.plugins import user_agent_plugin
 
 from ._stedi_user_agent import stedi_user_agent_plugin
@@ -85,33 +86,106 @@ from .models import (
 
 logger = logging.getLogger(__name__)
 
-class Stedi:
-    """The Stedi SDK --- unified, typed access to Stedi's healthcare APIs.    """
-    def __init__(self, config: Config | None = None, plugins: list[Plugin] | None = None):
+class Stedi(AsyncClient):
+    """The Stedi SDK --- unified, typed access to Stedi's healthcare APIs."""
+    def __init__(
+        self,
+        config: Config | None = None,
+        plugins: list[Plugin] | None = None,
+    ):
         """
-    Constructor for `Stedi`.
+        Constructor for `Stedi`.
 
-    Args:
-        config:
-            Optional configuration for the client. Here you can set things like
-            the endpoint for HTTP services or auth credentials.
-        plugins:
-            A list of callables that modify the configuration dynamically. These
-            can be used to set defaults, for example.
-    """
-        self._config = config or Config()
-
-        client_plugins: list[Plugin] = [
+        Args:
+            config:
+                Optional configuration for the client. Here you can set things like
+                the endpoint for HTTP services or auth credentials.
+            plugins:
+                A list of callables applied once to the client's base configuration.
+                Their changes are inherited by every operation invocation.
+        """
+        super().__init__()
+        self._config = config
+        self._plugins = plugins
+        self._client_plugins: list[Plugin] = [
             user_agent_plugin,
-    stedi_user_agent_plugin,
+            stedi_user_agent_plugin,
         ]
-        if plugins:
-            client_plugins.extend(plugins)
 
-        for plugin in client_plugins:
-            plugin(self._config)
+    async def _ensure_setup(self) -> Config:
+        if not self._setup_done:
+            async with self._derive_lock:
+                if self._closed:
+                    raise RuntimeError(
+                        "Cannot invoke an operation on a client that has been closed."
+                    )
+                if not self._setup_done:
+                    if self._config is None:
+                        config = Config()
+                    else:
+                        # Copy so plugins don't mutate the caller's config.
+                        config = deepcopy(self._config)
+                    for plugin in self._client_plugins:
+                        plugin(config)
+                    if self._plugins:
+                        for plugin in self._plugins:
+                            plugin(config)
+                    # Publish state only after setup fully succeeds, so a
+                    # failed _post_setup leaves the caller's config untouched
+                    # (no re-applied plugins) and the transport closeable.
+                    await self._post_setup(config)
+                    self._transport = config.transport
+                    self._config = config
+                    self._setup_done = True
+        assert self._config is not None
+        return self._config
 
-        self._retry_strategy_resolver = RetryStrategyResolver()
+    async def _post_setup(self, config: Config) -> None:
+        pass
+
+    async def _prepare_call[
+        I: SerializeableShape, O: DeserializeableShape
+    ](
+        self,
+        input: I,
+        operation: APIOperation[I, O],
+        default_plugins: list[Plugin],
+        plugins: list[Plugin] | None,
+    ) -> tuple[RequestPipeline[Any, Any], ClientCall[I, O]]:
+        if self._closed:
+            raise RuntimeError(
+                "Cannot invoke an operation on a client that has been closed."
+            )
+        config = await self._ensure_setup()
+        if default_plugins or plugins:
+            # Keep operation-plugin mutations scoped to this call.
+            config = deepcopy(config)
+            for plugin in default_plugins:
+                plugin(config)
+            if plugins:
+                for plugin in plugins:
+                    plugin(config)
+        if (
+            config.protocol is None
+            or config.transport is None
+            or config.endpoint_resolver is None
+            or config.auth_scheme_resolver is None
+            or config.auth_schemes is None
+        ):
+            raise ExpectationNotMetError(
+                "protocol, transport, endpoint_resolver, auth_scheme_resolver,"
+                " and auth_schemes MUST be set on the config to make calls."
+            )
+        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
+            retry_strategy=config.retry_strategy,
+
+        )
+        return self._build_call(
+            input,
+            operation,
+            config=config,
+            retry_strategy=retry_strategy,
+        )
 
     async def create_professional_claim_submission(
         self,
@@ -134,36 +208,14 @@ class Stedi:
         Returns:
             An instance of `CreateProfessionalClaimSubmissionOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            CREATE_PROFESSIONAL_CLAIM_SUBMISSION,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=CREATE_PROFESSIONAL_CLAIM_SUBMISSION,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_professional_claim_submission(
@@ -186,36 +238,14 @@ class Stedi:
         Returns:
             An instance of `GetProfessionalClaimSubmissionOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_PROFESSIONAL_CLAIM_SUBMISSION,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_PROFESSIONAL_CLAIM_SUBMISSION,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def validate_professional_claim_submission(
@@ -239,36 +269,14 @@ class Stedi:
         Returns:
             An instance of `ValidateProfessionalClaimSubmissionOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_claim(
@@ -292,36 +300,14 @@ class Stedi:
         Returns:
             An instance of `GetClaimOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_CLAIM,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_CLAIM,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_claim_timeline(
@@ -346,36 +332,14 @@ class Stedi:
         Returns:
             An instance of `GetClaimTimelineOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_CLAIM_TIMELINE,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_CLAIM_TIMELINE,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def list_claims(
@@ -399,36 +363,14 @@ class Stedi:
         Returns:
             An instance of `ListClaimsOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            LIST_CLAIMS,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=LIST_CLAIMS,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def create_eligibility_check(
@@ -451,36 +393,14 @@ class Stedi:
         Returns:
             An instance of `CreateEligibilityCheckOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            CREATE_ELIGIBILITY_CHECK,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=CREATE_ELIGIBILITY_CHECK,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def create_event_destination(
@@ -504,36 +424,14 @@ class Stedi:
         Returns:
             An instance of `CreateEventDestinationOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            CREATE_EVENT_DESTINATION,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=CREATE_EVENT_DESTINATION,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def delete_event_destination(
@@ -558,36 +456,14 @@ class Stedi:
         Returns:
             An instance of `DeleteEventDestinationOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            DELETE_EVENT_DESTINATION,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=DELETE_EVENT_DESTINATION,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_event_destination(
@@ -610,36 +486,14 @@ class Stedi:
         Returns:
             An instance of `GetEventDestinationOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_EVENT_DESTINATION,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_EVENT_DESTINATION,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_event_destination_event(
@@ -662,36 +516,14 @@ class Stedi:
         Returns:
             An instance of `GetEventDestinationEventOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_EVENT_DESTINATION_EVENT,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_EVENT_DESTINATION_EVENT,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_event_destination_secret(
@@ -715,36 +547,14 @@ class Stedi:
         Returns:
             An instance of `GetEventDestinationSecretOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_EVENT_DESTINATION_SECRET,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_EVENT_DESTINATION_SECRET,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def list_event_destination_events(
@@ -767,36 +577,14 @@ class Stedi:
         Returns:
             An instance of `ListEventDestinationEventsOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            LIST_EVENT_DESTINATION_EVENTS,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=LIST_EVENT_DESTINATION_EVENTS,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def list_event_destinations(
@@ -820,36 +608,14 @@ class Stedi:
         Returns:
             An instance of `ListEventDestinationsOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            LIST_EVENT_DESTINATIONS,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=LIST_EVENT_DESTINATIONS,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def rotate_event_destination_secret(
@@ -874,36 +640,14 @@ class Stedi:
         Returns:
             An instance of `RotateEventDestinationSecretOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            ROTATE_EVENT_DESTINATION_SECRET,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=ROTATE_EVENT_DESTINATION_SECRET,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def update_event_destination(
@@ -926,36 +670,14 @@ class Stedi:
         Returns:
             An instance of `UpdateEventDestinationOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            UPDATE_EVENT_DESTINATION,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=UPDATE_EVENT_DESTINATION,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_billing_entity(
@@ -979,36 +701,14 @@ class Stedi:
         Returns:
             An instance of `GetBillingEntityOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_BILLING_ENTITY,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_BILLING_ENTITY,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_payment(
@@ -1032,36 +732,14 @@ class Stedi:
         Returns:
             An instance of `GetPaymentOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_PAYMENT,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_PAYMENT,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def get_payout(
@@ -1085,36 +763,14 @@ class Stedi:
         Returns:
             An instance of `GetPayoutOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            GET_PAYOUT,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=GET_PAYOUT,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def list_payments(
@@ -1138,36 +794,14 @@ class Stedi:
         Returns:
             An instance of `ListPaymentsOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            LIST_PAYMENTS,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=LIST_PAYMENTS,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def list_payouts(
@@ -1191,36 +825,14 @@ class Stedi:
         Returns:
             An instance of `ListPayoutsOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            LIST_PAYOUTS,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=LIST_PAYOUTS,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)
 
     async def search_billing_entities(
@@ -1244,34 +856,12 @@ class Stedi:
         Returns:
             An instance of `SearchBillingEntitiesOutput`.
         """
-        operation_plugins: list[Plugin] = [
+        pipeline, call = await self._prepare_call(
+            input,
+            SEARCH_BILLING_ENTITIES,
+            [
 
-        ]
-        if plugins:
-            operation_plugins.extend(plugins)
-        config = deepcopy(self._config)
-        for plugin in operation_plugins:
-            plugin(config)
-        if config.protocol is None or config.transport is None:
-            raise ExpectationNotMetError("protocol and transport MUST be set on the config to make calls.")
-
-        retry_strategy = await self._retry_strategy_resolver.resolve_retry_strategy(
-            retry_strategy=config.retry_strategy
+            ],
+            plugins,
         )
-
-        pipeline = RequestPipeline(
-            protocol=config.protocol,
-            transport=config.transport
-        )
-        call = ClientCall(
-            input=input,
-            operation=SEARCH_BILLING_ENTITIES,
-            context=TypedProperties({"config": config}),
-            interceptor=InterceptorChain(config.interceptors),
-            auth_scheme_resolver=config.auth_scheme_resolver,
-            supported_auth_schemes=config.auth_schemes,
-            endpoint_resolver=config.endpoint_resolver,
-            retry_strategy=retry_strategy,
-        )
-
         return await pipeline(call)

@@ -40,26 +40,14 @@ PROFESSIONAL_CLAIM_SUBMISSION_BENEFITS_ASSIGNMENT_CERTIFICATION_INDICATOR = Sche
     members={
         "NO": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NO"),
-
-            ],
         },
 
         "NOT_APPLICABLE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NOT_APPLICABLE"),
-
-            ],
         },
 
         "YES": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="YES"),
-
-            ],
         },
 
     }
@@ -71,18 +59,10 @@ PROFESSIONAL_CLAIM_SUBMISSION_RELEASE_OF_INFORMATION_CODE = Schema.collection(
     members={
         "INFORMED_CONSENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INFORMED_CONSENT"),
-
-            ],
         },
 
         "YES": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="YES"),
-
-            ],
         },
 
     }
@@ -94,26 +74,14 @@ PROFESSIONAL_CLAIM_SUBMISSION_PROVIDER_ACCEPTS_ASSIGNMENT = Schema.collection(
     members={
         "ASSIGNED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ASSIGNED"),
-
-            ],
         },
 
         "CLINICAL_LAB_ONLY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CLINICAL_LAB_ONLY"),
-
-            ],
         },
 
         "NOT_ASSIGNED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NOT_ASSIGNED"),
-
-            ],
         },
 
     }
@@ -125,18 +93,10 @@ PROFESSIONAL_CLAIM_SUBMISSION_PROVIDER_SIGNATURE = Schema.collection(
     members={
         "ON_FILE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ON_FILE"),
-
-            ],
         },
 
         "NOT_ON_FILE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NOT_ON_FILE"),
-
-            ],
         },
 
     }
@@ -184,10 +144,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_AUTHORIZATION = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_AMOUNT = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionAmount"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d+(\\.\\d{1,2})?$"),
-
-    ],
 
 )
 
@@ -203,57 +159,28 @@ PROFESSIONAL_CLAIM_SUBMISSION_ADDRESS = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 55,
-                    })),
 
             ],
         },
 
         "addressLine2": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 55,
-                    })),
-
-            ],
         },
 
         "city": {
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 30,
-                    })),
 
             ],
         },
 
         "state": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
         "postalCode": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 3,
-                        "max": 15,
-                    })),
-
-            ],
         },
 
     }
@@ -263,10 +190,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_EMAIL = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionEmail"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 256,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -277,10 +200,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PHONE_NUMBER = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionPhoneNumber"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 256,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -293,13 +212,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_CONTACT = Schema.collection(
     members={
         "name": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 60,
-                    })),
-
-            ],
         },
 
         "phoneNumber": {
@@ -308,13 +220,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_CONTACT = Schema.collection(
 
         "phoneExtension": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 256,
-                    })),
-
-            ],
         },
 
         "email": {
@@ -334,57 +239,22 @@ PROFESSIONAL_CLAIM_SUBMISSION_BILLING_PROVIDER_IDENTIFIERS = Schema.collection(
     members={
         "npi": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "stateLicenseNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "taxonomyCode": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "locationNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "commercialNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -402,45 +272,20 @@ PROFESSIONAL_CLAIM_SUBMISSION_PERSON_NAME = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 60,
-                    })),
 
             ],
         },
 
         "firstName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 35,
-                    })),
-
-            ],
         },
 
         "middleName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 25,
-                    })),
-
-            ],
         },
 
         "suffix": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 10,
-                    })),
-
-            ],
         },
 
     }
@@ -452,13 +297,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_QUALIFIED_NAME = Schema.collection(
     members={
         "organization": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 60,
-                    })),
-
-            ],
         },
 
         "person": {
@@ -503,10 +341,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PATIENT_CONTROL_NUMBER = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionPatientControlNumber"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 38,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -519,46 +353,18 @@ PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_FACILITY_IDENTIFIERS = Schema.collection(
     members={
         "npi": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "stateLicenseNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "commercialNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "locationNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -570,13 +376,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_QUALIFIED_ORGANIZATION_NAME = Schema.collection(
     members={
         "organization": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 60,
-                    })),
-
-            ],
         },
 
     }
@@ -613,10 +412,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_SSN = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionSsn"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 50,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -633,13 +428,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_TAX_ID = Schema.collection(
 
         "ein": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -695,23 +483,9 @@ PROFESSIONAL_CLAIM_SUBMISSION_BILLING = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_ADDITIONAL_DIAGNOSIS_CODES = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionAdditionalDiagnosisCodes"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 11,
-            })),
-
-    ],
     members={
         "member": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 30,
-                    })),
-
-            ],
         },
 
     }
@@ -720,10 +494,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_ADDITIONAL_DIAGNOSIS_CODES = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_UUID = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionUuid"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"),
-
-    ],
 
 )
 
@@ -733,490 +503,246 @@ PROFESSIONAL_CLAIM_SUBMISSION_ATTACHMENT_REPORT_TYPE_CODE = Schema.collection(
     members={
         "REPORT_JUSTIFYING_TREATMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REPORT_JUSTIFYING_TREATMENT"),
-
-            ],
         },
 
         "DRUGS_ADMINISTERED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DRUGS_ADMINISTERED"),
-
-            ],
         },
 
         "TREATMENT_DIAGNOSIS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TREATMENT_DIAGNOSIS"),
-
-            ],
         },
 
         "INITIAL_ASSESSMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INITIAL_ASSESSMENT"),
-
-            ],
         },
 
         "FUNCTIONAL_GOALS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FUNCTIONAL_GOALS"),
-
-            ],
         },
 
         "PLAN_OF_TREATMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PLAN_OF_TREATMENT"),
-
-            ],
         },
 
         "PROGRESS_REPORT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROGRESS_REPORT"),
-
-            ],
         },
 
         "CONTINUED_TREATMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CONTINUED_TREATMENT"),
-
-            ],
         },
 
         "CHEMICAL_ANALYSIS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHEMICAL_ANALYSIS"),
-
-            ],
         },
 
         "CERTIFIED_TEST_REPORT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CERTIFIED_TEST_REPORT"),
-
-            ],
         },
 
         "JUSTIFICATION_FOR_ADMISSION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="JUSTIFICATION_FOR_ADMISSION"),
-
-            ],
         },
 
         "RECOVERY_PLAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="RECOVERY_PLAN"),
-
-            ],
         },
 
         "ALLERGIES_SENSITIVITIES": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ALLERGIES_SENSITIVITIES"),
-
-            ],
         },
 
         "AUTOPSY_REPORT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AUTOPSY_REPORT"),
-
-            ],
         },
 
         "AMBULANCE_CERTIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AMBULANCE_CERTIFICATION"),
-
-            ],
         },
 
         "ADMISSION_SUMMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ADMISSION_SUMMARY"),
-
-            ],
         },
 
         "PRESCRIPTION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRESCRIPTION"),
-
-            ],
         },
 
         "PHYSICIAN_ORDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHYSICIAN_ORDER"),
-
-            ],
         },
 
         "REFERRAL_FORM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REFERRAL_FORM"),
-
-            ],
         },
 
         "BENCHMARK_TESTING_RESULTS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BENCHMARK_TESTING_RESULTS"),
-
-            ],
         },
 
         "BASELINE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BASELINE"),
-
-            ],
         },
 
         "BLANKET_TEST_RESULTS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BLANKET_TEST_RESULTS"),
-
-            ],
         },
 
         "CHIROPRACTIC_JUSTIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHIROPRACTIC_JUSTIFICATION"),
-
-            ],
         },
 
         "CONSENT_FORMS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CONSENT_FORMS"),
-
-            ],
         },
 
         "CERTIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CERTIFICATION"),
-
-            ],
         },
 
         "DRUG_PROFILE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DRUG_PROFILE"),
-
-            ],
         },
 
         "DENTAL_MODELS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DENTAL_MODELS"),
-
-            ],
         },
 
         "DME_PRESCRIPTION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DME_PRESCRIPTION"),
-
-            ],
         },
 
         "DIAGNOSTIC_REPORT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DIAGNOSTIC_REPORT"),
-
-            ],
         },
 
         "DISCHARGE_MONITORING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DISCHARGE_MONITORING"),
-
-            ],
         },
 
         "DISCHARGE_SUMMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DISCHARGE_SUMMARY"),
-
-            ],
         },
 
         "EXPLANATION_OF_BENEFITS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EXPLANATION_OF_BENEFITS"),
-
-            ],
         },
 
         "HEALTH_CERTIFICATE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HEALTH_CERTIFICATE"),
-
-            ],
         },
 
         "HEALTH_CLINIC_RECORDS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HEALTH_CLINIC_RECORDS"),
-
-            ],
         },
 
         "IMMUNIZATION_RECORD": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="IMMUNIZATION_RECORD"),
-
-            ],
         },
 
         "STATE_IMMUNIZATION_RECORDS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="STATE_IMMUNIZATION_RECORDS"),
-
-            ],
         },
 
         "LABORATORY_RESULTS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LABORATORY_RESULTS"),
-
-            ],
         },
 
         "MEDICAL_RECORD_ATTACHMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICAL_RECORD_ATTACHMENT"),
-
-            ],
         },
 
         "MODELS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MODELS"),
-
-            ],
         },
 
         "NURSING_NOTES": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NURSING_NOTES"),
-
-            ],
         },
 
         "OPERATIVE_NOTE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OPERATIVE_NOTE"),
-
-            ],
         },
 
         "OXYGEN_CONTENT_AVERAGING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OXYGEN_CONTENT_AVERAGING"),
-
-            ],
         },
 
         "ORDERS_TREATMENTS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ORDERS_TREATMENTS"),
-
-            ],
         },
 
         "PHYSICAL_EXAMINATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHYSICAL_EXAMINATION"),
-
-            ],
         },
 
         "OXYGEN_THERAPY_CERTIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OXYGEN_THERAPY_CERTIFICATION"),
-
-            ],
         },
 
         "SUPPORT_DATA": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUPPORT_DATA"),
-
-            ],
         },
 
         "PATHOLOGY_REPORT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PATHOLOGY_REPORT"),
-
-            ],
         },
 
         "MEDICAL_HISTORY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICAL_HISTORY"),
-
-            ],
         },
 
         "PARENTERAL_ENTERAL_CERTIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PARENTERAL_ENTERAL_CERTIFICATION"),
-
-            ],
         },
 
         "PHYSICAL_THERAPY_NOTES": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHYSICAL_THERAPY_NOTES"),
-
-            ],
         },
 
         "PROSTHETICS_ORTHOTIC_CERTIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROSTHETICS_ORTHOTIC_CERTIFICATION"),
-
-            ],
         },
 
         "PARAMEDICAL_RESULTS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PARAMEDICAL_RESULTS"),
-
-            ],
         },
 
         "PHYSICIAN_REPORT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHYSICIAN_REPORT"),
-
-            ],
         },
 
         "PHYSICAL_THERAPY_CERTIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHYSICAL_THERAPY_CERTIFICATION"),
-
-            ],
         },
 
         "RADIOLOGY_FILMS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="RADIOLOGY_FILMS"),
-
-            ],
         },
 
         "RADIOLOGY_REPORTS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="RADIOLOGY_REPORTS"),
-
-            ],
         },
 
         "TESTS_ANALYSIS_REPORT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TESTS_ANALYSIS_REPORT"),
-
-            ],
         },
 
         "RENEWABLE_OXYGEN_CONTENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="RENEWABLE_OXYGEN_CONTENT"),
-
-            ],
         },
 
         "SYMPTOMS_DOCUMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SYMPTOMS_DOCUMENT"),
-
-            ],
         },
 
         "DEATH_NOTIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DEATH_NOTIFICATION"),
-
-            ],
         },
 
         "PHOTOGRAPHS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHOTOGRAPHS"),
-
-            ],
         },
 
     }
@@ -1228,50 +754,26 @@ PROFESSIONAL_CLAIM_SUBMISSION_ATTACHMENT_TRANSMISSION_CODE = Schema.collection(
     members={
         "AVAILABLE_ON_REQUEST": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AVAILABLE_ON_REQUEST"),
-
-            ],
         },
 
         "BY_MAIL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BY_MAIL"),
-
-            ],
         },
 
         "ELECTRONICALLY_ONLY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ELECTRONICALLY_ONLY"),
-
-            ],
         },
 
         "EMAIL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMAIL"),
-
-            ],
         },
 
         "FILE_TRANSFER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FILE_TRANSFER"),
-
-            ],
         },
 
         "BY_FAX": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BY_FAX"),
-
-            ],
         },
 
     }
@@ -1299,24 +801,10 @@ PROFESSIONAL_CLAIM_SUBMISSION_ATTACHMENT = Schema.collection(
 
         "attachmentControlNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "attachmentId": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_UUID,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 36,
-                        "max": 36,
-                    })),
-
-            ],
         },
 
     }
@@ -1336,23 +824,9 @@ PROFESSIONAL_CLAIM_SUBMISSION_ATTACHMENT_LIST = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_CLAIMS_CODE_LIST = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionClaimsCodeList"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 12,
-            })),
-
-    ],
     members={
         "member": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 30,
-                    })),
-
-            ],
         },
 
     }
@@ -1362,10 +836,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_CLAIM_NOTE_TEXT = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionClaimNoteText"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 80,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -1402,13 +872,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_CLAIM_NOTE = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_ISO_DATE = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionISODate"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 35,
-            })),
-
-    ],
 
 )
 
@@ -1504,34 +967,18 @@ PROFESSIONAL_CLAIM_SUBMISSION_EPSDT_REFERRAL_CONDITION_INDICATOR = Schema.collec
     members={
         "AVAILABLE_NOT_USED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AVAILABLE_NOT_USED"),
-
-            ],
         },
 
         "UNDER_TREATMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNDER_TREATMENT"),
-
-            ],
         },
 
         "NEW_SERVICE_REQUESTED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NEW_SERVICE_REQUESTED"),
-
-            ],
         },
 
         "NOT_USED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NOT_USED"),
-
-            ],
         },
 
     }
@@ -1540,13 +987,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_EPSDT_REFERRAL_CONDITION_INDICATOR = Schema.collec
 PROFESSIONAL_CLAIM_SUBMISSION_EPSDT_REFERRAL_CONDITION_INDICATOR_LIST = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionEPSDTReferralConditionIndicatorList"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 3,
-            })),
-
-    ],
     members={
         "member": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_EPSDT_REFERRAL_CONDITION_INDICATOR,
@@ -1573,13 +1013,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PATIENT_CONDITION = Schema.collection(
 
         "autoAccidentState": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
     }
@@ -1591,35 +1024,14 @@ PROFESSIONAL_CLAIM_SUBMISSION_REFERRING_PROVIDER_IDENTIFIERS = Schema.collection
     members={
         "npi": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "stateLicenseNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "commercialNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -1661,46 +1073,18 @@ PROFESSIONAL_CLAIM_SUBMISSION_REFERENCE_NUMBERS = Schema.collection(
     members={
         "priorAuthorization": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "referral": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "clia": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "mammographyCertification": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -1712,18 +1096,10 @@ PROFESSIONAL_CLAIM_SUBMISSION_CLAIM_FREQUENCY_CODE = Schema.collection(
     members={
         "REPLACEMENT_OF_PRIOR_CLAIM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REPLACEMENT_OF_PRIOR_CLAIM"),
-
-            ],
         },
 
         "CANCELLATION_OF_PRIOR_CLAIM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CANCELLATION_OF_PRIOR_CLAIM"),
-
-            ],
         },
 
     }
@@ -1739,13 +1115,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_RESUBMISSION = Schema.collection(
 
         "originalReferenceNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -1757,46 +1126,18 @@ PROFESSIONAL_CLAIM_SUBMISSION_SUPERVISING_PROVIDER_IDENTIFIERS = Schema.collecti
     members={
         "npi": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "stateLicenseNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "commercialNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "locationNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -1827,23 +1168,12 @@ PROFESSIONAL_CLAIM_SUBMISSION_ENCOUNTER = Schema.collection(
     members={
         "primaryPlaceOfService": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
         "primaryDiagnosisCode": {
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 30,
-                    })),
 
             ],
         },
@@ -1886,13 +1216,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_ENCOUNTER = Schema.collection(
 
         "attachments": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_ATTACHMENT_LIST,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 10,
-                    })),
-
-            ],
         },
 
         "resubmission": {
@@ -1906,14 +1229,109 @@ PROFESSIONAL_CLAIM_SUBMISSION_ENCOUNTER = Schema.collection(
     }
 )
 
+PROFESSIONAL_CLAIM_SUBMISSION_CLAIM_FILING_INDICATOR = Schema.collection(
+    id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionClaimFilingIndicator"),
+    shape_type=ShapeType.ENUM,
+    members={
+        "OTHER_NON_FEDERAL_PROGRAMS": {
+            "target": UNIT,
+        },
+
+        "PREFERRED_PROVIDER_ORGANIZATION": {
+            "target": UNIT,
+        },
+
+        "POINT_OF_SERVICE": {
+            "target": UNIT,
+        },
+
+        "EXCLUSIVE_PROVIDER_ORGANIZATION": {
+            "target": UNIT,
+        },
+
+        "INDEMNITY_INSURANCE": {
+            "target": UNIT,
+        },
+
+        "HMO_MEDICARE_RISK": {
+            "target": UNIT,
+        },
+
+        "DENTAL_MAINTENANCE_ORGANIZATION": {
+            "target": UNIT,
+        },
+
+        "AUTOMOBILE_MEDICAL": {
+            "target": UNIT,
+        },
+
+        "BLUE_CROSS_BLUE_SHIELD": {
+            "target": UNIT,
+        },
+
+        "TRICARE": {
+            "target": UNIT,
+        },
+
+        "COMMERCIAL_INSURANCE": {
+            "target": UNIT,
+        },
+
+        "DISABILITY": {
+            "target": UNIT,
+        },
+
+        "FEDERAL_EMPLOYEES_PROGRAM": {
+            "target": UNIT,
+        },
+
+        "HEALTH_MAINTENANCE_ORGANIZATION": {
+            "target": UNIT,
+        },
+
+        "LIABILITY_MEDICAL": {
+            "target": UNIT,
+        },
+
+        "MEDICARE_PART_A": {
+            "target": UNIT,
+        },
+
+        "MEDICARE_PART_B": {
+            "target": UNIT,
+        },
+
+        "MEDICAID": {
+            "target": UNIT,
+        },
+
+        "OTHER_FEDERAL_PROGRAM": {
+            "target": UNIT,
+        },
+
+        "TITLE_V": {
+            "target": UNIT,
+        },
+
+        "VETERANS_AFFAIRS_PLAN": {
+            "target": UNIT,
+        },
+
+        "WORKERS_COMPENSATION_HEALTH_CLAIM": {
+            "target": UNIT,
+        },
+
+        "MUTUALLY_DEFINED": {
+            "target": UNIT,
+        },
+
+    }
+)
+
 PROFESSIONAL_CLAIM_SUBMISSION_DATE_OF_BIRTH = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionDateOfBirth"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 35,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -1930,26 +1348,14 @@ PROFESSIONAL_CLAIM_SUBMISSION_GENDER_CODE = Schema.collection(
     members={
         "MALE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MALE"),
-
-            ],
         },
 
         "FEMALE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FEMALE"),
-
-            ],
         },
 
         "UNKNOWN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNKNOWN"),
-
-            ],
         },
 
     }
@@ -1961,50 +1367,26 @@ PROFESSIONAL_CLAIM_SUBMISSION_INSURANCE_TYPE = Schema.collection(
     members={
         "MEDICARE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE"),
-
-            ],
         },
 
         "MEDICAID": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICAID"),
-
-            ],
         },
 
         "TRICARE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TRICARE"),
-
-            ],
         },
 
         "CHAMPVA": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHAMPVA"),
-
-            ],
         },
 
         "FECA_BLK_LUNG": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FECA_BLK_LUNG"),
-
-            ],
         },
 
         "OTHER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER"),
-
-            ],
         },
 
     }
@@ -2014,10 +1396,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_MEMBER_ID = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionMemberId"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 2,
-                "max": 80,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -2030,10 +1408,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PAYMENT_RESPONSIBILITY_LEVEL_CODE = Schema.collect
     members={
         "PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRIMARY"),
-
-            ],
         },
 
     }
@@ -2043,10 +1417,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PLAN_NAME = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionPlanName"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 60,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -2057,10 +1427,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_POLICY_OR_GROUP_NUMBER = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionPolicyOrGroupNumber"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 50,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -2071,10 +1437,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PROPERTY_CASUALTY_CLAIM_NUMBER = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionPropertyCasualtyClaimNumber"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 50,
-            })),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -2091,6 +1453,10 @@ PROFESSIONAL_CLAIM_SUBMISSION_INSURED = Schema.collection(
                 Trait.new(id=ShapeID("smithy.api#required")),
 
             ],
+        },
+
+        "claimFilingIndicator": {
+            "target": PROFESSIONAL_CLAIM_SUBMISSION_CLAIM_FILING_INDICATOR,
         },
 
         "memberId": {
@@ -2171,271 +1537,44 @@ PROFESSIONAL_CLAIM_SUBMISSION_OTHER_INSURED_AUTHORIZATION = Schema.collection(
     }
 )
 
-PROFESSIONAL_CLAIM_SUBMISSION_CLAIM_FILING_INDICATOR = Schema.collection(
-    id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionClaimFilingIndicator"),
-    shape_type=ShapeType.ENUM,
-    members={
-        "OTHER_NON_FEDERAL_PROGRAMS": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_NON_FEDERAL_PROGRAMS"),
-
-            ],
-        },
-
-        "PREFERRED_PROVIDER_ORGANIZATION": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PREFERRED_PROVIDER_ORGANIZATION"),
-
-            ],
-        },
-
-        "POINT_OF_SERVICE": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="POINT_OF_SERVICE"),
-
-            ],
-        },
-
-        "EXCLUSIVE_PROVIDER_ORGANIZATION": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EXCLUSIVE_PROVIDER_ORGANIZATION"),
-
-            ],
-        },
-
-        "INDEMNITY_INSURANCE": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INDEMNITY_INSURANCE"),
-
-            ],
-        },
-
-        "HMO_MEDICARE_RISK": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HMO_MEDICARE_RISK"),
-
-            ],
-        },
-
-        "DENTAL_MAINTENANCE_ORGANIZATION": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DENTAL_MAINTENANCE_ORGANIZATION"),
-
-            ],
-        },
-
-        "AUTOMOBILE_MEDICAL": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AUTOMOBILE_MEDICAL"),
-
-            ],
-        },
-
-        "BLUE_CROSS_BLUE_SHIELD": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BLUE_CROSS_BLUE_SHIELD"),
-
-            ],
-        },
-
-        "TRICARE": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TRICARE"),
-
-            ],
-        },
-
-        "COMMERCIAL_INSURANCE": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="COMMERCIAL_INSURANCE"),
-
-            ],
-        },
-
-        "DISABILITY": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DISABILITY"),
-
-            ],
-        },
-
-        "FEDERAL_EMPLOYEES_PROGRAM": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FEDERAL_EMPLOYEES_PROGRAM"),
-
-            ],
-        },
-
-        "HEALTH_MAINTENANCE_ORGANIZATION": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HEALTH_MAINTENANCE_ORGANIZATION"),
-
-            ],
-        },
-
-        "LIABILITY_MEDICAL": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIABILITY_MEDICAL"),
-
-            ],
-        },
-
-        "MEDICARE_PART_A": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_PART_A"),
-
-            ],
-        },
-
-        "MEDICARE_PART_B": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_PART_B"),
-
-            ],
-        },
-
-        "MEDICAID": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICAID"),
-
-            ],
-        },
-
-        "OTHER_FEDERAL_PROGRAM": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_FEDERAL_PROGRAM"),
-
-            ],
-        },
-
-        "TITLE_V": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TITLE_V"),
-
-            ],
-        },
-
-        "VETERANS_AFFAIRS_PLAN": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VETERANS_AFFAIRS_PLAN"),
-
-            ],
-        },
-
-        "WORKERS_COMPENSATION_HEALTH_CLAIM": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WORKERS_COMPENSATION_HEALTH_CLAIM"),
-
-            ],
-        },
-
-        "MUTUALLY_DEFINED": {
-            "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MUTUALLY_DEFINED"),
-
-            ],
-        },
-
-    }
-)
-
 PROFESSIONAL_CLAIM_SUBMISSION_MEDICARE_SECONDARY_INSURANCE_TYPE = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionMedicareSecondaryInsuranceType"),
     shape_type=ShapeType.ENUM,
     members={
         "WORKING_AGED_BENEFICIARY_OR_SPOUSE_WITH_EGHP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WORKING_AGED_BENEFICIARY_OR_SPOUSE_WITH_EGHP"),
-
-            ],
         },
 
         "END_STAGE_RENAL_DISEASE_IN_MANDATED_COORDINATION_PERIOD_WITH_EGHP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="END_STAGE_RENAL_DISEASE_IN_MANDATED_COORDINATION_PERIOD_WITH_EGHP"),
-
-            ],
         },
 
         "NO_FAULT_INSURANCE_INCLUDING_AUTO_IS_PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NO_FAULT_INSURANCE_INCLUDING_AUTO_IS_PRIMARY"),
-
-            ],
         },
 
         "WORKERS_COMPENSATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WORKERS_COMPENSATION"),
-
-            ],
         },
 
         "PUBLIC_HEALTH_SERVICE_OR_OTHER_FEDERAL_AGENCY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PUBLIC_HEALTH_SERVICE_OR_OTHER_FEDERAL_AGENCY"),
-
-            ],
         },
 
         "BLACK_LUNG": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BLACK_LUNG"),
-
-            ],
         },
 
         "VETERANS_ADMINISTRATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VETERANS_ADMINISTRATION"),
-
-            ],
         },
 
         "DISABLED_BENEFICIARY_UNDER_AGE_65_WITH_LGHP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DISABLED_BENEFICIARY_UNDER_AGE_65_WITH_LGHP"),
-
-            ],
         },
 
         "OTHER_LIABILITY_INSURANCE_IS_PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_LIABILITY_INSURANCE_IS_PRIMARY"),
-
-            ],
         },
 
     }
@@ -2447,24 +1586,10 @@ PROFESSIONAL_CLAIM_SUBMISSION_OTHER_PAYER_ID = Schema.collection(
     members={
         "payerId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "cmsPlanId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
     }
@@ -2499,74 +1624,38 @@ PROFESSIONAL_CLAIM_SUBMISSION_OTHER_INSURED_RELATIONSHIP_TO_INSURED = Schema.col
     members={
         "SPOUSE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SPOUSE"),
-
-            ],
         },
 
         "SELF": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SELF"),
-
-            ],
         },
 
         "CHILD": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHILD"),
-
-            ],
         },
 
         "EMPLOYEE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYEE"),
-
-            ],
         },
 
         "UNKNOWN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNKNOWN"),
-
-            ],
         },
 
         "ORGAN_DONOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ORGAN_DONOR"),
-
-            ],
         },
 
         "CADAVER_DONOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CADAVER_DONOR"),
-
-            ],
         },
 
         "LIFE_PARTNER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFE_PARTNER"),
-
-            ],
         },
 
         "OTHER_RELATIONSHIP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_RELATIONSHIP"),
-
-            ],
         },
 
     }
@@ -2578,26 +1667,14 @@ PROFESSIONAL_CLAIM_SUBMISSION_RESPONSIBILITY_LEVEL = Schema.collection(
     members={
         "PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRIMARY"),
-
-            ],
         },
 
         "SECONDARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SECONDARY"),
-
-            ],
         },
 
         "TERTIARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TERTIARY"),
-
-            ],
         },
 
     }
@@ -2689,12 +1766,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_OTHER_INSURED = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_OTHER_INSURED_LIST = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionOtherInsuredList"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "max": 10,
-            })),
-
-    ],
     members={
         "member": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_OTHER_INSURED,
@@ -2709,34 +1780,18 @@ PROFESSIONAL_CLAIM_SUBMISSION_PATIENT_RELATIONSHIP_TO_INSURED = Schema.collectio
     members={
         "SPOUSE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SPOUSE"),
-
-            ],
         },
 
         "CHILD": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHILD"),
-
-            ],
         },
 
         "EMPLOYEE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYEE"),
-
-            ],
         },
 
         "OTHER_RELATIONSHIP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_RELATIONSHIP"),
-
-            ],
         },
 
     }
@@ -2797,10 +1852,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PAYER = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
 
             ],
         },
@@ -2815,13 +1866,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PAYER = Schema.collection(
 
         "receiverId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
     }
@@ -2833,26 +1877,14 @@ PROFESSIONAL_CLAIM_SUBMISSION_PURPOSE = Schema.collection(
     members={
         "SUBROGATION_DEMAND": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUBROGATION_DEMAND"),
-
-            ],
         },
 
         "CHARGEABLE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHARGEABLE"),
-
-            ],
         },
 
         "REPORTING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REPORTING"),
-
-            ],
         },
 
     }
@@ -2861,23 +1893,9 @@ PROFESSIONAL_CLAIM_SUBMISSION_PURPOSE = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE_DIAGNOSIS_CODES = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionServiceLineDiagnosisCodes"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 4,
-            })),
-
-    ],
     members={
         "member": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 30,
-                    })),
-
-            ],
         },
 
     }
@@ -2886,13 +1904,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE_DIAGNOSIS_CODES = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_ASSOCIATION_NUMBER_VALUE = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionAssociationNumberValue"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 50,
-            })),
-
-    ],
 
 )
 
@@ -2914,10 +1925,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PRESCRIPTION_OR_COMPOUND_DRUG_ASSOCIATION_NUMBER =
 PROFESSIONAL_CLAIM_SUBMISSION_UNIT_COUNT = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionUnitCount"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{1,8}(\\.\\d{1,3})?$"),
-
-    ],
 
 )
 
@@ -2927,42 +1934,22 @@ PROFESSIONAL_CLAIM_SUBMISSION_DRUG_IDENTIFICATION_UNIT_OF_MEASURE = Schema.colle
     members={
         "INTERNATIONAL_UNIT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INTERNATIONAL_UNIT"),
-
-            ],
         },
 
         "GRAM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="GRAM"),
-
-            ],
         },
 
         "MILLIGRAM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MILLIGRAM"),
-
-            ],
         },
 
         "MILLILITER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MILLILITER"),
-
-            ],
         },
 
         "UNIT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNIT"),
-
-            ],
         },
 
     }
@@ -2976,10 +1963,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_DRUG_IDENTIFICATION = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 48,
-                    })),
 
             ],
         },
@@ -3006,13 +1989,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_DRUG_IDENTIFICATION = Schema.collection(
 
         "originalNdc": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
     }
@@ -3024,35 +2000,14 @@ PROFESSIONAL_CLAIM_SUBMISSION_ORDERING_PROVIDER_IDENTIFIERS = Schema.collection(
     members={
         "npi": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "stateLicenseNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "commercialNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -3085,23 +2040,12 @@ PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE_PRIOR_AUTHORIZATION_NUMBER = Schema.c
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
 
             ],
         },
 
         "otherPayerPrimaryId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -3124,13 +2068,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PROCEDURE_MODIFIER_LIST = Schema.collection(
     members={
         "member": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
     }
@@ -3144,23 +2081,12 @@ PROFESSIONAL_CLAIM_SUBMISSION_PROCEDURE_CODE = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 48,
-                    })),
 
             ],
         },
 
         "modifiers": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_PROCEDURE_MODIFIER_LIST,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 4,
-                    })),
-
-            ],
         },
 
     }
@@ -3172,18 +2098,10 @@ PROFESSIONAL_CLAIM_SUBMISSION_PURCHASED_SERVICE_PROVIDER_ENTITY_TYPE = Schema.co
     members={
         "PERSON": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PERSON"),
-
-            ],
         },
 
         "ORGANIZATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ORGANIZATION"),
-
-            ],
         },
 
     }
@@ -3197,10 +2115,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_PURCHASED_SERVICE_PROVIDER_IDENTIFIERS = Schema.co
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
 
             ],
         },
@@ -3260,57 +2174,22 @@ PROFESSIONAL_CLAIM_SUBMISSION_RENDERING_PROVIDER_IDENTIFIERS = Schema.collection
     members={
         "npi": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "stateLicenseNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "commercialNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "locationNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "taxonomyCode": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -3349,13 +2228,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE = Schema.collection(
 
         "placeOfService": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
         "isEmergency": {
@@ -3416,13 +2288,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE = Schema.collection(
 
         "lineItemControlNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "drugIdentification": {
@@ -3431,35 +2296,14 @@ PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE = Schema.collection(
 
         "narrativeForUnspecifiedCode": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "attachments": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_ATTACHMENT_LIST,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 10,
-                    })),
-
-            ],
         },
 
         "priorAuthorizations": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE_PRIOR_AUTHORIZATION_NUMBERS,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 5,
-                    })),
-
-            ],
         },
 
     }
@@ -3468,13 +2312,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE = Schema.collection(
 PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINES = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ProfessionalClaimSubmissionServiceLines"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 50,
-            })),
-
-    ],
     members={
         "member": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_SERVICE_LINE,
@@ -3501,13 +2338,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_SUBMITTER = Schema.collection(
 
         "etin": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
     }
@@ -3516,10 +2346,6 @@ PROFESSIONAL_CLAIM_SUBMISSION_SUBMITTER = Schema.collection(
 CREATE_PROFESSIONAL_CLAIM_SUBMISSION_INPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#CreateProfessionalClaimSubmissionInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "purpose": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_PURPOSE,
@@ -3597,10 +2423,6 @@ CREATE_PROFESSIONAL_CLAIM_SUBMISSION_INPUT = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#httpHeader"), value="Idempotency-Key"),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 255,
-                    })),
 
             ],
         },
@@ -3611,32 +2433,101 @@ CREATE_PROFESSIONAL_CLAIM_SUBMISSION_INPUT = Schema.collection(
 CLAIM_ID = Schema(
     id=ShapeID("com.stedi.claimsmanager.common#ClaimId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^(clm_)?[0-7][0-9A-HJKMNP-TV-Z]{25}$"),
 
-    ],
+)
 
+CLAIM_SUBMISSION_ATTACHMENT_REFERENCE = Schema.collection(
+    id=ShapeID("com.stedi.claimsmanager.public#ClaimSubmissionAttachmentReference"),
+
+    members={
+        "attachmentControlNumber": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "attachmentId": {
+            "target": STRING,
+        },
+
+    }
+)
+
+CLAIM_SUBMISSION_ATTACHMENT_REFERENCES = Schema.collection(
+    id=ShapeID("com.stedi.claimsmanager.public#ClaimSubmissionAttachmentReferences"),
+    shape_type=ShapeType.LIST,
+    members={
+        "member": {
+            "target": CLAIM_SUBMISSION_ATTACHMENT_REFERENCE,
+        },
+
+    }
+)
+
+CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE = Schema.collection(
+    id=ShapeID("com.stedi.claimsmanager.public#ClaimSubmissionServiceLineReference"),
+
+    members={
+        "lineNumber": {
+            "target": INTEGER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "lineItemControlNumber": {
+            "target": STRING,
+        },
+
+    }
+)
+
+CLAIM_SUBMISSION_SERVICE_LINE_REFERENCES = Schema.collection(
+    id=ShapeID("com.stedi.claimsmanager.public#ClaimSubmissionServiceLineReferences"),
+    shape_type=ShapeType.LIST,
+    members={
+        "member": {
+            "target": CLAIM_SUBMISSION_SERVICE_LINE_REFERENCE,
+        },
+
+    }
+)
+
+CLAIM_SUBMISSION_REFERENCES = Schema.collection(
+    id=ShapeID("com.stedi.claimsmanager.public#ClaimSubmissionReferences"),
+
+    members={
+        "attachments": {
+            "target": CLAIM_SUBMISSION_ATTACHMENT_REFERENCES,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "serviceLines": {
+            "target": CLAIM_SUBMISSION_SERVICE_LINE_REFERENCES,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+    }
 )
 
 CLAIM_SUBMISSION_ID = Schema(
     id=ShapeID("com.stedi.claimsmanager.common#ClaimSubmissionId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "max": 40,
-            })),
-
-    ],
 
 )
 
 CREATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#CreateProfessionalClaimSubmissionOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "claimId": {
             "target": CLAIM_ID,
@@ -3656,6 +2547,10 @@ CREATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT = Schema.collection(
 
         "errors": {
             "target": CLAIM_REJECTION_ERRORS,
+        },
+
+        "references": {
+            "target": CLAIM_SUBMISSION_REFERENCES,
         },
 
     }
@@ -3727,7 +2622,6 @@ INTERNAL_SERVER_EXCEPTION = Schema.collection(
     traits=[
         Trait.new(id=ShapeID("smithy.api#error"), value="server"),
         Trait.new(id=ShapeID("smithy.api#httpError"), value=500),
-        Trait.new(id=ShapeID("smithy.api#retryable")),
 
     ],
     members={
@@ -3796,15 +2690,40 @@ INVALID_REQUEST_EXCEPTION = Schema.collection(
     }
 )
 
+TEMPORARILY_UNAVAILABLE_EXCEPTION = Schema.collection(
+    id=ShapeID("com.stedi.smithy.model.errors#TemporarilyUnavailableException"),
+
+    traits=[
+        Trait.new(id=ShapeID("smithy.api#error"), value="server"),
+        Trait.new(id=ShapeID("smithy.api#httpError"), value=503),
+
+    ],
+    members={
+        "message": {
+            "target": STRING,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#required")),
+
+            ],
+        },
+
+        "retryAfterSeconds": {
+            "target": INTEGER,
+            "traits": [
+                Trait.new(id=ShapeID("smithy.api#httpHeader"), value="Retry-After"),
+
+            ],
+        },
+
+    }
+)
+
 TOO_MANY_REQUESTS_EXCEPTION = Schema.collection(
     id=ShapeID("com.stedi.smithy.model.errors#TooManyRequestsException"),
 
     traits=[
         Trait.new(id=ShapeID("smithy.api#error"), value="client"),
         Trait.new(id=ShapeID("smithy.api#httpError"), value=429),
-        Trait.new(id=ShapeID("smithy.api#retryable"), value=MappingProxyType({
-                "throttling": True,
-            })),
 
     ],
     members={
@@ -3823,354 +2742,6 @@ CREATE_PROFESSIONAL_CLAIM_SUBMISSION = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#CreateProfessionalClaimSubmission"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#internal")),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "SdkClaimsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Submit claim",
-                    "input": MappingProxyType({
-                        "idempotencyKey": "0e1f9a8d-6c5b-4a3f-9d2e-7b8c1a0f4e6d",
-                        "purpose": "CHARGEABLE",
-                        "payer": MappingProxyType({
-                            "id": "60054",
-                            "name": MappingProxyType({
-                                "organization": "Aetna",
-                            }),
-                        }),
-                        "insured": MappingProxyType({
-                            "memberId": "W123456789",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "June",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                            "dateOfBirth": "1990-01-01",
-                            "gender": "FEMALE",
-                            "insuranceType": "OTHER",
-                            "paymentResponsibilityLevelCode": "PRIMARY",
-                            "address": MappingProxyType({
-                                "addressLine1": "111 A Place",
-                                "city": "Somewhere",
-                                "postalCode": "123450000",
-                                "state": "IL",
-                            }),
-                        }),
-                        "patient": MappingProxyType({
-                            "address": MappingProxyType({
-                                "addressLine1": "111 A Place",
-                                "city": "Somewhere",
-                                "postalCode": "123450000",
-                                "state": "IL",
-                            }),
-                            "dateOfBirth": "1900-02-02",
-                            "gender": "MALE",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Liam",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                            "relationshipToInsured": "CHILD",
-                        }),
-                        "otherInsured": (
-                            MappingProxyType({
-                                "address": MappingProxyType({
-                                    "addressLine1": "111 A Place",
-                                    "city": "Somewhere",
-                                    "postalCode": "123450000",
-                                    "state": "IL",
-                                }),
-                                "authorization": MappingProxyType({
-                                    "insuredAuthorizesAssignment": "YES",
-                                    "patientReleasesMedicalInfo": "YES",
-                                    "providerGeneratedPatientSignature": False,
-                                }),
-                                "claimFilingIndicator": "BLUE_CROSS_BLUE_SHIELD",
-                                "memberId": "BCBS-IL-554433221",
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Michael",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                                "otherPayer": MappingProxyType({
-                                    "id": MappingProxyType({
-                                        "payerId": "00621",
-                                    }),
-                                    "name": MappingProxyType({
-                                        "organization": "Blue Cross Blue Shield of Illinois",
-                                    }),
-                                }),
-                                "planName": "BCBS PPO",
-                                "policyOrGroupNumber": "BCBS-GRP-3344",
-                                "relationshipToInsured": "SPOUSE",
-                                "responsibilityLevel": "SECONDARY",
-                            }),
-                        ),
-                        "encounter": MappingProxyType({
-                            "attachments": (
-                                MappingProxyType({
-                                    "attachmentControlNumber": "PWK-2026-0001",
-                                    "reportTypeCode": "PROGRESS_REPORT",
-                                    "transmissionCode": "ELECTRONICALLY_ONLY",
-                                }),
-                            ),
-                            "claimCodes": (
-                                "AV",
-                            ),
-                            "claimNote": MappingProxyType({
-                                "additionalInformation": "Patient presented with persistent cough and bronchospasm; treated in office.",
-                            }),
-                            "clinicalDates": MappingProxyType({
-                                "hospitalization": MappingProxyType({
-                                    "end": "2026-03-06",
-                                    "start": "2026-03-04",
-                                }),
-                                "initialTreatment": "2026-03-03",
-                                "onsetOfCurrentIllness": "2026-03-02",
-                                "unableToWork": MappingProxyType({
-                                    "end": "2026-03-10",
-                                    "start": "2026-03-03",
-                                }),
-                            }),
-                            "patientCondition": MappingProxyType({
-                                "isAutoAccidentRelated": False,
-                                "isEmploymentRelated": False,
-                                "isOtherAccidentRelated": False,
-                            }),
-                            "primaryDiagnosisCode": "J0190",
-                            "priorReferringProvider": MappingProxyType({
-                                "identifiers": MappingProxyType({
-                                    "npi": "1999999984",
-                                }),
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "John",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                            }),
-                            "referenceNumbers": MappingProxyType({
-                                "clia": "14D2089999",
-                                "priorAuthorization": "PA-2026-11111",
-                                "referral": "REF-4321",
-                            }),
-                            "referringProvider": MappingProxyType({
-                                "identifiers": MappingProxyType({
-                                    "npi": "1999999984",
-                                }),
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                            }),
-                            "resubmission": MappingProxyType({
-                                "code": "REPLACEMENT_OF_PRIOR_CLAIM",
-                                "originalReferenceNumber": "CLM-ORIG-998877",
-                            }),
-                            "supervisingProvider": MappingProxyType({
-                                "identifiers": MappingProxyType({
-                                    "npi": "1999999984",
-                                }),
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Smith",
-                                    }),
-                                }),
-                            }),
-                        }),
-                        "serviceLines": (
-                            MappingProxyType({
-                                "procedureCode": MappingProxyType({
-                                    "code": "99213",
-                                }),
-                                "lineItemChargeAmount": "100.00",
-                                "placeOfService": "11",
-                                "datesOfService": MappingProxyType({
-                                    "start": "2026-03-03",
-                                    "end": "2026-03-03",
-                                }),
-                                "diagnosisCodes": (
-                                    "J0190",
-                                ),
-                                "units": "1",
-                            }),
-                        ),
-                        "authorization": MappingProxyType({
-                            "providerSignature": "ON_FILE",
-                            "providerAcceptsAssignment": "ASSIGNED",
-                            "insuredAuthorizesAssignment": "YES",
-                            "patientReleasesMedicalInfo": "YES",
-                        }),
-                        "submitter": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Test Submitter",
-                            }),
-                            "etin": "TEST001",
-                            "contact": MappingProxyType({
-                                "phoneNumber": "5555551234",
-                            }),
-                        }),
-                        "billing": MappingProxyType({
-                            "billingProvider": MappingProxyType({
-                                "name": MappingProxyType({
-                                    "organization": "Test Provider",
-                                }),
-                                "identifiers": MappingProxyType({
-                                    "npi": "1999999984",
-                                    "taxonomyCode": "207Q00000X",
-                                }),
-                                "address": MappingProxyType({
-                                    "addressLine1": "123 St",
-                                    "city": "City",
-                                    "state": "IL",
-                                    "postalCode": "12345",
-                                }),
-                            }),
-                            "taxId": MappingProxyType({
-                                "ein": "123456789",
-                            }),
-                            "patientControlNumber": "TEST-004",
-                            "totalCharge": "100.00",
-                        }),
-                    }),
-                    "output": MappingProxyType({
-                        "claimId": "clm_01K6XFP3TZ8RA9X84963NMW40M",
-                        "submissionId": "sbm_01K6XFP3TZ8RA9X84963NMW40N",
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Failed edits",
-                    "input": MappingProxyType({
-                        "idempotencyKey": "7f8e9d0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a",
-                        "purpose": "CHARGEABLE",
-                        "payer": MappingProxyType({
-                            "id": "60054",
-                            "name": MappingProxyType({
-                                "organization": "Aetna",
-                            }),
-                        }),
-                        "insured": MappingProxyType({
-                            "memberId": "W123456789",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "June",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                            "dateOfBirth": "1990-01-01",
-                            "gender": "FEMALE",
-                            "insuranceType": "OTHER",
-                            "paymentResponsibilityLevelCode": "PRIMARY",
-                            "address": MappingProxyType({
-                                "addressLine1": "111 A Place",
-                                "city": "Somewhere",
-                                "postalCode": "123450000",
-                                "state": "IL",
-                            }),
-                        }),
-                        "patient": MappingProxyType({
-                            "address": MappingProxyType({
-                                "addressLine1": "111 A Place",
-                                "city": "Somewhere",
-                                "postalCode": "123450000",
-                                "state": "IL",
-                            }),
-                            "dateOfBirth": "1900-02-02",
-                            "gender": "MALE",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Liam",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                            "relationshipToInsured": "CHILD",
-                        }),
-                        "encounter": MappingProxyType({
-                            "primaryDiagnosisCode": "J0190",
-                            "patientCondition": MappingProxyType({
-                                "isAutoAccidentRelated": False,
-                                "isEmploymentRelated": False,
-                                "isOtherAccidentRelated": False,
-                            }),
-                        }),
-                        "serviceLines": (
-                            MappingProxyType({
-                                "procedureCode": MappingProxyType({
-                                    "code": "99213",
-                                }),
-                                "lineItemChargeAmount": "100.00",
-                                "placeOfService": "11",
-                                "datesOfService": MappingProxyType({
-                                    "start": "2026-03-03",
-                                    "end": "2026-03-03",
-                                }),
-                                "diagnosisCodes": (
-                                    "J0190",
-                                ),
-                                "units": "1",
-                            }),
-                        ),
-                        "authorization": MappingProxyType({
-                            "providerSignature": "ON_FILE",
-                            "providerAcceptsAssignment": "ASSIGNED",
-                            "insuredAuthorizesAssignment": "YES",
-                            "patientReleasesMedicalInfo": "YES",
-                        }),
-                        "submitter": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Test Submitter",
-                            }),
-                            "etin": "TEST001",
-                            "contact": MappingProxyType({
-                                "phoneNumber": "5555551234",
-                            }),
-                        }),
-                        "billing": MappingProxyType({
-                            "billingProvider": MappingProxyType({
-                                "name": MappingProxyType({
-                                    "organization": "Test Provider",
-                                }),
-                                "identifiers": MappingProxyType({
-                                    "npi": "1730289013",
-                                    "taxonomyCode": "207Q0000X",
-                                }),
-                                "address": MappingProxyType({
-                                    "addressLine1": "123 St",
-                                    "city": "City",
-                                    "state": "IL",
-                                    "postalCode": "12345",
-                                }),
-                            }),
-                            "taxId": MappingProxyType({
-                                "ein": "123456789",
-                            }),
-                            "patientControlNumber": "TEST-005",
-                            "totalCharge": "100.00",
-                        }),
-                    }),
-                    "output": MappingProxyType({
-                        "claimId": "clm_5RPQXX5FM3A83RMYPQ5X2YW7KX",
-                        "submissionId": "sbm_7K4JDJKN3ABBH9MCAW6NE86DYV",
-                        "errors": (
-                            MappingProxyType({
-                                "description": "Invalid NPI. The Billing Provider NPI of 1730289013 is invalid. The National Provider Identifier must be valid with 10 digits and no prefixes or dashes. Correct and resubmit.",
-                            }),
-                            MappingProxyType({
-                                "description": "Invalid Taxonomy Code. The taxonomy code for Billing Provider does not meet the required format. Taxonomy codes must be 10 uppercase alphanumeric characters ending with 'X'. Correct and resubmit.",
-                            }),
-                        ),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "POST",
                 "uri": "/2025-03-07/professional-claim-submissions",
@@ -4184,20 +2755,12 @@ CREATE_PROFESSIONAL_CLAIM_SUBMISSION = Schema(
 GET_PROFESSIONAL_CLAIM_SUBMISSION_INPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#GetProfessionalClaimSubmissionInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "id": {
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
                 Trait.new(id=ShapeID("smithy.api#httpLabel")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 40,
-                    })),
 
             ],
         },
@@ -4287,20 +2850,12 @@ PROFESSIONAL_CLAIM_SUBMISSION_DATA = Schema.collection(
 CLAIM_STEDI_PAYER_ID = Schema(
     id=ShapeID("com.stedi.claimsmanager.common#ClaimStediPayerId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^[A-Z]{5}$"),
-
-    ],
 
 )
 
 GET_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#GetProfessionalClaimSubmissionOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "claimId": {
             "target": CLAIM_ID,
@@ -4366,353 +2921,11 @@ GET_PROFESSIONAL_CLAIM_SUBMISSION = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#GetProfessionalClaimSubmission"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#internal")),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "SdkClaimsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Fetch a professional claim submission",
-                    "input": MappingProxyType({
-                        "id": "sbm_01K6XFP3TZ8RA9X84963NMW40N",
-                    }),
-                    "output": MappingProxyType({
-                        "claimId": "clm_01K6XFP3TZ8RA9X84963NMW40M",
-                        "submissionId": "sbm_01K6XFP3TZ8RA9X84963NMW40N",
-                        "stediPayerId": "AETNA",
-                        "processedAt": "2026-03-03T15:30:00Z",
-                        "data": MappingProxyType({
-                            "purpose": "CHARGEABLE",
-                            "payer": MappingProxyType({
-                                "id": "60054",
-                                "name": MappingProxyType({
-                                    "organization": "Aetna",
-                                }),
-                                "receiverId": "60054",
-                                "address": MappingProxyType({
-                                    "addressLine1": "151 Farmington Avenue",
-                                    "city": "Hartford",
-                                    "state": "CT",
-                                    "postalCode": "06156",
-                                }),
-                            }),
-                            "submitter": MappingProxyType({
-                                "name": MappingProxyType({
-                                    "organization": "Acme Health Billing",
-                                }),
-                                "contact": MappingProxyType({
-                                    "phoneNumber": "3135551234",
-                                    "email": "billing@acmehealth.example",
-                                    "faxNumber": "3135551235",
-                                }),
-                                "etin": "SUBMITTER0001",
-                            }),
-                            "insured": MappingProxyType({
-                                "insuranceType": "OTHER",
-                                "memberId": "W123456789",
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Sarah",
-                                        "lastName": "Johnson",
-                                        "middleName": "A",
-                                    }),
-                                }),
-                                "address": MappingProxyType({
-                                    "addressLine1": "742 Evergreen Terrace",
-                                    "addressLine2": "Apt 3B",
-                                    "city": "Springfield",
-                                    "state": "IL",
-                                    "postalCode": "627010001",
-                                }),
-                                "policyOrGroupNumber": "GRP-AETNA-987654",
-                                "dateOfBirth": "1982-04-12",
-                                "gender": "FEMALE",
-                                "ssn": "111223333",
-                                "planName": "Aetna Choice POS II",
-                                "paymentResponsibilityLevelCode": "PRIMARY",
-                            }),
-                            "patient": MappingProxyType({
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Liam",
-                                        "lastName": "Johnson",
-                                    }),
-                                }),
-                                "dateOfBirth": "2015-08-21",
-                                "gender": "MALE",
-                                "address": MappingProxyType({
-                                    "addressLine1": "742 Evergreen Terrace",
-                                    "addressLine2": "Apt 3B",
-                                    "city": "Springfield",
-                                    "state": "IL",
-                                    "postalCode": "627010001",
-                                }),
-                                "relationshipToInsured": "CHILD",
-                            }),
-                            "authorization": MappingProxyType({
-                                "patientReleasesMedicalInfo": "YES",
-                                "insuredAuthorizesAssignment": "YES",
-                                "providerAcceptsAssignment": "ASSIGNED",
-                                "providerSignature": "ON_FILE",
-                            }),
-                            "encounter": MappingProxyType({
-                                "primaryDiagnosisCode": "J0190",
-                                "patientCondition": MappingProxyType({
-                                    "isEmploymentRelated": False,
-                                    "isAutoAccidentRelated": False,
-                                    "isOtherAccidentRelated": False,
-                                }),
-                                "claimCodes": (
-                                    "AV",
-                                ),
-                                "clinicalDates": MappingProxyType({
-                                    "onsetOfCurrentIllness": "2026-03-02",
-                                    "initialTreatment": "2026-03-03",
-                                    "unableToWork": MappingProxyType({
-                                        "start": "2026-03-03",
-                                        "end": "2026-03-10",
-                                    }),
-                                    "hospitalization": MappingProxyType({
-                                        "start": "2026-03-04",
-                                        "end": "2026-03-06",
-                                    }),
-                                }),
-                                "referringProvider": MappingProxyType({
-                                    "name": MappingProxyType({
-                                        "person": MappingProxyType({
-                                            "firstName": "Maya",
-                                            "lastName": "Patel",
-                                        }),
-                                    }),
-                                    "identifiers": MappingProxyType({
-                                        "npi": "1245319599",
-                                        "stateLicenseNumber": "IL-MD-44512",
-                                    }),
-                                }),
-                                "priorReferringProvider": MappingProxyType({
-                                    "name": MappingProxyType({
-                                        "person": MappingProxyType({
-                                            "firstName": "David",
-                                            "lastName": "Kim",
-                                        }),
-                                    }),
-                                    "identifiers": MappingProxyType({
-                                        "npi": "1083827763",
-                                    }),
-                                }),
-                                "supervisingProvider": MappingProxyType({
-                                    "name": MappingProxyType({
-                                        "person": MappingProxyType({
-                                            "firstName": "Elena",
-                                            "lastName": "Rossi",
-                                        }),
-                                    }),
-                                    "identifiers": MappingProxyType({
-                                        "npi": "1396718825",
-                                    }),
-                                }),
-                                "claimNote": MappingProxyType({
-                                    "additionalInformation": "Patient presented with persistent cough and bronchospasm; treated in office.",
-                                }),
-                                "attachments": (
-                                    MappingProxyType({
-                                        "reportTypeCode": "PROGRESS_REPORT",
-                                        "transmissionCode": "ELECTRONICALLY_ONLY",
-                                        "attachmentControlNumber": "PWK-2026-0001",
-                                        "attachmentId": "1f2e3d4c-5b6a-7980-9abc-def012345678",
-                                    }),
-                                ),
-                                "resubmission": MappingProxyType({
-                                    "code": "REPLACEMENT_OF_PRIOR_CLAIM",
-                                    "originalReferenceNumber": "CLM-ORIG-998877",
-                                }),
-                                "referenceNumbers": MappingProxyType({
-                                    "priorAuthorization": "PA-2026-77831",
-                                    "referral": "REF-55421",
-                                    "clia": "14D2089999",
-                                }),
-                            }),
-                            "billing": MappingProxyType({
-                                "taxId": MappingProxyType({
-                                    "ein": "841234567",
-                                }),
-                                "patientControlNumber": "CLM-2026-04219",
-                                "totalCharge": "1432.50",
-                                "amountPaid": "100.00",
-                                "serviceFacility": MappingProxyType({
-                                    "name": MappingProxyType({
-                                        "organization": "Springfield Family Medical Center",
-                                    }),
-                                    "address": MappingProxyType({
-                                        "addressLine1": "501 Main Street",
-                                        "city": "Springfield",
-                                        "state": "IL",
-                                        "postalCode": "627010500",
-                                    }),
-                                    "identifiers": MappingProxyType({
-                                        "npi": "1730289013",
-                                        "stateLicenseNumber": "IL-FAC-77821",
-                                    }),
-                                }),
-                                "billingProvider": MappingProxyType({
-                                    "name": MappingProxyType({
-                                        "organization": "Springfield Family Medical Center",
-                                    }),
-                                    "address": MappingProxyType({
-                                        "addressLine1": "501 Main Street",
-                                        "city": "Springfield",
-                                        "state": "IL",
-                                        "postalCode": "627010500",
-                                    }),
-                                    "contact": MappingProxyType({
-                                        "phoneNumber": "2175558800",
-                                    }),
-                                    "identifiers": MappingProxyType({
-                                        "npi": "1730289013",
-                                        "taxonomyCode": "207Q00000X",
-                                        "locationNumber": "LOC-001",
-                                    }),
-                                }),
-                            }),
-                            "serviceLines": (
-                                MappingProxyType({
-                                    "datesOfService": MappingProxyType({
-                                        "start": "2026-03-03",
-                                        "end": "2026-03-03",
-                                    }),
-                                    "placeOfService": "11",
-                                    "isEmergency": False,
-                                    "procedureCode": MappingProxyType({
-                                        "code": "99213",
-                                        "modifiers": (
-                                            "25",
-                                        ),
-                                    }),
-                                    "diagnosisCodes": (
-                                        "J0190",
-                                        "R0602",
-                                    ),
-                                    "lineItemChargeAmount": "185.00",
-                                    "units": "1",
-                                    "renderingProvider": MappingProxyType({
-                                        "name": MappingProxyType({
-                                            "person": MappingProxyType({
-                                                "firstName": "Elena",
-                                                "lastName": "Rossi",
-                                            }),
-                                        }),
-                                        "identifiers": MappingProxyType({
-                                            "npi": "1396718825",
-                                            "taxonomyCode": "207Q00000X",
-                                        }),
-                                    }),
-                                    "lineItemControlNumber": "LN-0001",
-                                }),
-                                MappingProxyType({
-                                    "datesOfService": MappingProxyType({
-                                        "start": "2026-03-03",
-                                        "end": "2026-03-03",
-                                    }),
-                                    "placeOfService": "11",
-                                    "isEmergency": False,
-                                    "procedureCode": MappingProxyType({
-                                        "code": "J1885",
-                                        "modifiers": (
-                                            "JW",
-                                        ),
-                                    }),
-                                    "diagnosisCodes": (
-                                        "J0190",
-                                    ),
-                                    "lineItemChargeAmount": "1247.50",
-                                    "units": "10",
-                                    "renderingProvider": MappingProxyType({
-                                        "name": MappingProxyType({
-                                            "person": MappingProxyType({
-                                                "firstName": "Elena",
-                                                "lastName": "Rossi",
-                                            }),
-                                        }),
-                                        "identifiers": MappingProxyType({
-                                            "npi": "1396718825",
-                                        }),
-                                    }),
-                                    "orderingProvider": MappingProxyType({
-                                        "name": MappingProxyType({
-                                            "person": MappingProxyType({
-                                                "firstName": "Maya",
-                                                "lastName": "Patel",
-                                            }),
-                                        }),
-                                        "identifiers": MappingProxyType({
-                                            "npi": "1245319599",
-                                        }),
-                                    }),
-                                    "drugIdentification": MappingProxyType({
-                                        "nationalDrugCode": "00409120130",
-                                        "unitCount": "300",
-                                        "unitOfMeasure": "MILLIGRAM",
-                                        "associationNumber": MappingProxyType({
-                                            "pharmacyPrescriptionNumber": "RX-2026-118822",
-                                        }),
-                                    }),
-                                    "priorAuthorizations": (
-                                        MappingProxyType({
-                                            "priorAuthorizationNumber": "PA-2026-77831",
-                                            "otherPayerPrimaryId": "60054",
-                                        }),
-                                    ),
-                                    "lineItemControlNumber": "LN-0002",
-                                }),
-                            ),
-                            "otherInsured": (
-                                MappingProxyType({
-                                    "name": MappingProxyType({
-                                        "person": MappingProxyType({
-                                            "firstName": "Michael",
-                                            "lastName": "Johnson",
-                                        }),
-                                    }),
-                                    "memberId": "BCBS-IL-554433221",
-                                    "responsibilityLevel": "SECONDARY",
-                                    "relationshipToInsured": "SPOUSE",
-                                    "claimFilingIndicator": "BLUE_CROSS_BLUE_SHIELD",
-                                    "otherPayer": MappingProxyType({
-                                        "name": MappingProxyType({
-                                            "organization": "Blue Cross Blue Shield of Illinois",
-                                        }),
-                                        "id": MappingProxyType({
-                                            "payerId": "00621",
-                                        }),
-                                    }),
-                                    "address": MappingProxyType({
-                                        "addressLine1": "742 Evergreen Terrace",
-                                        "addressLine2": "Apt 3B",
-                                        "city": "Springfield",
-                                        "state": "IL",
-                                        "postalCode": "627010001",
-                                    }),
-                                    "policyOrGroupNumber": "BCBS-GRP-3344",
-                                    "planName": "BCBS PPO",
-                                    "authorization": MappingProxyType({
-                                        "insuredAuthorizesAssignment": "YES",
-                                        "providerGeneratedPatientSignature": False,
-                                        "patientReleasesMedicalInfo": "YES",
-                                    }),
-                                }),
-                            ),
-                        }),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-03-07/professional-claim-submissions/{id}",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -4721,10 +2934,6 @@ GET_PROFESSIONAL_CLAIM_SUBMISSION = Schema(
 VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION_INPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ValidateProfessionalClaimSubmissionInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "purpose": {
             "target": PROFESSIONAL_CLAIM_SUBMISSION_PURPOSE,
@@ -4804,10 +3013,6 @@ VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION_INPUT = Schema.collection(
 VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ValidateProfessionalClaimSubmissionOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "errors": {
             "target": CLAIM_REJECTION_ERRORS,
@@ -4820,347 +3025,6 @@ VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION = Schema(
     id=ShapeID("com.stedi.claimsmanager.cms1500v2#ValidateProfessionalClaimSubmission"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#internal")),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "SdkClaimsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Validate claim",
-                    "input": MappingProxyType({
-                        "purpose": "CHARGEABLE",
-                        "payer": MappingProxyType({
-                            "id": "60054",
-                            "name": MappingProxyType({
-                                "organization": "Aetna",
-                            }),
-                        }),
-                        "insured": MappingProxyType({
-                            "memberId": "W123456789",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "June",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                            "dateOfBirth": "1990-01-01",
-                            "gender": "FEMALE",
-                            "insuranceType": "OTHER",
-                            "paymentResponsibilityLevelCode": "PRIMARY",
-                            "address": MappingProxyType({
-                                "addressLine1": "111 A Place",
-                                "city": "Somewhere",
-                                "postalCode": "123450000",
-                                "state": "IL",
-                            }),
-                        }),
-                        "patient": MappingProxyType({
-                            "address": MappingProxyType({
-                                "addressLine1": "111 A Place",
-                                "city": "Somewhere",
-                                "postalCode": "123450000",
-                                "state": "IL",
-                            }),
-                            "dateOfBirth": "1900-02-02",
-                            "gender": "MALE",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Liam",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                            "relationshipToInsured": "CHILD",
-                        }),
-                        "otherInsured": (
-                            MappingProxyType({
-                                "address": MappingProxyType({
-                                    "addressLine1": "111 A Place",
-                                    "city": "Somewhere",
-                                    "postalCode": "123450000",
-                                    "state": "IL",
-                                }),
-                                "authorization": MappingProxyType({
-                                    "insuredAuthorizesAssignment": "YES",
-                                    "patientReleasesMedicalInfo": "YES",
-                                    "providerGeneratedPatientSignature": False,
-                                }),
-                                "claimFilingIndicator": "BLUE_CROSS_BLUE_SHIELD",
-                                "memberId": "BCBS-IL-554433221",
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Michael",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                                "otherPayer": MappingProxyType({
-                                    "id": MappingProxyType({
-                                        "payerId": "00621",
-                                    }),
-                                    "name": MappingProxyType({
-                                        "organization": "Blue Cross Blue Shield of Illinois",
-                                    }),
-                                }),
-                                "planName": "BCBS PPO",
-                                "policyOrGroupNumber": "BCBS-GRP-3344",
-                                "relationshipToInsured": "SPOUSE",
-                                "responsibilityLevel": "SECONDARY",
-                            }),
-                        ),
-                        "encounter": MappingProxyType({
-                            "attachments": (
-                                MappingProxyType({
-                                    "attachmentControlNumber": "PWK-2026-0001",
-                                    "reportTypeCode": "PROGRESS_REPORT",
-                                    "transmissionCode": "ELECTRONICALLY_ONLY",
-                                }),
-                            ),
-                            "claimCodes": (
-                                "AV",
-                            ),
-                            "claimNote": MappingProxyType({
-                                "additionalInformation": "Patient presented with persistent cough and bronchospasm; treated in office.",
-                            }),
-                            "clinicalDates": MappingProxyType({
-                                "hospitalization": MappingProxyType({
-                                    "end": "2026-03-06",
-                                    "start": "2026-03-04",
-                                }),
-                                "initialTreatment": "2026-03-03",
-                                "onsetOfCurrentIllness": "2026-03-02",
-                                "unableToWork": MappingProxyType({
-                                    "end": "2026-03-10",
-                                    "start": "2026-03-03",
-                                }),
-                            }),
-                            "patientCondition": MappingProxyType({
-                                "isAutoAccidentRelated": False,
-                                "isEmploymentRelated": False,
-                                "isOtherAccidentRelated": False,
-                            }),
-                            "primaryDiagnosisCode": "J0190",
-                            "priorReferringProvider": MappingProxyType({
-                                "identifiers": MappingProxyType({
-                                    "npi": "1999999984",
-                                }),
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "John",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                            }),
-                            "referenceNumbers": MappingProxyType({
-                                "clia": "14D2089999",
-                                "priorAuthorization": "PA-2026-11111",
-                                "referral": "REF-4321",
-                            }),
-                            "referringProvider": MappingProxyType({
-                                "identifiers": MappingProxyType({
-                                    "npi": "1999999984",
-                                }),
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                            }),
-                            "resubmission": MappingProxyType({
-                                "code": "REPLACEMENT_OF_PRIOR_CLAIM",
-                                "originalReferenceNumber": "CLM-ORIG-998877",
-                            }),
-                            "supervisingProvider": MappingProxyType({
-                                "identifiers": MappingProxyType({
-                                    "npi": "1999999984",
-                                }),
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Smith",
-                                    }),
-                                }),
-                            }),
-                        }),
-                        "serviceLines": (
-                            MappingProxyType({
-                                "procedureCode": MappingProxyType({
-                                    "code": "99213",
-                                }),
-                                "lineItemChargeAmount": "100.00",
-                                "placeOfService": "11",
-                                "datesOfService": MappingProxyType({
-                                    "start": "2026-03-03",
-                                    "end": "2026-03-03",
-                                }),
-                                "diagnosisCodes": (
-                                    "J0190",
-                                ),
-                                "units": "1",
-                            }),
-                        ),
-                        "authorization": MappingProxyType({
-                            "providerSignature": "ON_FILE",
-                            "providerAcceptsAssignment": "ASSIGNED",
-                            "insuredAuthorizesAssignment": "YES",
-                            "patientReleasesMedicalInfo": "YES",
-                        }),
-                        "submitter": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Test Submitter",
-                            }),
-                            "etin": "TEST001",
-                            "contact": MappingProxyType({
-                                "phoneNumber": "5555551234",
-                            }),
-                        }),
-                        "billing": MappingProxyType({
-                            "billingProvider": MappingProxyType({
-                                "name": MappingProxyType({
-                                    "organization": "Test Provider",
-                                }),
-                                "identifiers": MappingProxyType({
-                                    "npi": "1999999984",
-                                    "taxonomyCode": "207Q00000X",
-                                }),
-                                "address": MappingProxyType({
-                                    "addressLine1": "123 St",
-                                    "city": "City",
-                                    "state": "IL",
-                                    "postalCode": "12345",
-                                }),
-                            }),
-                            "taxId": MappingProxyType({
-                                "ein": "123456789",
-                            }),
-                            "patientControlNumber": "TEST-004",
-                            "totalCharge": "100.00",
-                        }),
-                    }),
-                    "output": MappingProxyType({}),
-                }),
-                MappingProxyType({
-                    "title": "Failed edits",
-                    "input": MappingProxyType({
-                        "purpose": "CHARGEABLE",
-                        "payer": MappingProxyType({
-                            "id": "60054",
-                            "name": MappingProxyType({
-                                "organization": "Aetna",
-                            }),
-                        }),
-                        "insured": MappingProxyType({
-                            "memberId": "W123456789",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "June",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                            "dateOfBirth": "1990-01-01",
-                            "gender": "FEMALE",
-                            "insuranceType": "OTHER",
-                            "paymentResponsibilityLevelCode": "PRIMARY",
-                            "address": MappingProxyType({
-                                "addressLine1": "111 A Place",
-                                "city": "Somewhere",
-                                "postalCode": "123450000",
-                                "state": "IL",
-                            }),
-                        }),
-                        "patient": MappingProxyType({
-                            "address": MappingProxyType({
-                                "addressLine1": "111 A Place",
-                                "city": "Somewhere",
-                                "postalCode": "123450000",
-                                "state": "IL",
-                            }),
-                            "dateOfBirth": "1900-02-02",
-                            "gender": "MALE",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Liam",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                            "relationshipToInsured": "CHILD",
-                        }),
-                        "encounter": MappingProxyType({
-                            "primaryDiagnosisCode": "J0190",
-                            "patientCondition": MappingProxyType({
-                                "isAutoAccidentRelated": False,
-                                "isEmploymentRelated": False,
-                                "isOtherAccidentRelated": False,
-                            }),
-                        }),
-                        "serviceLines": (
-                            MappingProxyType({
-                                "procedureCode": MappingProxyType({
-                                    "code": "99213",
-                                }),
-                                "lineItemChargeAmount": "100.00",
-                                "placeOfService": "11",
-                                "datesOfService": MappingProxyType({
-                                    "start": "2026-03-03",
-                                    "end": "2026-03-03",
-                                }),
-                                "diagnosisCodes": (
-                                    "J0190",
-                                ),
-                                "units": "1",
-                            }),
-                        ),
-                        "authorization": MappingProxyType({
-                            "providerSignature": "ON_FILE",
-                            "providerAcceptsAssignment": "ASSIGNED",
-                            "insuredAuthorizesAssignment": "YES",
-                            "patientReleasesMedicalInfo": "YES",
-                        }),
-                        "submitter": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Test Submitter",
-                            }),
-                            "etin": "TEST001",
-                            "contact": MappingProxyType({
-                                "phoneNumber": "5555551234",
-                            }),
-                        }),
-                        "billing": MappingProxyType({
-                            "billingProvider": MappingProxyType({
-                                "name": MappingProxyType({
-                                    "organization": "Test Provider",
-                                }),
-                                "identifiers": MappingProxyType({
-                                    "npi": "1730289013",
-                                    "taxonomyCode": "207Q0000X",
-                                }),
-                                "address": MappingProxyType({
-                                    "addressLine1": "123 St",
-                                    "city": "City",
-                                    "state": "IL",
-                                    "postalCode": "12345",
-                                }),
-                            }),
-                            "taxId": MappingProxyType({
-                                "ein": "123456789",
-                            }),
-                            "patientControlNumber": "TEST-005",
-                            "totalCharge": "100.00",
-                        }),
-                    }),
-                    "output": MappingProxyType({
-                        "errors": (
-                            MappingProxyType({
-                                "description": "Invalid NPI. The Billing Provider NPI of 1730289013 is invalid. The National Provider Identifier must be valid with 10 digits and no prefixes or dashes. Correct and resubmit.",
-                            }),
-                            MappingProxyType({
-                                "description": "Invalid Taxonomy Code. The taxonomy code for Billing Provider does not meet the required format. Taxonomy codes must be 10 uppercase alphanumeric characters ending with 'X'. Correct and resubmit.",
-                            }),
-                        ),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "POST",
                 "uri": "/2025-03-07/professional-claim-submissions/validate",
@@ -5174,10 +3038,6 @@ VALIDATE_PROFESSIONAL_CLAIM_SUBMISSION = Schema(
 CLAIM_ACKNOWLEDGMENT_ID = Schema(
     id=ShapeID("com.stedi.claimsmanager.common#ClaimAcknowledgmentId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^(ack_)?[0-7][0-9A-HJKMNP-TV-Z]{25}$"),
-
-    ],
 
 )
 
@@ -5187,34 +3047,18 @@ CLAIM_ACKNOWLEDGMENT_STATUS = Schema.collection(
     members={
         "REJECTED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REJECTED"),
-
-            ],
         },
 
         "ACCEPTED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ACCEPTED"),
-
-            ],
         },
 
         "RECEIVED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="RECEIVED"),
-
-            ],
         },
 
         "INVALID": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INVALID"),
-
-            ],
         },
 
     }
@@ -5223,10 +3067,6 @@ CLAIM_ACKNOWLEDGMENT_STATUS = Schema.collection(
 CLAIM_PAYMENT_INFORMATION_ID = Schema(
     id=ShapeID("com.stedi.claimsmanager.common#ClaimPaymentInformationId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^clp_[0-7][0-9A-HJKMNP-TV-Z]{25}$"),
-
-    ],
 
 )
 
@@ -5236,26 +3076,14 @@ CLAIM_TYPE = Schema.collection(
     members={
         "DENTAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DENTAL"),
-
-            ],
         },
 
         "INSTITUTIONAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INSTITUTIONAL"),
-
-            ],
         },
 
         "PROFESSIONAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROFESSIONAL"),
-
-            ],
         },
 
     }
@@ -5264,10 +3092,6 @@ CLAIM_TYPE = Schema.collection(
 CLAIM_ISO_DATE = Schema(
     id=ShapeID("com.stedi.claimsmanager.public#ClaimIsoDate"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"),
-
-    ],
 
 )
 
@@ -5293,23 +3117,12 @@ CLAIM_DATE_RANGE = Schema.collection(
 CLAIM_MONETARY_AMOUNT = Schema(
     id=ShapeID("com.stedi.claimsmanager.public#ClaimMonetaryAmount"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^-?\\d+\\.\\d{2}$"),
-
-    ],
 
 )
 
 CLAIM_PATIENT_CONTROL_NUMBER = Schema(
     id=ShapeID("com.stedi.claimsmanager.public#ClaimPatientControlNumber"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 38,
-            })),
-
-    ],
 
 )
 
@@ -5319,18 +3132,10 @@ CLAIM_STATUS_REPORTED_BY = Schema.collection(
     members={
         "PAYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYER"),
-
-            ],
         },
 
         "CLEARINGHOUSE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CLEARINGHOUSE"),
-
-            ],
         },
 
     }
@@ -5387,13 +3192,6 @@ CLAIM_ACKNOWLEDGMENT_SUMMARY = Schema.collection(
 CLAIM_PATIENT_CONTROL_NUMBERS_LIST = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.public.claim#ClaimPatientControlNumbersList"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 20,
-            })),
-
-    ],
     members={
         "member": {
             "target": CLAIM_PATIENT_CONTROL_NUMBER,
@@ -5431,82 +3229,42 @@ CLAIM_PAYMENT_INFORMATION_STATUS_CODE = Schema.collection(
     members={
         "PROCESSED_AS_PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROCESSED_AS_PRIMARY"),
-
-            ],
         },
 
         "PROCESSED_AS_SECONDARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROCESSED_AS_SECONDARY"),
-
-            ],
         },
 
         "PROCESSED_AS_TERTIARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROCESSED_AS_TERTIARY"),
-
-            ],
         },
 
         "DENIED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DENIED"),
-
-            ],
         },
 
         "PROCESSED_AS_PRIMARY_FORWARDED_TO_ADDITIONAL_PAYERS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROCESSED_AS_PRIMARY_FORWARDED_TO_ADDITIONAL_PAYERS"),
-
-            ],
         },
 
         "PROCESSED_AS_SECONDARY_FORWARDED_TO_ADDITIONAL_PAYERS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROCESSED_AS_SECONDARY_FORWARDED_TO_ADDITIONAL_PAYERS"),
-
-            ],
         },
 
         "PROCESSED_AS_TERTIARY_FORWARDED_TO_ADDITIONAL_PAYERS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROCESSED_AS_TERTIARY_FORWARDED_TO_ADDITIONAL_PAYERS"),
-
-            ],
         },
 
         "REVERSAL_OF_PREVIOUS_PAYMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REVERSAL_OF_PREVIOUS_PAYMENT"),
-
-            ],
         },
 
         "NOT_OUR_CLAIM_FORWARDED_TO_ADDITIONAL_PAYERS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NOT_OUR_CLAIM_FORWARDED_TO_ADDITIONAL_PAYERS"),
-
-            ],
         },
 
         "PREDETERMINATION_PRICING_ONLY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PREDETERMINATION_PRICING_ONLY"),
-
-            ],
         },
 
     }
@@ -5574,58 +3332,30 @@ CLAIM_STATUS = Schema.collection(
     members={
         "SUBMITTED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUBMITTED"),
-
-            ],
         },
 
         "RECEIVED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="RECEIVED"),
-
-            ],
         },
 
         "ACCEPTED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ACCEPTED"),
-
-            ],
         },
 
         "REJECTED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REJECTED"),
-
-            ],
         },
 
         "PROCESSED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROCESSED"),
-
-            ],
         },
 
         "DENIED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DENIED"),
-
-            ],
         },
 
         "UNKNOWN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNKNOWN"),
-
-            ],
         },
 
     }
@@ -5634,13 +3364,6 @@ CLAIM_STATUS = Schema.collection(
 CLAIM_STATUS_LIST = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.public.claim#ClaimStatusList"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 20,
-            })),
-
-    ],
     members={
         "member": {
             "target": CLAIM_STATUS,
@@ -5833,10 +3556,6 @@ CLAIM_TIMELINE_EVENTS = Schema.collection(
 GET_CLAIM_INPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.public.claim#GetClaimInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "id": {
             "target": CLAIM_ID,
@@ -5853,10 +3572,6 @@ GET_CLAIM_INPUT = Schema.collection(
 GET_CLAIM_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.public.claim#GetClaimOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "id": {
             "target": CLAIM_ID,
@@ -5938,46 +3653,11 @@ GET_CLAIM = Schema(
     id=ShapeID("com.stedi.claimsmanager.public.claim#GetClaim"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#internal")),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "SdkClaimsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Retrieve a claim",
-                    "input": MappingProxyType({
-                        "id": "clm_01K6XFP3TZ8RA9X84963NMW40N",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "clm_01K6XFP3TZ8RA9X84963NMW40N",
-                        "stediPayerId": "ABCDE",
-                        "patientControlNumber": "123456",
-                        "patientName": MappingProxyType({
-                            "firstName": "John",
-                            "middleName": "Michael",
-                            "lastName": "Doe",
-                            "suffix": "Jr",
-                        }),
-                        "status": "PROCESSED",
-                        "statusReportedBy": "PAYER",
-                        "type": "PROFESSIONAL",
-                        "totalClaimChargeAmount": "832.00",
-                        "totalClaimPaidAmount": "200.00",
-                        "datesOfService": MappingProxyType({
-                            "start": "2026-01-05",
-                        }),
-                        "submittedAt": "2026-01-16T10:00:00Z",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-03-07/claims/{id}",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -5986,45 +3666,23 @@ GET_CLAIM = Schema(
 PAGE_SIZE = Schema(
     id=ShapeID("com.stedi.smithy.model.common#PageSize"),
     shape_type=ShapeType.INTEGER,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#box")),
-        Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                "min": 1,
-            })),
-
-    ],
 
 )
 
 PAGE_TOKEN = Schema(
     id=ShapeID("com.stedi.smithy.model.common#PageToken"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 1024,
-            })),
-
-    ],
 
 )
 
 GET_CLAIM_TIMELINE_INPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.public.claim#GetClaimTimelineInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "pageSize": {
             "target": PAGE_SIZE,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#default"), value=100),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 500,
-                    })),
                 Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageSize"),
 
             ],
@@ -6053,10 +3711,6 @@ GET_CLAIM_TIMELINE_INPUT = Schema.collection(
 GET_CLAIM_TIMELINE_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.public.claim#GetClaimTimelineOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "nextPageToken": {
             "target": PAGE_TOKEN,
@@ -6077,76 +3731,11 @@ GET_CLAIM_TIMELINE = Schema(
     id=ShapeID("com.stedi.claimsmanager.public.claim#GetClaimTimeline"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#internal")),
-        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
-                "items": "items",
-                "inputToken": "pageToken",
-                "outputToken": "nextPageToken",
-                "pageSize": "pageSize",
-            })),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "SdkClaimsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Retrieve a claim's timeline",
-                    "input": MappingProxyType({
-                        "id": "clm_01K6XFP3TZ8RA9X84963NMW40N",
-                        "pageSize": 100,
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "claimPaymentInformation": MappingProxyType({
-                                    "id": "clp_01K6XFP3TZ8RA9X84963NMW43R",
-                                    "statusCode": "PROCESSED_AS_PRIMARY",
-                                    "totalClaimChargeAmount": "250.00",
-                                    "claimPaymentAmount": "200.00",
-                                    "patientResponsibilityAmount": "50.00",
-                                    "checkOrEftTraceNumber": "TRN123456789",
-                                    "processedAt": "2026-01-16T10:00:00Z",
-                                }),
-                            }),
-                            MappingProxyType({
-                                "claimAcknowledgment": MappingProxyType({
-                                    "id": "ack_01K6XFP3TZ8RA9X84963NMW42Q",
-                                    "status": "ACCEPTED",
-                                    "reportedBy": "PAYER",
-                                    "sourceName": "ACME INSURANCE",
-                                    "processedAt": "2026-01-08T09:30:00Z",
-                                }),
-                            }),
-                            MappingProxyType({
-                                "professionalClaimSubmission": MappingProxyType({
-                                    "id": "sbm_01K6XFP3TZ8RA9X84963NMW41P",
-                                    "stediPayerId": "ABCDE",
-                                    "patientControlNumber": "123456",
-                                    "patientName": MappingProxyType({
-                                        "firstName": "John",
-                                        "middleName": "Michael",
-                                        "lastName": "Doe",
-                                        "suffix": "Jr",
-                                    }),
-                                    "totalClaimChargeAmount": "250.00",
-                                    "datesOfService": MappingProxyType({
-                                        "start": "2026-01-05",
-                                    }),
-                                    "processedAt": "2026-01-07T15:12:45Z",
-                                }),
-                            }),
-                        ),
-                        "nextPageToken": "eyJsYXN0SWQiOiIwMUs2WEZQMyJ9",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-03-07/claims/{id}/timeline",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -6155,19 +3744,11 @@ GET_CLAIM_TIMELINE = Schema(
 LIST_CLAIMS_INPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.public.claim#ListClaimsInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "pageSize": {
             "target": PAGE_SIZE,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#default"), value=100),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 500,
-                    })),
                 Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageSize"),
 
             ],
@@ -6221,10 +3802,6 @@ LIST_CLAIMS_INPUT = Schema.collection(
 LIST_CLAIMS_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.claimsmanager.public.claim#ListClaimsOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "nextPageToken": {
             "target": PAGE_TOKEN,
@@ -6245,71 +3822,11 @@ LIST_CLAIMS = Schema(
     id=ShapeID("com.stedi.claimsmanager.public.claim#ListClaims"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#internal")),
-        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
-                "items": "items",
-                "inputToken": "pageToken",
-                "outputToken": "nextPageToken",
-                "pageSize": "pageSize",
-            })),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "SdkClaimsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "List claims",
-                    "input": MappingProxyType({
-                        "pageSize": 100,
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "clm_01K6XFP3TZ8RA9X84963NMW40N",
-                                "stediPayerId": "ABCDE",
-                                "patientControlNumber": "123456",
-                                "patientName": MappingProxyType({
-                                    "firstName": "John",
-                                    "middleName": "Michael",
-                                    "lastName": "Doe",
-                                    "suffix": "Jr",
-                                }),
-                                "status": "PROCESSED",
-                                "statusReportedBy": "PAYER",
-                                "type": "PROFESSIONAL",
-                                "totalClaimChargeAmount": "832.00",
-                                "totalClaimPaidAmount": "200.00",
-                                "datesOfService": MappingProxyType({
-                                    "start": "2026-01-05",
-                                }),
-                                "submittedAt": "2026-01-16T10:00:00Z",
-                            }),
-                            MappingProxyType({
-                                "id": "clm_01K6XFP3TZ8RA9X84963NMW41P",
-                                "stediPayerId": "ABCDE",
-                                "patientControlNumber": "123457",
-                                "patientName": MappingProxyType({
-                                    "firstName": "Jane",
-                                    "lastName": "Doe",
-                                }),
-                                "status": "SUBMITTED",
-                                "statusReportedBy": "CLEARINGHOUSE",
-                                "type": "PROFESSIONAL",
-                                "totalClaimChargeAmount": "125.00",
-                                "submittedAt": "2026-01-06T10:00:00Z",
-                            }),
-                        ),
-                        "nextPageToken": "eyJsYXN0SWQiOiIwMUs2WEZQMyJ9",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-03-07/claims",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -6318,10 +3835,6 @@ LIST_CLAIMS = Schema(
 ELIGIBILITY_CHECK_SSN = Schema(
     id=ShapeID("com.stedi.eligibility.v4.common#EligibilityCheckSsn"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{9}$"),
-
-    ],
 
 )
 
@@ -6335,167 +3848,62 @@ ELIGIBILITY_CHECK_REQUEST_DEPENDENT_ADDITIONAL_INFORMATION = Schema.collection(
 
         "groupNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "identityCardNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "eligibilityCategory": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "planNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "groupOrPolicyNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "contractNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "patientAccountNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "mbi": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "identificationCardSerialNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "insurancePolicyNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "planNetworkId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "agencyClaimNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "medicalRecordId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "issueNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "memberId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -6509,79 +3917,36 @@ ELIGIBILITY_CHECK_REQUEST_ADDRESS = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 55,
-                    })),
 
             ],
         },
 
         "addressLine2": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 55,
-                    })),
-
-            ],
         },
 
         "city": {
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 30,
-                    })),
 
             ],
         },
 
         "state": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
         "postalCode": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 5,
-                        "max": 9,
-                    })),
-
-            ],
         },
 
         "country": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
         "countrySubdivision": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 3,
-                    })),
-
-            ],
         },
 
     }
@@ -6590,10 +3955,6 @@ ELIGIBILITY_CHECK_REQUEST_ADDRESS = Schema.collection(
 ELIGIBILITY_CHECK_ISO_DATE = Schema(
     id=ShapeID("com.stedi.eligibility.v4.common#EligibilityCheckIsoDate"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"),
-
-    ],
 
 )
 
@@ -6603,18 +3964,10 @@ ELIGIBILITY_CHECK_REQUEST_PATIENT_GENDER = Schema.collection(
     members={
         "FEMALE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FEMALE"),
-
-            ],
         },
 
         "MALE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MALE"),
-
-            ],
         },
 
     }
@@ -6628,10 +3981,6 @@ ELIGIBILITY_CHECK_REQUEST_DEPENDENT_PERSON_NAME = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 35,
-                    })),
 
             ],
         },
@@ -6640,34 +3989,16 @@ ELIGIBILITY_CHECK_REQUEST_DEPENDENT_PERSON_NAME = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 60,
-                    })),
 
             ],
         },
 
         "middleName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 25,
-                    })),
-
-            ],
         },
 
         "suffix": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 10,
-                    })),
-
-            ],
         },
 
     }
@@ -6694,146 +4025,74 @@ ELIGIBILITY_CHECK_REQUEST_ENTITY_PROVIDER_CODE = Schema.collection(
     members={
         "ADMITTING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ADMITTING"),
-
-            ],
         },
 
         "ATTENDING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ATTENDING"),
-
-            ],
         },
 
         "BILLING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BILLING"),
-
-            ],
         },
 
         "CONSULTING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CONSULTING"),
-
-            ],
         },
 
         "COVERING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="COVERING"),
-
-            ],
         },
 
         "HOSPITAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOSPITAL"),
-
-            ],
         },
 
         "HOME_HEALTH_CARE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOME_HEALTH_CARE"),
-
-            ],
         },
 
         "LABORATORY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LABORATORY"),
-
-            ],
         },
 
         "OTHER_PHYSICIAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_PHYSICIAN"),
-
-            ],
         },
 
         "PHARMACIST": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHARMACIST"),
-
-            ],
         },
 
         "PHARMACY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHARMACY"),
-
-            ],
         },
 
         "PRIMARY_CARE_PHYSICIAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRIMARY_CARE_PHYSICIAN"),
-
-            ],
         },
 
         "PERFORMING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PERFORMING"),
-
-            ],
         },
 
         "RURAL_HEALTH_CLINIC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="RURAL_HEALTH_CLINIC"),
-
-            ],
         },
 
         "REFERRING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REFERRING"),
-
-            ],
         },
 
         "SUBMITTING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUBMITTING"),
-
-            ],
         },
 
         "SKILLED_NURSING_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SKILLED_NURSING_FACILITY"),
-
-            ],
         },
 
         "SUPERVISING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUPERVISING"),
-
-            ],
         },
 
     }
@@ -6849,13 +4108,6 @@ ELIGIBILITY_CHECK_REQUEST_ENTITY_PROVIDER = Schema.collection(
 
         "reference": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -6867,26 +4119,14 @@ ELIGIBILITY_CHECK_REQUEST_DEPENDENT_RELATIONSHIP = Schema.collection(
     members={
         "SPOUSE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SPOUSE"),
-
-            ],
         },
 
         "CHILD": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHILD"),
-
-            ],
         },
 
         "OTHER_ADULT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_ADULT"),
-
-            ],
         },
 
     }
@@ -6918,13 +4158,6 @@ ELIGIBILITY_CHECK_REQUEST_DEPENDENT = Schema.collection(
 
         "birthSequenceNumber": {
             "target": LONG,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 999999999,
-                    })),
-
-            ],
         },
 
         "additionalInformation": {
@@ -6948,24 +4181,10 @@ ELIGIBILITY_CHECK_REQUEST_ENCOUNTER_ADDITIONAL_INFORMATION = Schema.collection(
     members={
         "priorAuthNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "referralNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -7000,425 +4219,213 @@ ELIGIBILITY_CHECK_REQUEST_ENCOUNTER_DATES = Schema.collection(
 ELIGIBILITY_CHECK_PLACE_OF_SERVICE_CODE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.common#EligibilityCheckPlaceOfServiceCode"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "PHARMACY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="01"),
-
-            ],
         },
 
         "TELEHEALTH_PROVIDED_OTHER_THAN_PATIENT_HOME": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="02"),
-
-            ],
         },
 
         "SCHOOL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="03"),
-
-            ],
         },
 
         "HOMELESS_SHELTER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="04"),
-
-            ],
         },
 
         "INDIAN_HEALTH_SERVICE_FREE_STANDING_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="05"),
-
-            ],
         },
 
         "INDIAN_HEALTH_SERVICE_PROVIDER_BASED_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="06"),
-
-            ],
         },
 
         "TRIBAL_638_FREE_STANDING_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="07"),
-
-            ],
         },
 
         "TRIBAL_638_PROVIDER_BASED_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="08"),
-
-            ],
         },
 
         "PRISON_CORRECTIONAL_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="09"),
-
-            ],
         },
 
         "TELEHEALTH_PROVIDED_IN_PATIENT_HOME": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="10"),
-
-            ],
         },
 
         "OFFICE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="11"),
-
-            ],
         },
 
         "HOME": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="12"),
-
-            ],
         },
 
         "ASSISTED_LIVING_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="13"),
-
-            ],
         },
 
         "GROUP_HOME": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="14"),
-
-            ],
         },
 
         "MOBILE_UNIT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="15"),
-
-            ],
         },
 
         "TEMPORARY_LODGING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="16"),
-
-            ],
         },
 
         "WALK_IN_RETAIL_HEALTH_CLINIC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="17"),
-
-            ],
         },
 
         "PLACE_OF_EMPLOYMENT_WORKSITE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="18"),
-
-            ],
         },
 
         "OFF_CAMPUS_OUTPATIENT_HOSPITAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="19"),
-
-            ],
         },
 
         "URGENT_CARE_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="20"),
-
-            ],
         },
 
         "INPATIENT_HOSPITAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="21"),
-
-            ],
         },
 
         "OUTPATIENT_HOSPITAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="22"),
-
-            ],
         },
 
         "EMERGENCY_ROOM_HOSPITAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="23"),
-
-            ],
         },
 
         "AMBULATORY_SURGICAL_CENTER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="24"),
-
-            ],
         },
 
         "BIRTHING_CENTER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="25"),
-
-            ],
         },
 
         "MILITARY_TREATMENT_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="26"),
-
-            ],
         },
 
         "OUTREACH_SITE_STREET": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="27"),
-
-            ],
         },
 
         "SKILLED_NURSING_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="31"),
-
-            ],
         },
 
         "NURSING_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="32"),
-
-            ],
         },
 
         "CUSTODIAL_CARE_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="33"),
-
-            ],
         },
 
         "HOSPICE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="34"),
-
-            ],
         },
 
         "AMBULANCE_LAND": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="41"),
-
-            ],
         },
 
         "AMBULANCE_AIR_OR_WATER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="42"),
-
-            ],
         },
 
         "INDEPENDENT_CLINIC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="49"),
-
-            ],
         },
 
         "FEDERALLY_QUALIFIED_HEALTH_CENTER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="50"),
-
-            ],
         },
 
         "INPATIENT_PSYCHIATRIC_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="51"),
-
-            ],
         },
 
         "PSYCHIATRIC_FACILITY_PARTIAL_HOSPITALIZATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="52"),
-
-            ],
         },
 
         "COMMUNITY_MENTAL_HEALTH_CENTER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="53"),
-
-            ],
         },
 
         "INTERMEDIATE_CARE_FACILITY_INDIVIDUALS_WITH_INTELLECTUAL_DISABILITIES": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="54"),
-
-            ],
         },
 
         "RESIDENTIAL_SUBSTANCE_ABUSE_TREATMENT_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="55"),
-
-            ],
         },
 
         "PSYCHIATRIC_RESIDENTIAL_TREATMENT_CENTER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="56"),
-
-            ],
         },
 
         "NON_RESIDENTIAL_SUBSTANCE_ABUSE_TREATMENT_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="57"),
-
-            ],
         },
 
         "NON_RESIDENTIAL_OPIOID_TREATMENT_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="58"),
-
-            ],
         },
 
         "MASS_IMMUNIZATION_CENTER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="60"),
-
-            ],
         },
 
         "COMPREHENSIVE_INPATIENT_REHABILITATION_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="61"),
-
-            ],
         },
 
         "COMPREHENSIVE_OUTPATIENT_REHABILITATION_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="62"),
-
-            ],
         },
 
         "END_STAGE_RENAL_DISEASE_TREATMENT_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="65"),
-
-            ],
         },
 
         "PACE_CENTER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="66"),
-
-            ],
         },
 
         "STATE_OR_LOCAL_PUBLIC_HEALTH_CLINIC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="71"),
-
-            ],
         },
 
         "RURAL_HEALTH_CLINIC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="72"),
-
-            ],
         },
 
         "INDEPENDENT_LABORATORY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="81"),
-
-            ],
         },
 
         "OTHER_PLACE_OF_SERVICE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="99"),
-
-            ],
         },
 
     }
@@ -7445,50 +4452,26 @@ ELIGIBILITY_CHECK_REQUEST_SERVICE_CODE_SYSTEM = Schema.collection(
     members={
         "STC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="STC"),
-
-            ],
         },
 
         "CDT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CDT"),
-
-            ],
         },
 
         "CPT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CPT"),
-
-            ],
         },
 
         "NDC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NDC"),
-
-            ],
         },
 
         "HCPCS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HCPCS"),
-
-            ],
         },
 
         "ICD_10_PCS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ICD-10-PCS"),
-
-            ],
         },
 
     }
@@ -7502,10 +4485,6 @@ ELIGIBILITY_CHECK_REQUEST_SERVICE = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 48,
-                    })),
 
             ],
         },
@@ -7561,23 +4540,12 @@ ELIGIBILITY_CHECK_REQUEST_STATE_LICENSE = Schema.collection(
     members={
         "state": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
         "number": {
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
 
             ],
         },
@@ -7595,123 +4563,46 @@ ELIGIBILITY_CHECK_REQUEST_PROVIDER_ADDITIONAL_INFORMATION = Schema.collection(
 
         "medicareProviderNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "medicaidProviderNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "facilityIdNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "contractNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "planNetworkId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "facilityNetworkId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "personalIdentificationNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "electronicDevicePin": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "submitterId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "userId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "priorIdentifierNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -7720,23 +4611,12 @@ ELIGIBILITY_CHECK_REQUEST_PROVIDER_ADDITIONAL_INFORMATION = Schema.collection(
 ELIGIBILITY_CHECK_EIN = Schema(
     id=ShapeID("com.stedi.eligibility.v4.common#EligibilityCheckEin"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{9}$"),
-
-    ],
 
 )
 
 ELIGIBILITY_CHECK_REQUEST_ORGANIZATION_NAME = Schema(
     id=ShapeID("com.stedi.eligibility.v4.request#EligibilityCheckRequestOrganizationName"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 60,
-            })),
-
-    ],
 
 )
 
@@ -7746,46 +4626,18 @@ ELIGIBILITY_CHECK_REQUEST_PROVIDER_PERSON_NAME = Schema.collection(
     members={
         "firstName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 35,
-                    })),
-
-            ],
         },
 
         "lastName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 60,
-                    })),
-
-            ],
         },
 
         "middleName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 25,
-                    })),
-
-            ],
         },
 
         "suffix": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 10,
-                    })),
-
-            ],
         },
 
     }
@@ -7809,20 +4661,12 @@ ELIGIBILITY_CHECK_REQUEST_PROVIDER_NAME = Schema.collection(
 ELIGIBILITY_CHECK_NPI = Schema(
     id=ShapeID("com.stedi.eligibility.v4.common#EligibilityCheckNpi"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{10}$"),
-
-    ],
 
 )
 
 ELIGIBILITY_CHECK_TAX_ID = Schema(
     id=ShapeID("com.stedi.eligibility.v4.common#EligibilityCheckTaxId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{9}$"),
-
-    ],
 
 )
 
@@ -7832,58 +4676,30 @@ ELIGIBILITY_CHECK_REQUEST_PROVIDER_TYPE = Schema.collection(
     members={
         "PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROVIDER"),
-
-            ],
         },
 
         "THIRD_PARTY_ADMINISTRATOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="THIRD_PARTY_ADMINISTRATOR"),
-
-            ],
         },
 
         "EMPLOYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYER"),
-
-            ],
         },
 
         "HOSPITAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOSPITAL"),
-
-            ],
         },
 
         "FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FACILITY"),
-
-            ],
         },
 
         "GATEWAY_PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="GATEWAY_PROVIDER"),
-
-            ],
         },
 
         "PLAN_SPONSOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PLAN_SPONSOR"),
-
-            ],
         },
 
     }
@@ -7919,24 +4735,10 @@ ELIGIBILITY_CHECK_REQUEST_PROVIDER = Schema.collection(
 
         "serviceProviderNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "pharmacyProcessorNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "address": {
@@ -7964,156 +4766,58 @@ ELIGIBILITY_CHECK_REQUEST_SUBSCRIBER_ADDITIONAL_INFORMATION = Schema.collection(
 
         "groupNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "identityCardNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "medicaidRecipientId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "caseNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "planNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "groupOrPolicyNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "contractNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "patientAccountNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "mbi": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "identificationCardSerialNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "insurancePolicyNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "planNetworkId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "agencyClaimNumber": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
         "medicalRecordId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 50,
-                    })),
-
-            ],
         },
 
     }
@@ -8125,79 +4829,30 @@ ELIGIBILITY_CHECK_REQUEST_SUBSCRIBER_ADDRESS = Schema.collection(
     members={
         "addressLine1": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 55,
-                    })),
-
-            ],
         },
 
         "addressLine2": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 55,
-                    })),
-
-            ],
         },
 
         "city": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 30,
-                    })),
-
-            ],
         },
 
         "state": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
         "postalCode": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 5,
-                        "max": 9,
-                    })),
-
-            ],
         },
 
         "country": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 2,
-                    })),
-
-            ],
         },
 
         "countrySubdivision": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 3,
-                    })),
-
-            ],
         },
 
     }
@@ -8209,46 +4864,18 @@ ELIGIBILITY_CHECK_REQUEST_SUBSCRIBER_PERSON_NAME = Schema.collection(
     members={
         "firstName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 35,
-                    })),
-
-            ],
         },
 
         "lastName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 60,
-                    })),
-
-            ],
         },
 
         "middleName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 25,
-                    })),
-
-            ],
         },
 
         "suffix": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 10,
-                    })),
-
-            ],
         },
 
     }
@@ -8279,13 +4906,6 @@ ELIGIBILITY_CHECK_REQUEST_SUBSCRIBER = Schema.collection(
 
         "memberId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 2,
-                        "max": 80,
-                    })),
-
-            ],
         },
 
         "dateOfBirth": {
@@ -8298,13 +4918,6 @@ ELIGIBILITY_CHECK_REQUEST_SUBSCRIBER = Schema.collection(
 
         "birthSequenceNumber": {
             "target": LONG,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 999999999,
-                    })),
-
-            ],
         },
 
         "additionalInformation": {
@@ -8325,32 +4938,17 @@ ELIGIBILITY_CHECK_REQUEST_SUBSCRIBER = Schema.collection(
 CREATE_ELIGIBILITY_CHECK_INPUT = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4#CreateEligibilityCheckInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "payerId": {
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 80,
-                    })),
 
             ],
         },
 
         "payerName": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 120,
-                    })),
-
-            ],
         },
 
         "provider": {
@@ -8379,12 +4977,6 @@ CREATE_ELIGIBILITY_CHECK_INPUT = Schema.collection(
 
         "externalPatientId": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "max": 36,
-                    })),
-
-            ],
         },
 
         "eligibilitySearchId": {
@@ -8609,33 +5201,17 @@ ELIGIBILITY_CHECK_PATIENT_ATTRIBUTE_DATE_RANGES = Schema.collection(
 ELIGIBILITY_CHECK_RESPONSE_PATIENT_GENDER = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckResponsePatientGender"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "FEMALE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FEMALE"),
-
-            ],
         },
 
         "MALE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MALE"),
-
-            ],
         },
 
         "REPORTED_UNKNOWN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNKNOWN"),
-
-            ],
         },
 
     }
@@ -8647,18 +5223,10 @@ ELIGIBILITY_CHECK_MAINTENANCE_INDICATOR = Schema.collection(
     members={
         "NONE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NONE"),
-
-            ],
         },
 
         "PAYER_INDICATED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYER_INDICATED"),
-
-            ],
         },
 
     }
@@ -8716,153 +5284,77 @@ ELIGIBILITY_CHECK_QUALIFIED_PERSON_NAME = Schema.collection(
 ELIGIBILITY_CHECK_ENTITY_PROVIDER_CODE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckEntityProviderCode"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "ADMITTING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ADMITTING"),
-
-            ],
         },
 
         "ATTENDING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ATTENDING"),
-
-            ],
         },
 
         "BILLING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="BILLING"),
-
-            ],
         },
 
         "CONSULTING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CONSULTING"),
-
-            ],
         },
 
         "COVERING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="COVERING"),
-
-            ],
         },
 
         "HOSPITAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOSPITAL"),
-
-            ],
         },
 
         "HOME_HEALTH_CARE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOME_HEALTH_CARE"),
-
-            ],
         },
 
         "LABORATORY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LABORATORY"),
-
-            ],
         },
 
         "OTHER_PHYSICIAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_PHYSICIAN"),
-
-            ],
         },
 
         "PHARMACIST": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHARMACIST"),
-
-            ],
         },
 
         "PHARMACY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PHARMACY"),
-
-            ],
         },
 
         "PRIMARY_CARE_PHYSICIAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRIMARY_CARE_PHYSICIAN"),
-
-            ],
         },
 
         "PERFORMING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PERFORMING"),
-
-            ],
         },
 
         "RURAL_HEALTH_CLINIC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="RURAL_HEALTH_CLINIC"),
-
-            ],
         },
 
         "REFERRING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REFERRING"),
-
-            ],
         },
 
         "SUBMITTING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUBMITTING"),
-
-            ],
         },
 
         "SKILLED_NURSING_FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SKILLED_NURSING_FACILITY"),
-
-            ],
         },
 
         "SUPERVISING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUPERVISING"),
-
-            ],
         },
 
     }
@@ -8886,73 +5378,37 @@ ELIGIBILITY_CHECK_ENTITY_PROVIDER = Schema.collection(
 ELIGIBILITY_CHECK_DEPENDENT_RELATIONSHIP = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckDependentRelationship"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "SPOUSE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SPOUSE"),
-
-            ],
         },
 
         "CHILD": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHILD"),
-
-            ],
         },
 
         "EMPLOYEE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYEE"),
-
-            ],
         },
 
         "REPORTED_UNKNOWN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNKNOWN"),
-
-            ],
         },
 
         "ORGAN_DONOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ORGAN_DONOR"),
-
-            ],
         },
 
         "CADAVER_DONOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CADAVER_DONOR"),
-
-            ],
         },
 
         "LIFE_PARTNER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFE_PARTNER"),
-
-            ],
         },
 
         "OTHER_RELATIONSHIP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_RELATIONSHIP"),
-
-            ],
         },
 
     }
@@ -9012,65 +5468,33 @@ ELIGIBILITY_CHECK_DEPENDENT = Schema.collection(
 ELIGIBILITY_CHECK_RESPONSE_ERROR_LOCATION = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckResponseErrorLocation"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "ENVELOPE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ENVELOPE"),
-
-            ],
         },
 
         "PAYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYER"),
-
-            ],
         },
 
         "PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROVIDER"),
-
-            ],
         },
 
         "SUBSCRIBER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUBSCRIBER"),
-
-            ],
         },
 
         "SUBSCRIBER_BENEFITS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUBSCRIBER_BENEFITS"),
-
-            ],
         },
 
         "DEPENDENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DEPENDENT"),
-
-            ],
         },
 
         "DEPENDENT_BENEFITS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DEPENDENT_BENEFITS"),
-
-            ],
         },
 
     }
@@ -9133,25 +5557,13 @@ ELIGIBILITY_CHECK_RESPONSE_ERROR_LIST = Schema.collection(
 ELIGIBILITY_CHECK_TRACE_TYPE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckTraceType"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "CURRENT_TRANSACTION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CURRENT_TRANSACTION"),
-
-            ],
         },
 
         "REFERENCED_TRANSACTION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REFERENCED_TRANSACTION"),
-
-            ],
         },
 
     }
@@ -9331,49 +5743,25 @@ ELIGIBILITY_CHECK_PERSON_OR_ORGANIZATION_NAME = Schema.collection(
 ELIGIBILITY_CHECK_PAYER_ENTITY_IDENTIFIER_CODE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckPayerEntityIdentifierCode"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "THIRD_PARTY_ADMINISTRATOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="THIRD_PARTY_ADMINISTRATOR"),
-
-            ],
         },
 
         "EMPLOYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYER"),
-
-            ],
         },
 
         "GATEWAY_PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="GATEWAY_PROVIDER"),
-
-            ],
         },
 
         "PLAN_SPONSOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PLAN_SPONSOR"),
-
-            ],
         },
 
         "PAYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYER"),
-
-            ],
         },
 
     }
@@ -9488,81 +5876,41 @@ ELIGIBILITY_CHECK_ELIGIBILITY_AND_BENEFIT_ADDITIONAL_INFORMATION = Schema.collec
 ELIGIBILITY_CHECK_COVERAGE_LEVEL = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckCoverageLevel"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "CHILDREN_ONLY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHILDREN_ONLY"),
-
-            ],
         },
 
         "DEPENDENTS_ONLY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DEPENDENTS_ONLY"),
-
-            ],
         },
 
         "EMPLOYEE_AND_CHILDREN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYEE_AND_CHILDREN"),
-
-            ],
         },
 
         "EMPLOYEE_ONLY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYEE_ONLY"),
-
-            ],
         },
 
         "EMPLOYEE_AND_SPOUSE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYEE_AND_SPOUSE"),
-
-            ],
         },
 
         "FAMILY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FAMILY"),
-
-            ],
         },
 
         "INDIVIDUAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INDIVIDUAL"),
-
-            ],
         },
 
         "SPOUSE_AND_CHILDREN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SPOUSE_AND_CHILDREN"),
-
-            ],
         },
 
         "SPOUSE_ONLY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SPOUSE_ONLY"),
-
-            ],
         },
 
     }
@@ -9667,10 +6015,6 @@ ELIGIBILITY_CHECK_DIAGNOSIS_CODE_SYSTEM = Schema.collection(
     members={
         "ICD_10_CM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ICD-10-CM"),
-
-            ],
         },
 
     }
@@ -9702,385 +6046,193 @@ ELIGIBILITY_CHECK_DIAGNOSIS = Schema.collection(
 ELIGIBILITY_CHECK_INSURANCE_TYPE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckInsuranceType"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "DISABILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DISABILITY"),
-
-            ],
         },
 
         "MEDICARE_POINT_OF_SERVICE_POS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_POINT_OF_SERVICE_POS"),
-
-            ],
         },
 
         "MULTIPLE_OPTIONS_HEALTH_PLAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MULTIPLE_OPTIONS_HEALTH_PLAN"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_WORKING_AGED_BENEFICIARY_OR_SPOUSE_WITH_EMPLOYER_GROUP_HEALTH_PLAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_WORKING_AGED_BENEFICIARY_OR_SPOUSE_WITH_EMPLOYER_GROUP_HEALTH_PLAN"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_ENDSTAGE_RENAL_DISEASE_BENEFICIARY_IN_THE_MANDATED_COORDINATION_PERIOD_WITH_AN_EMPLOYERS_GROUP_HEALTH_PLAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_ENDSTAGE_RENAL_DISEASE_BENEFICIARY_IN_THE_MANDATED_COORDINATION_PERIOD_WITH_AN_EMPLOYERS_GROUP_HEALTH_PLAN"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_NOFAULT_INSURANCE_INCLUDING_AUTO_IS_PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_NOFAULT_INSURANCE_INCLUDING_AUTO_IS_PRIMARY"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_WORKERS_COMPENSATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_WORKERS_COMPENSATION"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_PUBLIC_HEALTH_SERVICE_PHS_OR_OTHER_FEDERAL_AGENCY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_PUBLIC_HEALTH_SERVICE_PHS_OR_OTHER_FEDERAL_AGENCY"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_BLACK_LUNG": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_BLACK_LUNG"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_VETERANS_ADMINISTRATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_VETERANS_ADMINISTRATION"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_DISABLED_BENEFICIARY_UNDER_AGE_65_WITH_LARGE_GROUP_HEALTH_PLAN_LGHP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_DISABLED_BENEFICIARY_UNDER_AGE_65_WITH_LARGE_GROUP_HEALTH_PLAN_LGHP"),
-
-            ],
         },
 
         "MEDICARE_SECONDARY_OTHER_LIABILITY_INSURANCE_IS_PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_SECONDARY_OTHER_LIABILITY_INSURANCE_IS_PRIMARY"),
-
-            ],
         },
 
         "AUTO_INSURANCE_POLICY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AUTO_INSURANCE_POLICY"),
-
-            ],
         },
 
         "COMMERCIAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="COMMERCIAL"),
-
-            ],
         },
 
         "CONSOLIDATED_OMNIBUS_BUDGET_RECONCILIATION_ACT_COBRA": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CONSOLIDATED_OMNIBUS_BUDGET_RECONCILIATION_ACT_COBRA"),
-
-            ],
         },
 
         "MEDICARE_CONDITIONALLY_PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_CONDITIONALLY_PRIMARY"),
-
-            ],
         },
 
         "DISABILITY_BENEFITS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DISABILITY_BENEFITS"),
-
-            ],
         },
 
         "EXCLUSIVE_PROVIDER_ORGANIZATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EXCLUSIVE_PROVIDER_ORGANIZATION"),
-
-            ],
         },
 
         "FAMILY_OR_FRIENDS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FAMILY_OR_FRIENDS"),
-
-            ],
         },
 
         "GROUP_POLICY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="GROUP_POLICY"),
-
-            ],
         },
 
         "HEALTH_MAINTENANCE_ORGANIZATION_HMO": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HEALTH_MAINTENANCE_ORGANIZATION_HMO"),
-
-            ],
         },
 
         "HEALTH_MAINTENANCE_ORGANIZATION_HMO_MEDICARE_RISK": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HEALTH_MAINTENANCE_ORGANIZATION_HMO_MEDICARE_RISK"),
-
-            ],
         },
 
         "SPECIAL_LOW_INCOME_MEDICARE_BENEFICIARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SPECIAL_LOW_INCOME_MEDICARE_BENEFICIARY"),
-
-            ],
         },
 
         "INDEMNITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INDEMNITY"),
-
-            ],
         },
 
         "INDIVIDUAL_POLICY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INDIVIDUAL_POLICY"),
-
-            ],
         },
 
         "LONG_TERM_CARE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LONG_TERM_CARE"),
-
-            ],
         },
 
         "LONG_TERM_POLICY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LONG_TERM_POLICY"),
-
-            ],
         },
 
         "LIFE_INSURANCE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFE_INSURANCE"),
-
-            ],
         },
 
         "LITIGATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LITIGATION"),
-
-            ],
         },
 
         "MEDICARE_PART_A": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_PART_A"),
-
-            ],
         },
 
         "MEDICARE_PART_B": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_PART_B"),
-
-            ],
         },
 
         "MEDICAID": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICAID"),
-
-            ],
         },
 
         "MEDIGAP_PART_A": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDIGAP_PART_A"),
-
-            ],
         },
 
         "MEDIGAP_PART_B": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDIGAP_PART_B"),
-
-            ],
         },
 
         "MEDICARE_PRIMARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MEDICARE_PRIMARY"),
-
-            ],
         },
 
         "OTHER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER"),
-
-            ],
         },
 
         "PROPERTY_INSURANCE_PERSONAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROPERTY_INSURANCE_PERSONAL"),
-
-            ],
         },
 
         "PERSONAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PERSONAL"),
-
-            ],
         },
 
         "PERSONAL_PAYMENT_CASH_NO_INSURANCE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PERSONAL_PAYMENT_CASH_NO_INSURANCE"),
-
-            ],
         },
 
         "PREFERRED_PROVIDER_ORGANIZATION_PPO": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PREFERRED_PROVIDER_ORGANIZATION_PPO"),
-
-            ],
         },
 
         "POINT_OF_SERVICE_POS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="POINT_OF_SERVICE_POS"),
-
-            ],
         },
 
         "QUALIFIED_MEDICARE_BENEFICIARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="QUALIFIED_MEDICARE_BENEFICIARY"),
-
-            ],
         },
 
         "PROPERTY_INSURANCE_REAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROPERTY_INSURANCE_REAL"),
-
-            ],
         },
 
         "SUPPLEMENTAL_POLICY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUPPLEMENTAL_POLICY"),
-
-            ],
         },
 
         "TAX_EQUITY_FISCAL_RESPONSIBILITY_ACT_TEFRA": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TAX_EQUITY_FISCAL_RESPONSIBILITY_ACT_TEFRA"),
-
-            ],
         },
 
         "WORKERS_COMPENSATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WORKERS_COMPENSATION"),
-
-            ],
         },
 
         "WRAP_UP_POLICY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WRAP_UP_POLICY"),
-
-            ],
         },
 
     }
@@ -10100,33 +6252,17 @@ ELIGIBILITY_CHECK_MESSAGES = Schema.collection(
 ELIGIBILITY_CHECK_NETWORK_INDICATOR = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckNetworkIndicator"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "IN_NETWORK": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="IN_NETWORK"),
-
-            ],
         },
 
         "OUT_OF_NETWORK": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OUT_OF_NETWORK"),
-
-            ],
         },
 
         "IN_AND_OUT_OF_NETWORK": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="IN_AND_OUT_OF_NETWORK"),
-
-            ],
         },
 
     }
@@ -10180,25 +6316,13 @@ ELIGIBILITY_CHECK_PLACES_OF_SERVICE = Schema.collection(
 ELIGIBILITY_CHECK_PRIOR_AUTH_INDICATOR = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckPriorAuthIndicator"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "REQUIRED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REQUIRED"),
-
-            ],
         },
 
         "NOT_REQUIRED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NOT_REQUIRED"),
-
-            ],
         },
 
     }
@@ -10207,65 +6331,33 @@ ELIGIBILITY_CHECK_PRIOR_AUTH_INDICATOR = Schema.collection(
 ELIGIBILITY_CHECK_ENTITY_RELATIONSHIP = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckEntityRelationship"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "PARENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PARENT"),
-
-            ],
         },
 
         "CHILD": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CHILD"),
-
-            ],
         },
 
         "DOMESTIC_PARTNER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DOMESTIC_PARTNER"),
-
-            ],
         },
 
         "SPOUSE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SPOUSE"),
-
-            ],
         },
 
         "EMPLOYEE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYEE"),
-
-            ],
         },
 
         "OTHER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER"),
-
-            ],
         },
 
         "UNKNOWN_RELATIONSHIP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNKNOWN_RELATIONSHIP"),
-
-            ],
         },
 
     }
@@ -10274,209 +6366,105 @@ ELIGIBILITY_CHECK_ENTITY_RELATIONSHIP = Schema.collection(
 ELIGIBILITY_CHECK_RELATED_ENTITY_IDENTIFIER_CODE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckRelatedEntityIdentifierCode"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "CONTRACTED_SERVICE_PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CONTRACTED_SERVICE_PROVIDER"),
-
-            ],
         },
 
         "PREFERRED_PROVIDER_ORGANIZATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PREFERRED_PROVIDER_ORGANIZATION"),
-
-            ],
         },
 
         "PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROVIDER"),
-
-            ],
         },
 
         "THIRD_PARTY_ADMINISTRATOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="THIRD_PARTY_ADMINISTRATOR"),
-
-            ],
         },
 
         "EMPLOYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYER"),
-
-            ],
         },
 
         "OTHER_PHYSICIAN": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OTHER_PHYSICIAN"),
-
-            ],
         },
 
         "FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FACILITY"),
-
-            ],
         },
 
         "GATEWAY_PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="GATEWAY_PROVIDER"),
-
-            ],
         },
 
         "GROUP": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="GROUP"),
-
-            ],
         },
 
         "INDEPENDENT_PHYSICIANS_ASSOCIATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INDEPENDENT_PHYSICIANS_ASSOCIATION"),
-
-            ],
         },
 
         "INSURED_OR_SUBSCRIBER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INSURED_OR_SUBSCRIBER"),
-
-            ],
         },
 
         "LEGAL_REPRESENTATIVE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LEGAL_REPRESENTATIVE"),
-
-            ],
         },
 
         "ORIGIN_CARRIER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ORIGIN_CARRIER"),
-
-            ],
         },
 
         "PRIMARY_CARE_PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRIMARY_CARE_PROVIDER"),
-
-            ],
         },
 
         "PRIOR_INSURANCE_CARRIER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRIOR_INSURANCE_CARRIER"),
-
-            ],
         },
 
         "PLAN_SPONSOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PLAN_SPONSOR"),
-
-            ],
         },
 
         "PAYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYER"),
-
-            ],
         },
 
         "PRIMARY_PAYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRIMARY_PAYER"),
-
-            ],
         },
 
         "SECONDARY_PAYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SECONDARY_PAYER"),
-
-            ],
         },
 
         "TERTIARY_PAYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TERTIARY_PAYER"),
-
-            ],
         },
 
         "PARTY_PERFORMING_VERIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PARTY_PERFORMING_VERIFICATION"),
-
-            ],
         },
 
         "VENDOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VENDOR"),
-
-            ],
         },
 
         "ORGANIZATION_COMPLETING_CONFIGURATION_CHANGE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ORGANIZATION_COMPLETING_CONFIGURATION_CHANGE"),
-
-            ],
         },
 
         "UTILIZATION_MANAGEMENT_ORGANIZATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UTILIZATION_MANAGEMENT_ORGANIZATION"),
-
-            ],
         },
 
         "MANAGED_CARE_ORGANIZATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MANAGED_CARE_ORGANIZATION"),
-
-            ],
         },
 
     }
@@ -10617,57 +6605,29 @@ ELIGIBILITY_CHECK_SERVICE_CODE_RANGE = Schema.collection(
 ELIGIBILITY_CHECK_RESPONSE_SERVICE_CODE_SYSTEM = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckResponseServiceCodeSystem"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "STC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="STC"),
-
-            ],
         },
 
         "CDT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CDT"),
-
-            ],
         },
 
         "CPT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CPT"),
-
-            ],
         },
 
         "NDC": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NDC"),
-
-            ],
         },
 
         "HCPCS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HCPCS"),
-
-            ],
         },
 
         "ICD_10_PCS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ICD-10-PCS"),
-
-            ],
         },
 
     }
@@ -10699,73 +6659,37 @@ ELIGIBILITY_CHECK_SERVICE_OR_PROCEDURE = Schema.collection(
 ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_PATTERN = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckServiceDeliveryLimitPattern"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "FIRST_SHIFT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FIRST_SHIFT"),
-
-            ],
         },
 
         "SECOND_SHIFT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SECOND_SHIFT"),
-
-            ],
         },
 
         "THIRD_SHIFT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="THIRD_SHIFT"),
-
-            ],
         },
 
         "AM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AM"),
-
-            ],
         },
 
         "PM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PM"),
-
-            ],
         },
 
         "AS_DIRECTED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AS_DIRECTED"),
-
-            ],
         },
 
         "ANY_SHIFT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ANY_SHIFT"),
-
-            ],
         },
 
         "NONE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NONE"),
-
-            ],
         },
 
     }
@@ -10774,321 +6698,161 @@ ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_PATTERN = Schema.collection(
 ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_SCHEDULE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckServiceDeliveryLimitSchedule"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "FIRST_WEEK_OF_THE_MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FIRST_WEEK_OF_THE_MONTH"),
-
-            ],
         },
 
         "SECOND_WEEK_OF_THE_MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SECOND_WEEK_OF_THE_MONTH"),
-
-            ],
         },
 
         "THIRD_WEEK_OF_THE_MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="THIRD_WEEK_OF_THE_MONTH"),
-
-            ],
         },
 
         "FOURTH_WEEK_OF_THE_MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FOURTH_WEEK_OF_THE_MONTH"),
-
-            ],
         },
 
         "FIFTH_WEEK_OF_THE_MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FIFTH_WEEK_OF_THE_MONTH"),
-
-            ],
         },
 
         "FIRST_AND_THIRD_WEEKS_OF_THE_MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FIRST_AND_THIRD_WEEKS_OF_THE_MONTH"),
-
-            ],
         },
 
         "SECOND_AND_FOURTH_WEEKS_OF_THE_MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SECOND_AND_FOURTH_WEEKS_OF_THE_MONTH"),
-
-            ],
         },
 
         "FIRST_WORKING_DAY_OF_PERIOD": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FIRST_WORKING_DAY_OF_PERIOD"),
-
-            ],
         },
 
         "LAST_WORKING_DAY_OF_PERIOD": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LAST_WORKING_DAY_OF_PERIOD"),
-
-            ],
         },
 
         "MONDAY_THROUGH_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONDAY_THROUGH_FRIDAY"),
-
-            ],
         },
 
         "MONDAY_THROUGH_SATURDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONDAY_THROUGH_SATURDAY"),
-
-            ],
         },
 
         "MONDAY_THROUGH_SUNDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONDAY_THROUGH_SUNDAY"),
-
-            ],
         },
 
         "MONDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONDAY"),
-
-            ],
         },
 
         "TUESDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TUESDAY"),
-
-            ],
         },
 
         "WEDNESDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WEDNESDAY"),
-
-            ],
         },
 
         "THURSDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="THURSDAY"),
-
-            ],
         },
 
         "FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FRIDAY"),
-
-            ],
         },
 
         "SATURDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SATURDAY"),
-
-            ],
         },
 
         "SUNDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SUNDAY"),
-
-            ],
         },
 
         "MONDAY_THROUGH_THURSDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONDAY_THROUGH_THURSDAY"),
-
-            ],
         },
 
         "IMMEDIATELY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="IMMEDIATELY"),
-
-            ],
         },
 
         "AS_DIRECTED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="AS_DIRECTED"),
-
-            ],
         },
 
         "DAILY_MONDAY_THROUGH_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DAILY_MONDAY_THROUGH_FRIDAY"),
-
-            ],
         },
 
         "HALF_MONDAY_AND_HALF_THURSDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HALF_MONDAY_AND_HALF_THURSDAY"),
-
-            ],
         },
 
         "HALF_TUESDAY_AND_HALF_THURSDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HALF_TUESDAY_AND_HALF_THURSDAY"),
-
-            ],
         },
 
         "HALF_WEDNESDAY_AND_HALF_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HALF_WEDNESDAY_AND_HALF_FRIDAY"),
-
-            ],
         },
 
         "ONCE_ANYTIME_MONDAY_THROUGH_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ONCE_ANYTIME_MONDAY_THROUGH_FRIDAY"),
-
-            ],
         },
 
         "TUESDAY_THROUGH_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TUESDAY_THROUGH_FRIDAY"),
-
-            ],
         },
 
         "MONDAY_TUESDAY_AND_THURSDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONDAY_TUESDAY_AND_THURSDAY"),
-
-            ],
         },
 
         "MONDAY_TUESDAY_AND_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONDAY_TUESDAY_AND_FRIDAY"),
-
-            ],
         },
 
         "WEDNESDAY_AND_THURSDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WEDNESDAY_AND_THURSDAY"),
-
-            ],
         },
 
         "MONDAY_WEDNESDAY_AND_THURSDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONDAY_WEDNESDAY_AND_THURSDAY"),
-
-            ],
         },
 
         "TUESDAY_THURSDAY_AND_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TUESDAY_THURSDAY_AND_FRIDAY"),
-
-            ],
         },
 
         "HALF_TUESDAY_AND_HALF_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HALF_TUESDAY_AND_HALF_FRIDAY"),
-
-            ],
         },
 
         "HALF_MONDAY_AND_HALF_WEDNESDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HALF_MONDAY_AND_HALF_WEDNESDAY"),
-
-            ],
         },
 
         "THIRD_MONDAY_THIRD_WEDNESDAY_AND_THIRD_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="THIRD_MONDAY_THIRD_WEDNESDAY_AND_THIRD_FRIDAY"),
-
-            ],
         },
 
         "WHENEVER_NECESSARY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WHENEVER_NECESSARY"),
-
-            ],
         },
 
         "HALF_BY_WEDNESDAY_BALANCE_BY_FRIDAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HALF_BY_WEDNESDAY_BALANCE_BY_FRIDAY"),
-
-            ],
         },
 
         "NONE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NONE"),
-
-            ],
         },
 
     }
@@ -11112,49 +6876,25 @@ ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_DELIVERY = Schema.collection(
 ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_FREQUENCY_QUALIFIER = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckServiceDeliveryLimitFrequencyQualifier"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "DAYS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DAYS"),
-
-            ],
         },
 
         "MONTHS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONTHS"),
-
-            ],
         },
 
         "VISIT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VISIT"),
-
-            ],
         },
 
         "WEEK": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WEEK"),
-
-            ],
         },
 
         "YEARS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="YEARS"),
-
-            ],
         },
 
     }
@@ -11178,145 +6918,73 @@ ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_FREQUENCY = Schema.collection(
 ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_PERIOD_QUALIFIER = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckServiceDeliveryLimitPeriodQualifier"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "HOUR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOUR"),
-
-            ],
         },
 
         "DAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DAY"),
-
-            ],
         },
 
         "YEARS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="YEARS"),
-
-            ],
         },
 
         "SERVICE_YEAR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SERVICE_YEAR"),
-
-            ],
         },
 
         "CALENDAR_YEAR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CALENDAR_YEAR"),
-
-            ],
         },
 
         "YEAR_TO_DATE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="YEAR_TO_DATE"),
-
-            ],
         },
 
         "CONTRACT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CONTRACT"),
-
-            ],
         },
 
         "EPISODE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EPISODE"),
-
-            ],
         },
 
         "VISIT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VISIT"),
-
-            ],
         },
 
         "OUTLIER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OUTLIER"),
-
-            ],
         },
 
         "REMAINING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REMAINING"),
-
-            ],
         },
 
         "EXCEEDED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EXCEEDED"),
-
-            ],
         },
 
         "NOT_EXCEEDED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NOT_EXCEEDED"),
-
-            ],
         },
 
         "LIFETIME": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFETIME"),
-
-            ],
         },
 
         "LIFETIME_REMAINING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFETIME_REMAINING"),
-
-            ],
         },
 
         "MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONTH"),
-
-            ],
         },
 
         "WEEK": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WEEK"),
-
-            ],
         },
 
     }
@@ -11340,49 +7008,25 @@ ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_PERIOD = Schema.collection(
 ELIGIBILITY_CHECK_SERVICE_DELIVERY_LIMIT_QUANTITY_QUALIFIER = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckServiceDeliveryLimitQuantityQualifier"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "DAYS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DAYS"),
-
-            ],
         },
 
         "UNITS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNITS"),
-
-            ],
         },
 
         "HOURS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOURS"),
-
-            ],
         },
 
         "MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONTH"),
-
-            ],
         },
 
         "VISITS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VISITS"),
-
-            ],
         },
 
     }
@@ -11791,161 +7435,81 @@ ELIGIBILITY_CHECK_CARD_REPORTED_STOLENS = Schema.collection(
 ELIGIBILITY_CHECK_TIME_PERIOD = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckTimePeriod"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "HOUR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOUR"),
-
-            ],
         },
 
         "DAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DAY"),
-
-            ],
         },
 
         "N24_HOURS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="24_HOURS"),
-
-            ],
         },
 
         "YEARS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="YEARS"),
-
-            ],
         },
 
         "SERVICE_YEAR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SERVICE_YEAR"),
-
-            ],
         },
 
         "CALENDAR_YEAR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CALENDAR_YEAR"),
-
-            ],
         },
 
         "YEAR_TO_DATE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="YEAR_TO_DATE"),
-
-            ],
         },
 
         "CONTRACT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="CONTRACT"),
-
-            ],
         },
 
         "EPISODE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EPISODE"),
-
-            ],
         },
 
         "VISIT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VISIT"),
-
-            ],
         },
 
         "OUTLIER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="OUTLIER"),
-
-            ],
         },
 
         "REMAINING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="REMAINING"),
-
-            ],
         },
 
         "EXCEEDED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EXCEEDED"),
-
-            ],
         },
 
         "NOT_EXCEEDED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NOT_EXCEEDED"),
-
-            ],
         },
 
         "LIFETIME": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFETIME"),
-
-            ],
         },
 
         "LIFETIME_REMAINING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFETIME_REMAINING"),
-
-            ],
         },
 
         "MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONTH"),
-
-            ],
         },
 
         "WEEK": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="WEEK"),
-
-            ],
         },
 
         "ADMISSION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ADMISSION"),
-
-            ],
         },
 
     }
@@ -12124,137 +7688,69 @@ ELIGIBILITY_CHECK_CONTACT_FOLLOWING_ENTITY_FOR_INFORMATIONS = Schema.collection(
 ELIGIBILITY_CHECK_QUANTITY_QUALIFIER = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckQuantityQualifier"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "MINIMUM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MINIMUM"),
-
-            ],
         },
 
         "QUANTITY_USED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="QUANTITY_USED"),
-
-            ],
         },
 
         "COVERED_ACTUAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="COVERED_ACTUAL"),
-
-            ],
         },
 
         "COVERED_ESTIMATED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="COVERED_ESTIMATED"),
-
-            ],
         },
 
         "NUMBER_OF_CO_INSURANCE_DAYS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NUMBER_OF_CO_INSURANCE_DAYS"),
-
-            ],
         },
 
         "DEDUCTIBLE_BLOOD_UNITS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DEDUCTIBLE_BLOOD_UNITS"),
-
-            ],
         },
 
         "DAYS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DAYS"),
-
-            ],
         },
 
         "HOURS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOURS"),
-
-            ],
         },
 
         "LIFE_TIME_RESERVE_ACTUAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFE_TIME_RESERVE_ACTUAL"),
-
-            ],
         },
 
         "LIFE_TIME_RESERVE_ESTIMATED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="LIFE_TIME_RESERVE_ESTIMATED"),
-
-            ],
         },
 
         "MAXIMUM": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MAXIMUM"),
-
-            ],
         },
 
         "MONTH": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MONTH"),
-
-            ],
         },
 
         "NUMBER_OF_SERVICES_OR_PROCEDURES": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="NUMBER_OF_SERVICES_OR_PROCEDURES"),
-
-            ],
         },
 
         "QUANTITY_APPROVED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="QUANTITY_APPROVED"),
-
-            ],
         },
 
         "VISITS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VISITS"),
-
-            ],
         },
 
         "YEARS": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="YEARS"),
-
-            ],
         },
 
     }
@@ -12800,41 +8296,21 @@ ELIGIBILITY_CHECK_HEALTH_CARE_FACILITIES = Schema.collection(
 ELIGIBILITY_CHECK_INVALID_ENTRY_REASON_CODE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckInvalidEntryReasonCode"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "MISSING_AMOUNT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MISSING_AMOUNT"),
-
-            ],
         },
 
         "MISSING_PERCENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="MISSING_PERCENT"),
-
-            ],
         },
 
         "UNEXPECTED_AMOUNT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNEXPECTED_AMOUNT"),
-
-            ],
         },
 
         "UNEXPECTED_PERCENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="UNEXPECTED_PERCENT"),
-
-            ],
         },
 
     }
@@ -14200,66 +9676,34 @@ ELIGIBILITY_CHECK_COVERAGE_STATUS = Schema.collection(
     members={
         "ACTIVE_COVERAGE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ACTIVE_COVERAGE"),
-
-            ],
         },
 
         "ACTIVE_FULL_RISK_CAPITATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ACTIVE_FULL_RISK_CAPITATION"),
-
-            ],
         },
 
         "ACTIVE_SERVICES_CAPITATED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ACTIVE_SERVICES_CAPITATED"),
-
-            ],
         },
 
         "ACTIVE_SERVICES_CAPITATED_TO_PRIMARY_CARE_PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ACTIVE_SERVICES_CAPITATED_TO_PRIMARY_CARE_PROVIDER"),
-
-            ],
         },
 
         "ACTIVE_PENDING_INVESTIGATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ACTIVE_PENDING_INVESTIGATION"),
-
-            ],
         },
 
         "INACTIVE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INACTIVE"),
-
-            ],
         },
 
         "INACTIVE_PENDING_ELIGIBILITY_UPDATE": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INACTIVE_PENDING_ELIGIBILITY_UPDATE"),
-
-            ],
         },
 
         "INACTIVE_PENDING_INVESTIGATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="INACTIVE_PENDING_INVESTIGATION"),
-
-            ],
         },
 
     }
@@ -14661,73 +10105,37 @@ ELIGIBILITY_CHECK_PROVIDER_ADDITIONAL_INFORMATION = Schema.collection(
 ELIGIBILITY_CHECK_PROVIDER_ENTITY_IDENTIFIER_CODE = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4.response#EligibilityCheckProviderEntityIdentifierCode"),
     shape_type=ShapeType.ENUM,
-    traits=[
-        Trait.new(id=ShapeID("com.stedi.smithy.rust#infallibleEnum")),
-
-    ],
     members={
         "PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PROVIDER"),
-
-            ],
         },
 
         "THIRD_PARTY_ADMINISTRATOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="THIRD_PARTY_ADMINISTRATOR"),
-
-            ],
         },
 
         "EMPLOYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="EMPLOYER"),
-
-            ],
         },
 
         "HOSPITAL": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="HOSPITAL"),
-
-            ],
         },
 
         "FACILITY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FACILITY"),
-
-            ],
         },
 
         "GATEWAY_PROVIDER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="GATEWAY_PROVIDER"),
-
-            ],
         },
 
         "PLAN_SPONSOR": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PLAN_SPONSOR"),
-
-            ],
         },
 
         "PAYER": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYER"),
-
-            ],
         },
 
     }
@@ -14951,10 +10359,6 @@ ELIGIBILITY_CHECK_WARNINGS = Schema.collection(
 CREATE_ELIGIBILITY_CHECK_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.eligibility.v4#CreateEligibilityCheckOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "meta": {
             "target": ELIGIBILITY_CHECK_META,
@@ -15205,9 +10609,6 @@ ELIGIBILITY_CHECK_THROTTLED_EXCEPTION = Schema.collection(
     traits=[
         Trait.new(id=ShapeID("smithy.api#error"), value="client"),
         Trait.new(id=ShapeID("smithy.api#httpError"), value=429),
-        Trait.new(id=ShapeID("smithy.api#retryable"), value=MappingProxyType({
-                "throttling": True,
-            })),
 
     ],
     members={
@@ -15306,587 +10707,6 @@ CREATE_ELIGIBILITY_CHECK = Schema(
     id=ShapeID("com.stedi.eligibility.v4#CreateEligibilityCheck"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "SdkEligibilityCheckService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Eligibility check",
-                    "input": MappingProxyType({
-                        "payerId": "61101",
-                        "subscriber": MappingProxyType({
-                            "dateOfBirth": "1975-05-05",
-                            "memberId": "HUMANA123",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Jane",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                        }),
-                        "provider": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Provider Name",
-                            }),
-                            "npi": "1999999984",
-                        }),
-                        "encounter": MappingProxyType({
-                            "services": (
-                                MappingProxyType({
-                                    "value": "30",
-                                    "system": "STC",
-                                }),
-                            ),
-                        }),
-                    }),
-                    "output": MappingProxyType({
-                        "id": "ec_01a06d4a-a0fa-77d2-8b49-ca9a74c9888a",
-                        "eligibilitySearchId": "01a06d4a-a0fa-77d2-8b49-caa0546ed292",
-                        "payerId": "61101",
-                        "x12": "ISA*00*          *00*          *ZZ*STEDI          *01*117151744      *260904*1640*^*00501*263887373*0*T*`~GS*HB*STEDI*117151744*20260904*164002*1*X*005010X279A1~ST*271*0001*005010X279A1~BHT*0022*11*01M1PMN87VXMME0ZV6SHJP3B9V*20260325*0901~HL*1**20*1~NM1*PR*2*HUMANA*****PI*61101~HL*2*1*21*1~NM1*1P*2*MEDICAL PROVIDER*****XX*1999999984~HL*3*2*22*0~TRN*1*000011112222333*0101010101~NM1*IL*1*DOE*JANE*L***MI*HUMANA123~REF*6P*11223344~REF*6P*11223344*HUMANA INSURANCE COMPANY~REF*F6*1A22BB3CC44~N3*101 MAIN ST~N4*ATLANTA*GA*303010001~DMG*D8*19750505*F~DTP*346*D8*20240101~DTP*472*D8*20240917~EB*1*EMP*30*PR*Humana Gold Plan*******W~MSG*000 111~MSG*Medicare PPO~MSG*Member cannot be balanced billed for medical copayments, coinsurance or deductibles on this Plan. Member is cost-share protected by the state Medicaid. In WA if Medicaid is not cost-share protecting members, Humana will process the claim paying member cost share.~MSG*THIS MEMBER MAY BE ELIGIBLE FOR A FREE FITNESS MEMBERSHIP.~EB*L***********W~LS*2120~NM1*P3*1*John*Dough~N3*202 Main St~N4*Tulsa*OK*74008~PER*IC**TE*9999999999~LE*2120~EB*F**30******YY*26**W~MSG*MAX DEPENDENT AGE~EB*F**30******YY*31**W~MSG*MAX STUDENT AGE~EB*L****AFFILIATION/CENTER*******W~LS*2120~NM1*GW*2*OK EMP PPO*****PI*34343434~LE*2120~EB*W***********W~MSG*NO DESCRIPTION PROVIDED~EB*1**1^54^33^98^88^UC^47^50^AL^MH^35^86^48*********W~EB*1*IND*1*PR***0*****Y~EB*A*IND*49*PR**36**0****Y~MSG*INPATIENT HOSPITAL ROOM AND BOARD~EB*B*IND*49*PR**36*2000*****Y~MSG*INPATIENT HOSPITAL ROOM AND BOARD~EB*C*IND*49*PR***0*****Y~MSG*INPATIENT HOSPITAL ROOM AND BOARD~EB*A*IND*48*PR**23**0****Y~MSG*INPATIENT HOSPITAL~EB*C*IND*48*PR***0*****Y~MSG*INPATIENT HOSPITAL~EB*A*IND*86*PR**23**0****Y~MSG*ER~EB*B*IND*86*PR**26*100*****Y~MSG*ER~EB*A*IND*86*PR**23**0****Y~MSG*ANESTHESIA~EB*B*IND*86*PR**26*100*****Y~MSG*ANESTHESIA~EB*C*IND*86*PR***0*****Y~MSG*ER~EB*C*IND*86*PR***0*****Y~MSG*ANESTHESIA~EB*I*IND*35*PR***0*****Y~MSG*VIEW CONTRACT FOR COVERAGE DETAILS~EB*A*IND*MH^98*PR**23**0****Y~MSG*TELEHEALTH VISIT PCP~III*ZZ*10~EB*A*IND*MH*PR**23**0****Y~MSG*TELEHEALTH VISIT SPECIALIST~III*ZZ*10~EB*C*IND*MH^98*PR***0*****Y~MSG*TELEHEALTH VISIT PCP~III*ZZ*10~EB*C*IND*MH^98*PR***0*****Y~MSG*TELEHEALTH VISIT SPECIALIST~III*ZZ*10~EB*1*IND*MH*PR***0*****Y~MSG*PHYSICIAN OFFICE VISIT SPECIALIST~EB*A*IND*AL*PR**23**0****Y~MSG*ROUTINE VISION EXAM~EB*F*IND*AL*PR**23*40*****Y~MSG*ROUTINE VISION EXAM~EB*C*IND*AL*PR***0*****Y~MSG*ROUTINE VISION EXAM~EB*A*IND*50*PR****.2****Y~MSG*OUTPATIENT HOSPITAL SURGERY~EB*A*IND*50*PR****.2****Y~MSG*OUTPATIENT HOSPITAL ANESTHESIA~EB*A*IND*50*PR****.2****Y~MSG*OUTPATIENT HOSPITAL MRI SCAN~EB*A*IND*50*PR****.2****Y~MSG*OUTPATIENT HOSPITAL CAT SCAN~EB*C*IND*50*PR***250*****Y~MSG*OUTPATIENT HOSPITAL SURGERY~EB*C*IND*50*PR***250*****Y~MSG*OUTPATIENT HOSPITAL ANESTHESIA~EB*C*IND*50*PR***250*****Y~MSG*OUTPATIENT HOSPITAL MRI SCAN~EB*C*IND*50*PR***250*****Y~MSG*OUTPATIENT HOSPITAL CAT SCAN~EB*1*IND*47*PR***0*****Y~MSG*INPATIENT HOSPITAL~EB*A*IND*UC*PR****.2****Y~MSG*PHYSICIAN OFFICE URGENT CARE~EB*A*IND*UC*PR****.2****Y~MSG*PHYSICIAN OFFICE PREFERRED URGENT CARE~EB*A*IND*UC*PR****.2****Y~MSG*TELEHEALTH URGENT CARE~EB*C*IND*UC*PR***0*****Y~MSG*PHYSICIAN OFFICE URGENT CARE~EB*C*IND*UC*PR***0*****Y~MSG*PHYSICIAN OFFICE PREFERRED URGENT CARE~EB*C*IND*UC*PR***0*****Y~MSG*TELEHEALTH URGENT CARE~EB*C**88****550*****Y~EB*C**88****0*****Y~EB*B**88****35*****Y~MSG*LEVEL 3~EB*B**88****35*****Y~EB*A*IND*98*PR****.2****Y~MSG*PHYSICIAN OFFICE VISIT PCP~EB*A*IND*98*PR****.2****Y~MSG*PHYSICIAN OFFICE VISIT SPECIALIST~EB*A*IND*98*PR****.2****Y~MSG*PHYSICIAN OFFICE VISIT FREESTANDING RAD CTR~EB*A*IND*98*PR****.2****Y~MSG*PHYSICIAN OFFICE VISIT COMP OUTPT REHAB FACILITY~EB*B*IND*98*PR**23*0*****Y~MSG*TELEHEALTH VISIT PCP~III*ZZ*10~EB*F*IND*98*PR**23**1****Y~MSG*TELEHEALTH VISIT PCP~III*ZZ*10~EB*A*IND*98*PR****.2****Y~MSG*TELEHEALTH VISIT SPECIALIST~III*ZZ*10~EB*C*IND*98*PR***250*****Y~MSG*PHYSICIAN OFFICE VISIT PCP~EB*C*IND*98*PR***250*****Y~MSG*PHYSICIAN OFFICE VISIT SPECIALIST~EB*C*IND*98*PR***250*****Y~MSG*PHYSICIAN OFFICE VISIT FREESTANDING RAD CTR~EB*C*IND*98*PR***250*****Y~MSG*PHYSICIAN OFFICE VISIT COMP OUTPT REHAB FACILITY~EB*I*IND*98*PR***0*****Y~MSG*PHYSICIAN OFFICE DOCTOR ON DEMAND NOT COVERED~EB*A*IND*33*PR****.2****Y~MSG*MEDICARE COVERED MANIPULATIONS~EB*I*IND*33*PR***0*****Y~MSG*MANIPULATIONS~EB*I*IND*33*PR***0*****Y~MSG*RADIOLOGY~EB*C*IND*33*PR***250*****Y~MSG*MEDICARE COVERED MANIPULATIONS~EB*C*IND*30*PR**23*250*****Y~MSG*SEE EXACT BENEFIT TO VERIFY IF DEDUCTIBLE APPLIES~EB*G*IND*30*PR**23*8000*****Y~EB*G*IND*30***24*200*****W~EB*G*IND*30***29*8500*****W~EB*G*IND*30***24*200*****Y~EB*G*IND*30***29*4000*****Y~EB*F*IND*30***24*30000*****W~EB*F*IND*30***29*9000000*****W~EB*C*IND*30***24*250*****W~EB*C*IND*30***29*0*****W~EB*F*IND*30***24*10000*****W~EB*F*IND*30***29*9000000*****W~EB*G*IND*30***24*400*****W~EB*G*IND*30***29*12000*****W~EB*G*IND*30***24*400*****Y~EB*G*IND*30***29*7500*****Y~EB*P***********W~MSG*THIS IS ONLY AN ESTIMATION OF BENEFITS, AND ALL PAYMENTS ARE SUBJECT TO POLICY GUIDELINES, MEDICAL NECESSITY, AND MEMBER ELIGIBILITY AT THE TIME SERVICES ARE PERFORMED.~SE*175*0001~GE*1*1~IEA*1*263887373~",
-                        "provider": MappingProxyType({
-                            "type": "PROVIDER",
-                            "name": MappingProxyType({
-                                "organization": "MEDICAL PROVIDER",
-                            }),
-                            "npi": "1999999984",
-                        }),
-                        "payer": MappingProxyType({
-                            "type": "PAYER",
-                            "name": MappingProxyType({
-                                "organization": "HUMANA",
-                            }),
-                            "identification": "61101",
-                        }),
-                        "meta": MappingProxyType({
-                            "traceId": "01M1PMN87VXMME0ZV6SHJP3B9V",
-                            "outboundTraceId": "01M1PMN87VXMME0ZV6SHJP3B9V",
-                            "subscriberTraceNumbers": (
-                                MappingProxyType({
-                                    "type": "CURRENT_TRANSACTION",
-                                    "referenceIdentification": "000011112222333",
-                                    "originatingCompanyIdentifier": "0101010101",
-                                }),
-                            ),
-                        }),
-                        "subscriber": MappingProxyType({
-                            "memberId": "HUMANA123",
-                            "dateOfBirth": "1975-05-05",
-                            "gender": "FEMALE",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "JANE",
-                                    "lastName": "DOE",
-                                    "middleName": "L",
-                                }),
-                            }),
-                            "address": MappingProxyType({
-                                "addressLine1": "101 MAIN ST",
-                                "city": "ATLANTA",
-                                "state": "GA",
-                                "postalCode": "303010001",
-                            }),
-                            "dates": MappingProxyType({
-                                "plan": MappingProxyType({
-                                    "start": "2024-01-01",
-                                }),
-                                "service": MappingProxyType({
-                                    "start": "2024-09-17",
-                                }),
-                            }),
-                            "additionalInformation": MappingProxyType({
-                                "mbi": "1A22BB3CC44",
-                                "group": MappingProxyType({
-                                    "number": "11223344",
-                                    "name": "HUMANA INSURANCE COMPANY",
-                                }),
-                            }),
-                        }),
-                        "plans": (
-                            MappingProxyType({
-                                "name": "Humana Gold Plan",
-                                "benefits": MappingProxyType({
-                                    "statuses": (
-                                        MappingProxyType({
-                                            "status": "ACTIVE_COVERAGE",
-                                            "coverageLevel": "EMPLOYEE_ONLY",
-                                            "insuranceType": "PREFERRED_PROVIDER_ORGANIZATION_PPO",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_AND_OUT_OF_NETWORK",
-                                            }),
-                                            "service": MappingProxyType({
-                                                "value": "30",
-                                                "definition": "Health Benefit Plan Coverage",
-                                                "system": "STC",
-                                            }),
-                                            "messages": (
-                                                "000 111",
-                                                "Medicare PPO",
-                                                "Member cannot be balanced billed for medical copayments, coinsurance or deductibles on this Plan. Member is cost-share protected by the state Medicaid. In WA if Medicaid is not cost-share protecting members, Humana will process the claim paying member cost share.",
-                                                "THIS MEMBER MAY BE ELIGIBLE FOR A FREE FITNESS MEMBERSHIP.",
-                                            ),
-                                        }),
-                                    ),
-                                    "coPayment": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "amount": "2000",
-                                            "insuranceType": "PREFERRED_PROVIDER_ORGANIZATION_PPO",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_NETWORK",
-                                            }),
-                                            "service": MappingProxyType({
-                                                "value": "49",
-                                                "definition": "Hospital - Room and Board",
-                                                "system": "STC",
-                                            }),
-                                            "timePeriod": "ADMISSION",
-                                            "messages": (
-                                                "INPATIENT HOSPITAL ROOM AND BOARD",
-                                            ),
-                                        }),
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "amount": "100",
-                                            "insuranceType": "PREFERRED_PROVIDER_ORGANIZATION_PPO",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_NETWORK",
-                                            }),
-                                            "service": MappingProxyType({
-                                                "value": "86",
-                                                "definition": "Emergency Services",
-                                                "system": "STC",
-                                            }),
-                                            "timePeriod": "EPISODE",
-                                            "messages": (
-                                                "ER",
-                                            ),
-                                        }),
-                                    ),
-                                    "coInsurance": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "percent": "0",
-                                            "insuranceType": "PREFERRED_PROVIDER_ORGANIZATION_PPO",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_NETWORK",
-                                            }),
-                                            "service": MappingProxyType({
-                                                "value": "49",
-                                                "definition": "Hospital - Room and Board",
-                                                "system": "STC",
-                                            }),
-                                            "timePeriod": "ADMISSION",
-                                            "messages": (
-                                                "INPATIENT HOSPITAL ROOM AND BOARD",
-                                            ),
-                                        }),
-                                    ),
-                                    "deductible": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "amount": "0",
-                                            "insuranceType": "PREFERRED_PROVIDER_ORGANIZATION_PPO",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_NETWORK",
-                                            }),
-                                            "service": MappingProxyType({
-                                                "value": "49",
-                                                "definition": "Hospital - Room and Board",
-                                                "system": "STC",
-                                            }),
-                                            "messages": (
-                                                "INPATIENT HOSPITAL ROOM AND BOARD",
-                                            ),
-                                        }),
-                                    ),
-                                    "outOfPocket": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "amount": "8000",
-                                            "insuranceType": "PREFERRED_PROVIDER_ORGANIZATION_PPO",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_NETWORK",
-                                            }),
-                                            "service": MappingProxyType({
-                                                "value": "30",
-                                                "definition": "Health Benefit Plan Coverage",
-                                                "system": "STC",
-                                            }),
-                                            "timePeriod": "CALENDAR_YEAR",
-                                        }),
-                                    ),
-                                    "limitations": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_AND_OUT_OF_NETWORK",
-                                            }),
-                                            "service": MappingProxyType({
-                                                "value": "30",
-                                                "definition": "Health Benefit Plan Coverage",
-                                                "system": "STC",
-                                            }),
-                                            "quantity": MappingProxyType({
-                                                "value": "26",
-                                                "qualifier": "YEARS",
-                                            }),
-                                            "messages": (
-                                                "MAX DEPENDENT AGE",
-                                            ),
-                                        }),
-                                    ),
-                                    "nonCovered": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "amount": "0",
-                                            "insuranceType": "PREFERRED_PROVIDER_ORGANIZATION_PPO",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_NETWORK",
-                                            }),
-                                            "service": MappingProxyType({
-                                                "value": "35",
-                                                "definition": "Dental Care",
-                                                "system": "STC",
-                                            }),
-                                            "messages": (
-                                                "VIEW CONTRACT FOR COVERAGE DETAILS",
-                                            ),
-                                        }),
-                                    ),
-                                    "benefitDisclaimer": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_AND_OUT_OF_NETWORK",
-                                            }),
-                                            "messages": (
-                                                "THIS IS ONLY AN ESTIMATION OF BENEFITS, AND ALL PAYMENTS ARE SUBJECT TO POLICY GUIDELINES, MEDICAL NECESSITY, AND MEMBER ELIGIBILITY AT THE TIME SERVICES ARE PERFORMED.",
-                                            ),
-                                        }),
-                                    ),
-                                    "otherSourceOfData": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_AND_OUT_OF_NETWORK",
-                                            }),
-                                            "messages": (
-                                                "NO DESCRIPTION PROVIDED",
-                                            ),
-                                        }),
-                                    ),
-                                    "primaryCareProvider": (
-                                        MappingProxyType({
-                                            "coverageLevel": "INDIVIDUAL",
-                                            "network": MappingProxyType({
-                                                "indicator": "IN_AND_OUT_OF_NETWORK",
-                                            }),
-                                            "relatedEntities": (
-                                                MappingProxyType({
-                                                    "type": "PRIMARY_CARE_PROVIDER",
-                                                    "name": MappingProxyType({
-                                                        "person": MappingProxyType({
-                                                            "firstName": "Dough",
-                                                            "lastName": "John",
-                                                        }),
-                                                    }),
-                                                    "address": MappingProxyType({
-                                                        "addressLine1": "202 Main St",
-                                                        "city": "Tulsa",
-                                                        "state": "OK",
-                                                        "postalCode": "74008",
-                                                    }),
-                                                    "contacts": (
-                                                        MappingProxyType({
-                                                            "phoneNumbers": (
-                                                                "9999999999",
-                                                            ),
-                                                        }),
-                                                    ),
-                                                }),
-                                            ),
-                                        }),
-                                    ),
-                                }),
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Invalid request",
-                    "documentation": "The request is rejected before anything is sent to the payer. When the failure is specific to one or more members of the request, `errors` lists each one as a JSON pointer with its own message.",
-                    "input": MappingProxyType({
-                        "payerId": "NOTAPAYER",
-                        "subscriber": MappingProxyType({
-                            "dateOfBirth": "1975-05-05",
-                            "memberId": "HUMANA123",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Jane",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                        }),
-                        "provider": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Provider Name",
-                            }),
-                            "npi": "1999999984",
-                        }),
-                        "encounter": MappingProxyType({
-                            "services": (
-                                MappingProxyType({
-                                    "value": "30",
-                                    "system": "STC",
-                                }),
-                            ),
-                        }),
-                    }),
-                    "error": MappingProxyType({
-                        "shapeId": "com.stedi.smithy.model.errors#InvalidRequestException",
-                        "content": MappingProxyType({
-                            "message": "Payer NOTAPAYER is not configured. Please check our published payer list or contact Stedi support to resolve.",
-                        }),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Could not identify a participant",
-                    "documentation": "The payer answered with an `AAA` rejection of code `79` rather than benefits, meaning it could not identify one of the participants — most often the payer ID on the route or the member's details. A 79 is not transient, so nothing was retried. The body carries the same properties as a successful response: the `x12` is the payer's own 271 and `errors` describes the rejection.",
-                    "input": MappingProxyType({
-                        "payerId": "61101",
-                        "subscriber": MappingProxyType({
-                            "dateOfBirth": "1975-05-05",
-                            "memberId": "HUMANA123",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Jane",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                        }),
-                        "provider": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Provider Name",
-                            }),
-                            "npi": "1999999984",
-                        }),
-                        "encounter": MappingProxyType({
-                            "services": (
-                                MappingProxyType({
-                                    "value": "30",
-                                    "system": "STC",
-                                }),
-                            ),
-                        }),
-                    }),
-                    "error": MappingProxyType({
-                        "shapeId": "com.stedi.eligibility.v4.errors#EligibilityCheckInvalidParticipantException",
-                        "content": MappingProxyType({
-                            "message": "One of the participants in the request could not be identified. Check the payer ID, provider identifiers and member details against the payer's requirements.",
-                            "id": "ec_01a06d4a-a0fa-77d2-8b49-ca9a74c9888d",
-                            "eligibilitySearchId": "01a06d4a-a0fa-77d2-8b49-caa0546ed295",
-                            "payerId": "61101",
-                            "x12": "ISA*00*          *00*          *ZZ*STEDI          *01*117151744      *260916*1200*^*00501*000000001*0*P*`~GS*HB*STEDI*117151744*20260916*120000*1*X*005010X279A1~ST*271*0001*005010X279A1~BHT*0022*11*01M1PMN87VXMME0ZV6SHJP3B9Y*20260916*120000~HL*1**20*1~NM1*PR*2*HUMANA*****PI*61101~AAA*N**79*C~SE*7*0001~GE*1*1~IEA*1*000000001~",
-                            "payer": MappingProxyType({
-                                "type": "PAYER",
-                                "name": MappingProxyType({
-                                    "organization": "HUMANA",
-                                }),
-                                "identification": "61101",
-                            }),
-                            "provider": MappingProxyType({
-                                "type": "PROVIDER",
-                                "name": MappingProxyType({
-                                    "organization": "Provider Name",
-                                }),
-                                "npi": "1999999984",
-                            }),
-                            "subscriber": MappingProxyType({
-                                "memberId": "HUMANA123",
-                                "dateOfBirth": "1975-05-05",
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                            }),
-                            "meta": MappingProxyType({
-                                "traceId": "01M1PMN87VXMME0ZV6SHJP3B9Y",
-                                "outboundTraceId": "01M1PMN87VXMME0ZV6SHJP3B9Y",
-                            }),
-                            "errors": (
-                                MappingProxyType({
-                                    "code": "79",
-                                    "description": "Invalid Participant Identification",
-                                    "followupAction": "Please Correct and Resubmit",
-                                    "location": "PAYER",
-                                }),
-                            ),
-                        }),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Request from outside the United States",
-                    "documentation": "CMS requires eligibility traffic to originate in the United States. When the originating IP address or any `X-Forwarded-For` IP address is outside the U.S., the request is not sent to the payer and the response is an `EligibilityCheckNonUsOriginException`. Its body has the same properties as a successful response: the `x12` is a synthesized 271 whose `AAA` error reports the rejection, and `errors` describes it.",
-                    "input": MappingProxyType({
-                        "payerId": "CMS",
-                        "subscriber": MappingProxyType({
-                            "dateOfBirth": "1975-05-05",
-                            "memberId": "1EG4TE5MK72",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Jane",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                        }),
-                        "provider": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Provider Name",
-                            }),
-                            "npi": "1999999984",
-                        }),
-                        "encounter": MappingProxyType({
-                            "services": (
-                                MappingProxyType({
-                                    "value": "30",
-                                    "system": "STC",
-                                }),
-                            ),
-                        }),
-                    }),
-                    "error": MappingProxyType({
-                        "shapeId": "com.stedi.eligibility.v4.errors#EligibilityCheckNonUsOriginException",
-                        "content": MappingProxyType({
-                            "message": "Stedi requires the originating and X-Forwarded-For IP addresses to be in the U.S.",
-                            "id": "ec_01a06d4a-a0fa-77d2-8b49-ca9a74c9888b",
-                            "eligibilitySearchId": "01a06d4a-a0fa-77d2-8b49-caa0546ed293",
-                            "payerId": "CMS",
-                            "x12": "ISA*00*          *00*          *ZZ*STEDI          *01*117151744      *260916*1200*^*00501*000000001*0*P*`~GS*HB*STEDI*117151744*20260916*120000*1*X*005010X279A1~ST*271*0001*005010X279A1~BHT*0022*11*01M1PMN87VXMME0ZV6SHJP3B9W*20260916*120000~HL*1**20*1~AAA*N**41*N~NM1*PR*2*CMS*****PI*CMS~HL*2*1*21*1~NM1*1P*2*Provider Name*****XX*1999999984~HL*3*2*22*0~TRN*1*01M1PMN87VXMME0ZV6SHJP3B9W*3117151744~NM1*IL*1*Doe*Jane****MI*1EG4TE5MK72~DMG*D8*19750505~SE*12*0001~GE*1*1~IEA*1*000000001~",
-                            "payer": MappingProxyType({
-                                "type": "PAYER",
-                                "name": MappingProxyType({
-                                    "organization": "CMS",
-                                }),
-                                "identification": "CMS",
-                            }),
-                            "provider": MappingProxyType({
-                                "type": "PROVIDER",
-                                "name": MappingProxyType({
-                                    "organization": "Provider Name",
-                                }),
-                                "npi": "1999999984",
-                            }),
-                            "subscriber": MappingProxyType({
-                                "memberId": "1EG4TE5MK72",
-                                "dateOfBirth": "1975-05-05",
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                            }),
-                            "meta": MappingProxyType({
-                                "traceId": "01M1PMN87VXMME0ZV6SHJP3B9W",
-                                "outboundTraceId": "01M1PMN87VXMME0ZV6SHJP3B9W",
-                            }),
-                            "errors": (
-                                MappingProxyType({
-                                    "code": "41",
-                                    "description": "Stedi requires the originating and X-Forwarded-For IP addresses to be in the U.S.",
-                                    "followupAction": "Resubmission Not Allowed",
-                                    "location": "ENVELOPE",
-                                }),
-                            ),
-                        }),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Concurrency limit exceeded",
-                    "documentation": "When your account's real-time concurrency limit is exceeded, the request is not sent to the payer and the response is an `EligibilityCheckThrottledException`. Its body has the same properties as a successful response: the `x12` is a synthesized 271 whose `AAA` error reports the rejection, and `errors` describes it. Retry with backoff.",
-                    "input": MappingProxyType({
-                        "payerId": "61101",
-                        "subscriber": MappingProxyType({
-                            "dateOfBirth": "1975-05-05",
-                            "memberId": "HUMANA123",
-                            "name": MappingProxyType({
-                                "person": MappingProxyType({
-                                    "firstName": "Jane",
-                                    "lastName": "Doe",
-                                }),
-                            }),
-                        }),
-                        "provider": MappingProxyType({
-                            "name": MappingProxyType({
-                                "organization": "Provider Name",
-                            }),
-                            "npi": "1999999984",
-                        }),
-                        "encounter": MappingProxyType({
-                            "services": (
-                                MappingProxyType({
-                                    "value": "30",
-                                    "system": "STC",
-                                }),
-                            ),
-                        }),
-                    }),
-                    "error": MappingProxyType({
-                        "shapeId": "com.stedi.eligibility.v4.errors#EligibilityCheckThrottledException",
-                        "content": MappingProxyType({
-                            "message": "Unable to Respond at Current Time",
-                            "id": "ec_01a06d4a-a0fa-77d2-8b49-ca9a74c9888c",
-                            "eligibilitySearchId": "01a06d4a-a0fa-77d2-8b49-caa0546ed294",
-                            "payerId": "61101",
-                            "x12": "ISA*00*          *00*          *ZZ*STEDI          *01*117151744      *260916*1200*^*00501*000000001*0*P*`~GS*HB*STEDI*117151744*20260916*120000*1*X*005010X279A1~ST*271*0001*005010X279A1~BHT*0022*11*01M1PMN87VXMME0ZV6SHJP3B9X*20260916*120000~HL*1**20*1~NM1*PR*2*HUMANA*****PI*61101~AAA*Y**42*R~HL*2*1*21*1~NM1*1P*2*Provider Name*****XX*1999999984~HL*3*2*22*0~TRN*1*01M1PMN87VXMME0ZV6SHJP3B9X*3117151744~NM1*IL*1*Doe*Jane****MI*HUMANA123~DMG*D8*19750505~SE*12*0001~GE*1*1~IEA*1*000000001~",
-                            "payer": MappingProxyType({
-                                "type": "PAYER",
-                                "name": MappingProxyType({
-                                    "organization": "HUMANA",
-                                }),
-                                "identification": "61101",
-                            }),
-                            "provider": MappingProxyType({
-                                "type": "PROVIDER",
-                                "name": MappingProxyType({
-                                    "organization": "Provider Name",
-                                }),
-                                "npi": "1999999984",
-                            }),
-                            "subscriber": MappingProxyType({
-                                "memberId": "HUMANA123",
-                                "dateOfBirth": "1975-05-05",
-                                "name": MappingProxyType({
-                                    "person": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                            }),
-                            "meta": MappingProxyType({
-                                "traceId": "01M1PMN87VXMME0ZV6SHJP3B9X",
-                                "outboundTraceId": "01M1PMN87VXMME0ZV6SHJP3B9X",
-                            }),
-                            "errors": (
-                                MappingProxyType({
-                                    "code": "42",
-                                    "description": "Unable to Respond at Current Time",
-                                    "followupAction": "Resubmission Allowed",
-                                    "location": "PAYER",
-                                }),
-                            ),
-                        }),
-                    }),
-                }),
-            )),
-        Trait.new(id=ShapeID("smithy.api#externalDocumentation"), value=MappingProxyType({
-                "Developer guide": "https://www.stedi.com/docs/healthcare/send-eligibility-checks",
-            })),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "POST",
                 "uri": "/2026-06-01/eligibility-check",
@@ -15900,48 +10720,24 @@ CREATE_ELIGIBILITY_CHECK = Schema(
 EVENT_DESTINATIONS_DESCRIPTION = Schema(
     id=ShapeID("com.stedi.events#EventDestinationsDescription"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "max": 1024,
-            })),
-
-    ],
 
 )
 
 EVENT_DESTINATIONS_DESTINATION_URL = Schema(
     id=ShapeID("com.stedi.events#EventDestinationsDestinationUrl"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^https://.+$"),
-
-    ],
 
 )
 
 EVENT_DESTINATIONS_EVENT_TYPE = Schema(
     id=ShapeID("com.stedi.events#EventDestinationsEventType"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 255,
-            })),
-
-    ],
 
 )
 
 EVENT_DESTINATIONS_EVENT_TYPE_LIST = Schema.collection(
     id=ShapeID("com.stedi.events#EventDestinationsEventTypeList"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#uniqueItems")),
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-            })),
-
-    ],
     members={
         "member": {
             "target": EVENT_DESTINATIONS_EVENT_TYPE,
@@ -15953,13 +10749,6 @@ EVENT_DESTINATIONS_EVENT_TYPE_LIST = Schema.collection(
 EVENT_DESTINATIONS_NAME = Schema(
     id=ShapeID("com.stedi.events#EventDestinationsName"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 1,
-                "max": 255,
-            })),
-
-    ],
 
 )
 
@@ -15969,18 +10758,10 @@ EVENT_DESTINATIONS_DESTINATION_INPUT_STATUS = Schema.collection(
     members={
         "ENABLED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ENABLED"),
-
-            ],
         },
 
         "DISABLED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DISABLED"),
-
-            ],
         },
 
     }
@@ -15989,10 +10770,6 @@ EVENT_DESTINATIONS_DESTINATION_INPUT_STATUS = Schema.collection(
 CREATE_EVENT_DESTINATION_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#CreateEventDestinationInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "name": {
             "target": EVENT_DESTINATIONS_NAME,
@@ -16024,12 +10801,6 @@ CREATE_EVENT_DESTINATION_INPUT = Schema.collection(
 
         "concurrencyLimit": {
             "target": INTEGER,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                    })),
-
-            ],
         },
 
         "status": {
@@ -16045,10 +10816,6 @@ CREATE_EVENT_DESTINATION_INPUT = Schema.collection(
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#httpHeader"), value="Idempotency-Key"),
                 Trait.new(id=ShapeID("smithy.api#idempotencyToken")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 255,
-                    })),
 
             ],
         },
@@ -16059,10 +10826,6 @@ CREATE_EVENT_DESTINATION_INPUT = Schema.collection(
 EVENT_DESTINATIONS_ENTITY_ID = Schema(
     id=ShapeID("com.stedi.events#EventDestinationsEntityId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^[a-z]{3,5}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"),
-
-    ],
 
 )
 
@@ -16070,11 +10833,6 @@ EVENT_DESTINATIONS_SIGNING_SECRET = Schema(
     id=ShapeID("com.stedi.events#EventDestinationsSigningSecret"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 30,
-                "max": 255,
-            })),
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^whsec_[A-Za-z0-9+/=]+$"),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -16087,18 +10845,10 @@ EVENT_DESTINATIONS_DESTINATION_STATUS = Schema.collection(
     members={
         "ENABLED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="ENABLED"),
-
-            ],
         },
 
         "DISABLED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DISABLED"),
-
-            ],
         },
 
     }
@@ -16107,10 +10857,6 @@ EVENT_DESTINATIONS_DESTINATION_STATUS = Schema.collection(
 CREATE_EVENT_DESTINATION_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#CreateEventDestinationOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "id": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -16188,12 +10934,6 @@ CREATE_EVENT_DESTINATION_OUTPUT = Schema.collection(
 
         "concurrencyLimit": {
             "target": INTEGER,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                    })),
-
-            ],
         },
 
         "signingSecret": {
@@ -16231,38 +10971,6 @@ CREATE_EVENT_DESTINATION = Schema(
     id=ShapeID("com.stedi.events#CreateEventDestination"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Create a destination",
-                    "input": MappingProxyType({
-                        "name": "My Destination",
-                        "eventTypes": (
-                            "enrollment.activated",
-                        ),
-                        "destinationUrl": "https://example.com/webhooks",
-                        "status": "ENABLED",
-                        "idempotencyKey": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "dst_550e8400-e29b-41d4-a716-446655440000",
-                        "name": "My Destination",
-                        "description": "Receives enrollment notifications",
-                        "eventTypes": (
-                            "enrollment.activated",
-                        ),
-                        "destinationUrl": "https://example.com/webhooks",
-                        "status": "ENABLED",
-                        "createdAt": "2026-02-01T12:00:00Z",
-                        "updatedAt": "2026-02-01T12:00:00Z",
-                        "signingSecret": "whsec_YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "POST",
                 "uri": "/2026-02-01/destinations",
@@ -16276,10 +10984,6 @@ CREATE_EVENT_DESTINATION = Schema(
 DELETE_EVENT_DESTINATION_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#DeleteEventDestinationInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "destinationId": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -16295,10 +10999,6 @@ DELETE_EVENT_DESTINATION_INPUT = Schema.collection(
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#httpHeader"), value="Idempotency-Key"),
                 Trait.new(id=ShapeID("smithy.api#idempotencyToken")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 255,
-                    })),
 
             ],
         },
@@ -16309,33 +11009,12 @@ DELETE_EVENT_DESTINATION_INPUT = Schema.collection(
 DELETE_EVENT_DESTINATION_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#DeleteEventDestinationOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
-
 )
 
 DELETE_EVENT_DESTINATION = Schema(
     id=ShapeID("com.stedi.events#DeleteEventDestination"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#idempotent")),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Delete a destination",
-                    "input": MappingProxyType({
-                        "destinationId": "dst_550e8400-e29b-41d4-a716-446655440000",
-                        "idempotencyKey": "c3d4e5f6-a7b8-9012-cdef-123456789012",
-                    }),
-                    "output": MappingProxyType({}),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "DELETE",
                 "uri": "/2026-02-01/destinations/{destinationId}",
@@ -16426,12 +11105,6 @@ EVENT_DESTINATIONS_DESTINATION_SUMMARY = Schema.collection(
 
         "concurrencyLimit": {
             "target": INTEGER,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                    })),
-
-            ],
         },
 
     }
@@ -16454,18 +11127,10 @@ EVENT_DESTINATIONS_EVENT_ENVIRONMENT = Schema.collection(
     members={
         "TEST": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="TEST"),
-
-            ],
         },
 
         "PRODUCTION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PRODUCTION"),
-
-            ],
         },
 
     }
@@ -16477,10 +11142,6 @@ EVENT_DESTINATIONS_EVENT_PAYLOAD_OBJECT_TYPE = Schema.collection(
     members={
         "V1_EVENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="v1.event"),
-
-            ],
         },
 
     }
@@ -16597,26 +11258,14 @@ EVENT_DESTINATIONS_EVENT_STATUS = Schema.collection(
     members={
         "PENDING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PENDING"),
-
-            ],
         },
 
         "DELIVERED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="DELIVERED"),
-
-            ],
         },
 
         "FAILED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FAILED"),
-
-            ],
         },
 
     }
@@ -16698,10 +11347,6 @@ EVENT_DESTINATIONS_TIMESTAMP_FILTER = Schema.collection(
 GET_EVENT_DESTINATION_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#GetEventDestinationInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "destinationId": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -16718,10 +11363,6 @@ GET_EVENT_DESTINATION_INPUT = Schema.collection(
 GET_EVENT_DESTINATION_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#GetEventDestinationOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "id": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -16799,12 +11440,6 @@ GET_EVENT_DESTINATION_OUTPUT = Schema.collection(
 
         "concurrencyLimit": {
             "target": INTEGER,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                    })),
-
-            ],
         },
 
     }
@@ -16814,37 +11449,11 @@ GET_EVENT_DESTINATION = Schema(
     id=ShapeID("com.stedi.events#GetEventDestination"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Get a destination",
-                    "input": MappingProxyType({
-                        "destinationId": "dst_550e8400-e29b-41d4-a716-446655440000",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "dst_550e8400-e29b-41d4-a716-446655440000",
-                        "name": "My Destination",
-                        "description": "Receives enrollment notifications",
-                        "eventTypes": (
-                            "enrollment.activated",
-                        ),
-                        "destinationUrl": "https://example.com/webhooks",
-                        "status": "ENABLED",
-                        "createdAt": "2026-02-01T12:00:00Z",
-                        "updatedAt": "2026-02-01T12:00:00Z",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2026-02-01/destinations/{destinationId}",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -16853,10 +11462,6 @@ GET_EVENT_DESTINATION = Schema(
 GET_EVENT_DESTINATION_EVENT_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#GetEventDestinationEventInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "eventId": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -16873,10 +11478,6 @@ GET_EVENT_DESTINATION_EVENT_INPUT = Schema.collection(
 GET_EVENT_DESTINATION_EVENT_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#GetEventDestinationEventOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "id": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -16926,45 +11527,11 @@ GET_EVENT_DESTINATION_EVENT = Schema(
     id=ShapeID("com.stedi.events#GetEventDestinationEvent"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Get an event",
-                    "input": MappingProxyType({
-                        "eventId": "evt_550e8400-e29b-41d4-a716-446655440000",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "evt_550e8400-e29b-41d4-a716-446655440000",
-                        "eventType": "enrollment.activated",
-                        "status": "DELIVERED",
-                        "eventPayload": MappingProxyType({
-                            "v1Event": MappingProxyType({
-                                "object": "v1.event",
-                                "id": "evt_550e8400-e29b-41d4-a716-446655440000",
-                                "type": "enrollment.activated",
-                                "account": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                                "environment": "PRODUCTION",
-                                "created": "2026-02-01T12:00:00.000Z",
-                                "resource": MappingProxyType({
-                                    "id": "enr_661f9511-f3ac-52e5-b827-557766551111",
-                                    "type": "enrollment",
-                                }),
-                            }),
-                        }),
-                        "createdAt": "2026-02-01T12:00:00Z",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2026-02-01/events/{eventId}",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -16973,10 +11540,6 @@ GET_EVENT_DESTINATION_EVENT = Schema(
 GET_EVENT_DESTINATION_SECRET_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#GetEventDestinationSecretInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "destinationId": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -16993,10 +11556,6 @@ GET_EVENT_DESTINATION_SECRET_INPUT = Schema.collection(
 GET_EVENT_DESTINATION_SECRET_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#GetEventDestinationSecretOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "signingSecret": {
             "target": EVENT_DESTINATIONS_SIGNING_SECRET,
@@ -17021,28 +11580,11 @@ GET_EVENT_DESTINATION_SECRET = Schema(
     id=ShapeID("com.stedi.events#GetEventDestinationSecret"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Get destination secret",
-                    "input": MappingProxyType({
-                        "destinationId": "dst_550e8400-e29b-41d4-a716-446655440000",
-                    }),
-                    "output": MappingProxyType({
-                        "signingSecret": "whsec_YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2026-02-01/destinations/{destinationId}/secret",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -17051,19 +11593,11 @@ GET_EVENT_DESTINATION_SECRET = Schema(
 LIST_EVENT_DESTINATION_EVENTS_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#ListEventDestinationEventsInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "pageSize": {
             "target": PAGE_SIZE,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#default"), value=100),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 1000,
-                    })),
                 Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageSize"),
 
             ],
@@ -17115,10 +11649,6 @@ LIST_EVENT_DESTINATION_EVENTS_INPUT = Schema.collection(
 LIST_EVENT_DESTINATION_EVENTS_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#ListEventDestinationEventsOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "nextPageToken": {
             "target": PAGE_TOKEN,
@@ -17139,38 +11669,11 @@ LIST_EVENT_DESTINATION_EVENTS = Schema(
     id=ShapeID("com.stedi.events#ListEventDestinationEvents"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
-                "inputToken": "pageToken",
-                "outputToken": "nextPageToken",
-                "items": "items",
-            })),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "List events",
-                    "input": MappingProxyType({}),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "evt_550e8400-e29b-41d4-a716-446655440000",
-                                "eventType": "enrollment.activated",
-                                "status": "DELIVERED",
-                                "createdAt": "2026-02-01T12:00:00Z",
-                            }),
-                        ),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2026-02-01/events",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -17179,19 +11682,11 @@ LIST_EVENT_DESTINATION_EVENTS = Schema(
 LIST_EVENT_DESTINATIONS_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#ListEventDestinationsInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "pageSize": {
             "target": PAGE_SIZE,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#default"), value=25),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 100,
-                    })),
                 Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageSize"),
 
             ],
@@ -17227,10 +11722,6 @@ LIST_EVENT_DESTINATIONS_INPUT = Schema.collection(
 LIST_EVENT_DESTINATIONS_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#ListEventDestinationsOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "nextPageToken": {
             "target": PAGE_TOKEN,
@@ -17251,45 +11742,11 @@ LIST_EVENT_DESTINATIONS = Schema(
     id=ShapeID("com.stedi.events#ListEventDestinations"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
-                "inputToken": "pageToken",
-                "outputToken": "nextPageToken",
-                "items": "items",
-            })),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "List destinations",
-                    "input": MappingProxyType({}),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "dst_550e8400-e29b-41d4-a716-446655440000",
-                                "name": "My Destination",
-                                "description": "Receives enrollment notifications",
-                                "destinationUrl": "https://example.com/webhooks",
-                                "status": "ENABLED",
-                                "eventTypes": (
-                                    "enrollment.activated",
-                                ),
-                                "createdAt": "2026-02-01T12:00:00Z",
-                                "updatedAt": "2026-02-01T12:00:00Z",
-                                "lastDeliveryTime": "2026-02-01T12:00:01Z",
-                            }),
-                        ),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2026-02-01/destinations",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -17298,10 +11755,6 @@ LIST_EVENT_DESTINATIONS = Schema(
 ROTATE_EVENT_DESTINATION_SECRET_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#RotateEventDestinationSecretInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "destinationId": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -17316,10 +11769,6 @@ ROTATE_EVENT_DESTINATION_SECRET_INPUT = Schema.collection(
             "target": INTEGER,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#default"), value=24),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 0,
-                        "max": 720,
-                    })),
 
             ],
         },
@@ -17329,10 +11778,6 @@ ROTATE_EVENT_DESTINATION_SECRET_INPUT = Schema.collection(
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#httpHeader"), value="Idempotency-Key"),
                 Trait.new(id=ShapeID("smithy.api#idempotencyToken")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 255,
-                    })),
 
             ],
         },
@@ -17343,10 +11788,6 @@ ROTATE_EVENT_DESTINATION_SECRET_INPUT = Schema.collection(
 ROTATE_EVENT_DESTINATION_SECRET_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#RotateEventDestinationSecretOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "signingSecret": {
             "target": EVENT_DESTINATIONS_SIGNING_SECRET,
@@ -17371,25 +11812,6 @@ ROTATE_EVENT_DESTINATION_SECRET = Schema(
     id=ShapeID("com.stedi.events#RotateEventDestinationSecret"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Rotate destination secret",
-                    "input": MappingProxyType({
-                        "destinationId": "dst_550e8400-e29b-41d4-a716-446655440000",
-                        "previousSecretExpiryHours": 24,
-                        "idempotencyKey": "d4e5f6a7-b8c9-0123-defa-234567890123",
-                    }),
-                    "output": MappingProxyType({
-                        "signingSecret": "whsec_bmV3c2VjcmV0Zm9ycm90YXRpb25leGFtcGxlMTIzNA==",
-                        "previousSecretExpiresAt": "2025-01-01T00:00:00Z",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "POST",
                 "uri": "/2026-02-01/destinations/{destinationId}/secret/rotate",
@@ -17403,10 +11825,6 @@ ROTATE_EVENT_DESTINATION_SECRET = Schema(
 UPDATE_EVENT_DESTINATION_INPUT = Schema.collection(
     id=ShapeID("com.stedi.events#UpdateEventDestinationInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "destinationId": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -17435,12 +11853,6 @@ UPDATE_EVENT_DESTINATION_INPUT = Schema.collection(
 
         "concurrencyLimit": {
             "target": INTEGER,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                    })),
-
-            ],
         },
 
         "status": {
@@ -17452,10 +11864,6 @@ UPDATE_EVENT_DESTINATION_INPUT = Schema.collection(
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#httpHeader"), value="Idempotency-Key"),
                 Trait.new(id=ShapeID("smithy.api#idempotencyToken")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 255,
-                    })),
 
             ],
         },
@@ -17466,10 +11874,6 @@ UPDATE_EVENT_DESTINATION_INPUT = Schema.collection(
 UPDATE_EVENT_DESTINATION_OUTPUT = Schema.collection(
     id=ShapeID("com.stedi.events#UpdateEventDestinationOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "id": {
             "target": EVENT_DESTINATIONS_ENTITY_ID,
@@ -17547,12 +11951,6 @@ UPDATE_EVENT_DESTINATION_OUTPUT = Schema.collection(
 
         "concurrencyLimit": {
             "target": INTEGER,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                    })),
-
-            ],
         },
 
     }
@@ -17562,34 +11960,6 @@ UPDATE_EVENT_DESTINATION = Schema(
     id=ShapeID("com.stedi.events#UpdateEventDestination"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "EventsService",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Update a destination",
-                    "input": MappingProxyType({
-                        "destinationId": "dst_550e8400-e29b-41d4-a716-446655440000",
-                        "name": "Updated Destination Name",
-                        "status": "DISABLED",
-                        "idempotencyKey": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "dst_550e8400-e29b-41d4-a716-446655440000",
-                        "name": "Updated Destination Name",
-                        "description": "",
-                        "eventTypes": (
-                            "enrollment.activated",
-                        ),
-                        "destinationUrl": "https://example.com/webhooks",
-                        "status": "DISABLED",
-                        "createdAt": "2026-02-01T12:00:00Z",
-                        "updatedAt": "2026-02-02T08:30:00Z",
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "POST",
                 "uri": "/2026-02-01/destinations/{destinationId}",
@@ -17660,20 +12030,12 @@ VALIDATION_EXCEPTION = Schema.collection(
 ENTITY_ID = Schema(
     id=ShapeID("stedi.treasury#EntityId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^[a-z]{3,5}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"),
-
-    ],
 
 )
 
 GET_BILLING_ENTITY_INPUT = Schema.collection(
     id=ShapeID("stedi.treasury#GetBillingEntityInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "billingEntityId": {
             "target": ENTITY_ID,
@@ -17693,18 +12055,10 @@ BILLING_ENTITY_CAPABILITY = Schema.collection(
     members={
         "PAYMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYMENT"),
-
-            ],
         },
 
         "PAYOUT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYOUT"),
-
-            ],
         },
 
     }
@@ -17713,10 +12067,6 @@ BILLING_ENTITY_CAPABILITY = Schema.collection(
 BILLING_ENTITY_CAPABILITIES = Schema.collection(
     id=ShapeID("stedi.treasury#BillingEntityCapabilities"),
     shape_type=ShapeType.LIST,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#uniqueItems")),
-
-    ],
     members={
         "member": {
             "target": BILLING_ENTITY_CAPABILITY,
@@ -17733,9 +12083,6 @@ ORGANIZATION_NAME = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                    })),
 
             ],
         },
@@ -17751,9 +12098,6 @@ SOLE_PROPRIETOR_NAME = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                    })),
 
             ],
         },
@@ -17762,9 +12106,6 @@ SOLE_PROPRIETOR_NAME = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                    })),
 
             ],
         },
@@ -17791,7 +12132,6 @@ TAX_ID_STRING = Schema(
     id=ShapeID("stedi.treasury#TaxIdString"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{9}$"),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -17802,7 +12142,6 @@ MASKED_TAX_ID_STRING = Schema(
     id=ShapeID("stedi.treasury#MaskedTaxIdString"),
     shape_type=ShapeType.STRING,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\*{5}\\d{4}$"),
         Trait.new(id=ShapeID("smithy.api#sensitive")),
 
     ],
@@ -17827,10 +12166,6 @@ BILLING_ENTITY_TAX_ID = Schema.collection(
 GET_BILLING_ENTITY_OUTPUT = Schema.collection(
     id=ShapeID("stedi.treasury#GetBillingEntityOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "id": {
             "target": ENTITY_ID,
@@ -17901,82 +12236,11 @@ GET_BILLING_ENTITY = Schema(
     id=ShapeID("stedi.treasury#GetBillingEntity"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "Treasury",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Get a billing entity",
-                    "input": MappingProxyType({
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "dbaName": "Acme Family Medicine",
-                        "structure": MappingProxyType({
-                            "organization": MappingProxyType({
-                                "name": "Acme Medical Group LLC",
-                            }),
-                        }),
-                        "taxId": MappingProxyType({
-                            "ein": "123456789",
-                        }),
-                        "createdAt": "2026-03-01T10:00:00Z",
-                        "updatedAt": "2026-04-04T12:00:00Z",
-                        "capabilities": (
-                            "PAYMENT",
-                            "PAYOUT",
-                        ),
-                        "onboardingAttemptId": "onb_2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Get a sole proprietor billing entity without payouts",
-                    "documentation": "A sole proprietor has a `soleProprietor` structure, and Stedi masks all but the last 4 digits of their SSN in `taxId.ssn`. `capabilities` gains `PAYOUT` once the entity links an active external bank account.",
-                    "input": MappingProxyType({
-                        "billingEntityId": "bil_7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "bil_7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a",
-                        "structure": MappingProxyType({
-                            "soleProprietor": MappingProxyType({
-                                "firstName": "Jane",
-                                "lastName": "Doe",
-                            }),
-                        }),
-                        "taxId": MappingProxyType({
-                            "ssn": "*****4321",
-                        }),
-                        "createdAt": "2026-04-02T15:30:00Z",
-                        "updatedAt": "2026-04-02T15:30:00Z",
-                        "capabilities": (
-                            "PAYMENT",
-                        ),
-                        "onboardingAttemptId": "onb_4d5e6f7a-8b9c-4d0e-8f1a-2b3c4d5e6f7a",
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Billing entity not found",
-                    "documentation": "Stedi returns `NotFoundException` when no billing entity has this identifier.",
-                    "input": MappingProxyType({
-                        "billingEntityId": "bil_00000000-0000-4000-8000-000000000000",
-                    }),
-                    "error": MappingProxyType({
-                        "shapeId": "com.stedi.smithy.model.errors#NotFoundException",
-                        "content": MappingProxyType({
-                            "message": "Billing entity 'bil_00000000-0000-4000-8000-000000000000' does not exist",
-                        }),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-11-01/billing-entities/{billingEntityId}",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -17985,10 +12249,6 @@ GET_BILLING_ENTITY = Schema(
 GET_PAYMENT_INPUT = Schema.collection(
     id=ShapeID("stedi.treasury#GetPaymentInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "paymentId": {
             "target": ENTITY_ID,
@@ -18005,10 +12265,6 @@ GET_PAYMENT_INPUT = Schema.collection(
 MONETARY_DECIMAL = Schema(
     id=ShapeID("stedi.treasury#MonetaryDecimal"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^-?\\d+\\.\\d{2}$"),
-
-    ],
 
 )
 
@@ -18047,14 +12303,6 @@ PAYMENT_AUDIT = Schema.collection(
 STEDI_PAYER_ID = Schema(
     id=ShapeID("stedi.treasury#StediPayerId"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                "min": 5,
-                "max": 5,
-            })),
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^[A-Z]{5}$"),
-
-    ],
 
 )
 
@@ -18087,26 +12335,14 @@ PAYMENT_STATUS = Schema.collection(
     members={
         "FAILED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FAILED"),
-
-            ],
         },
 
         "PENDING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PENDING"),
-
-            ],
         },
 
         "SETTLED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SETTLED"),
-
-            ],
         },
 
     }
@@ -18134,18 +12370,10 @@ ACH_SETTLEMENT_SCHEDULE = Schema.collection(
     members={
         "FUTURE_DATED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FUTURE_DATED"),
-
-            ],
         },
 
         "SAME_DAY": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="SAME_DAY"),
-
-            ],
         },
 
     }
@@ -18178,10 +12406,6 @@ PAYMENT_ACH_SETTLEMENT = Schema.collection(
 TRACE_NUMBER = Schema(
     id=ShapeID("stedi.treasury#TraceNumber"),
     shape_type=ShapeType.STRING,
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{15}$"),
-
-    ],
 
 )
 
@@ -18206,7 +12430,6 @@ PAYMENT_ACH_TRANSACTION = Schema.collection(
             "target": STRING,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{4}-\\d{2}-\\d{2}$"),
 
             ],
         },
@@ -18270,18 +12493,10 @@ TRANSACTION_PURPOSE = Schema.collection(
     members={
         "PAYMENT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAYMENT"),
-
-            ],
         },
 
         "VERIFICATION": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="VERIFICATION"),
-
-            ],
         },
 
     }
@@ -18290,10 +12505,6 @@ TRANSACTION_PURPOSE = Schema.collection(
 GET_PAYMENT_OUTPUT = Schema.collection(
     id=ShapeID("stedi.treasury#GetPaymentOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "id": {
             "target": ENTITY_ID,
@@ -18389,9 +12600,6 @@ GET_PAYMENT_OUTPUT = Schema.collection(
             "target": INTEGER,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 0,
-                    })),
 
             ],
         },
@@ -18407,206 +12615,11 @@ GET_PAYMENT = Schema(
     id=ShapeID("stedi.treasury#GetPayment"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "Treasury",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Get a settled ACH payment",
-                    "input": MappingProxyType({
-                        "paymentId": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
-                        "amount": "1250.00",
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "payer": MappingProxyType({
-                            "name": "Aetna",
-                            "stediPayerId": "HPQRS",
-                        }),
-                        "transaction": MappingProxyType({
-                            "ach": MappingProxyType({
-                                "traceNumber": "021000021234567",
-                                "effectiveDate": "2026-04-04",
-                                "automaticallyResolvesAt": "2026-04-04T14:30:00Z",
-                                "acceptance": MappingProxyType({
-                                    "acceptedAt": "2026-04-04T12:05:00Z",
-                                }),
-                                "settlement": MappingProxyType({
-                                    "expectedFundsSettlementAt": "2026-04-04T14:30:00Z",
-                                    "schedule": "SAME_DAY",
-                                }),
-                            }),
-                        }),
-                        "companyName": "AETNA HEALTH INC",
-                        "description": "HCCLAIMPMT",
-                        "status": "SETTLED",
-                        "transactionPurpose": "PAYMENT",
-                        "reassociationTraceNumber": "REASSO456",
-                        "reassociationTraceSegment": "TRN*1*REASSO456*1234567890~",
-                        "createdAt": "2026-04-04T12:00:00Z",
-                        "updatedAt": "2026-04-04T12:06:00Z",
-                        "audit": MappingProxyType({
-                            "pendingAt": "2026-04-04T12:00:00Z",
-                            "settledAt": "2026-04-04T12:05:00Z",
-                        }),
-                        "payoutCount": 1,
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Get a pending ACH payment",
-                    "documentation": "This transfer is scheduled to settle on a future date, so `settlement.schedule` is `FUTURE_DATED` and `settlement.expectedFundsSettlementAt` is in the future. `audit` only contains `pendingAt` until the funds arrive.",
-                    "input": MappingProxyType({
-                        "paymentId": "pay_3a4b5c6d-7e8f-4a9b-8c0d-1e2f3a4b5c6d",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "pay_3a4b5c6d-7e8f-4a9b-8c0d-1e2f3a4b5c6d",
-                        "amount": "2400.00",
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "payer": MappingProxyType({
-                            "name": "Aetna",
-                            "stediPayerId": "HPQRS",
-                        }),
-                        "transaction": MappingProxyType({
-                            "ach": MappingProxyType({
-                                "traceNumber": "021000021234570",
-                                "effectiveDate": "2026-04-10",
-                                "automaticallyResolvesAt": "2026-04-10T14:30:00Z",
-                                "settlement": MappingProxyType({
-                                    "expectedFundsSettlementAt": "2026-04-10T14:30:00Z",
-                                    "schedule": "FUTURE_DATED",
-                                }),
-                            }),
-                        }),
-                        "companyName": "AETNA HEALTH INC",
-                        "description": "HCCLAIMPMT",
-                        "status": "PENDING",
-                        "transactionPurpose": "PAYMENT",
-                        "reassociationTraceNumber": "REASSO789",
-                        "reassociationTraceSegment": "TRN*1*REASSO789*1234567890~",
-                        "createdAt": "2026-04-08T08:00:00Z",
-                        "updatedAt": "2026-04-08T08:00:00Z",
-                        "audit": MappingProxyType({
-                            "pendingAt": "2026-04-08T08:00:00Z",
-                        }),
-                        "payoutCount": 0,
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Get a failed ACH payment",
-                    "documentation": "A payment moves to `FAILED` when the bank returns, rejects, or cancels the transfer. This can happen at any point in the lifecycle, so `audit` can contain `failedAt` alongside earlier timestamps.",
-                    "input": MappingProxyType({
-                        "paymentId": "pay_6d5c4b3a-2f1e-4d0c-8b9a-7e6f5d4c3b2a",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "pay_6d5c4b3a-2f1e-4d0c-8b9a-7e6f5d4c3b2a",
-                        "amount": "450.00",
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "payer": MappingProxyType({
-                            "name": "Aetna",
-                            "stediPayerId": "HPQRS",
-                        }),
-                        "transaction": MappingProxyType({
-                            "ach": MappingProxyType({
-                                "traceNumber": "021000021234571",
-                                "effectiveDate": "2026-04-02",
-                                "automaticallyResolvesAt": "2026-04-02T14:30:00Z",
-                                "settlement": MappingProxyType({
-                                    "expectedFundsSettlementAt": "2026-04-02T14:30:00Z",
-                                    "schedule": "SAME_DAY",
-                                }),
-                            }),
-                        }),
-                        "companyName": "AETNA HEALTH INC",
-                        "description": "HCCLAIMPMT",
-                        "status": "FAILED",
-                        "transactionPurpose": "PAYMENT",
-                        "createdAt": "2026-04-02T08:00:00Z",
-                        "updatedAt": "2026-04-02T08:05:00Z",
-                        "audit": MappingProxyType({
-                            "pendingAt": "2026-04-02T08:00:00Z",
-                            "failedAt": "2026-04-02T08:05:00Z",
-                        }),
-                        "payoutCount": 0,
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Get a pending check payment",
-                    "documentation": "Payments from a check deposit contain `transaction.check` instead of `transaction.ach`, and have no ACH trace number or settlement schedule. The `reassociationTraceNumber` is the check number.",
-                    "input": MappingProxyType({
-                        "paymentId": "pay_1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "pay_1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
-                        "amount": "875.25",
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "transaction": MappingProxyType({
-                            "check": MappingProxyType({
-                                "checkDepositId": "chk_7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
-                                "checkNumber": "10482",
-                            }),
-                        }),
-                        "status": "PENDING",
-                        "transactionPurpose": "PAYMENT",
-                        "reassociationTraceNumber": "10482",
-                        "createdAt": "2026-04-05T09:15:00Z",
-                        "updatedAt": "2026-04-05T09:15:00Z",
-                        "audit": MappingProxyType({
-                            "pendingAt": "2026-04-05T09:15:00Z",
-                        }),
-                        "payoutCount": 0,
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Get a settled check payment",
-                    "documentation": "Once the check's deposit hold releases and the funds settle, Stedi sets `audit.settledAt` and initiates a payout for the payment.",
-                    "input": MappingProxyType({
-                        "paymentId": "pay_8b9c0d1e-2f3a-4b5c-8d6e-7f8a9b0c1d2e",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "pay_8b9c0d1e-2f3a-4b5c-8d6e-7f8a9b0c1d2e",
-                        "amount": "1500.00",
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "transaction": MappingProxyType({
-                            "check": MappingProxyType({
-                                "checkDepositId": "chk_8c9d0e1f-2a3b-4c4d-8e5f-6a7b8c9d0e1f",
-                                "checkNumber": "10483",
-                            }),
-                        }),
-                        "status": "SETTLED",
-                        "transactionPurpose": "PAYMENT",
-                        "reassociationTraceNumber": "10483",
-                        "createdAt": "2026-04-03T09:20:00Z",
-                        "updatedAt": "2026-04-08T15:00:00Z",
-                        "audit": MappingProxyType({
-                            "pendingAt": "2026-04-03T09:20:00Z",
-                            "settledAt": "2026-04-08T15:00:00Z",
-                        }),
-                        "payoutCount": 1,
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Payment not found",
-                    "documentation": "Stedi returns `NotFoundException` when no payment has this identifier.",
-                    "input": MappingProxyType({
-                        "paymentId": "pay_00000000-0000-4000-8000-000000000000",
-                    }),
-                    "error": MappingProxyType({
-                        "shapeId": "com.stedi.smithy.model.errors#NotFoundException",
-                        "content": MappingProxyType({
-                            "message": "Payment pay_00000000-0000-4000-8000-000000000000 does not exist.",
-                        }),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-11-01/payments/{paymentId}",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -18615,10 +12628,6 @@ GET_PAYMENT = Schema(
 GET_PAYOUT_INPUT = Schema.collection(
     id=ShapeID("stedi.treasury#GetPayoutInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "payoutId": {
             "target": ENTITY_ID,
@@ -18678,34 +12687,18 @@ PAYOUT_STATUS = Schema.collection(
     members={
         "FAILED": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="FAILED"),
-
-            ],
         },
 
         "IN_TRANSIT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="IN_TRANSIT"),
-
-            ],
         },
 
         "PAID_OUT": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PAID_OUT"),
-
-            ],
         },
 
         "PENDING": {
             "target": UNIT,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#enumValue"), value="PENDING"),
-
-            ],
         },
 
     }
@@ -18747,10 +12740,6 @@ PAYOUT_ACH_SUBMISSION = Schema.collection(
     members={
         "effectiveDate": {
             "target": STRING,
-            "traits": [
-                Trait.new(id=ShapeID("smithy.api#pattern"), value="^\\d{4}-\\d{2}-\\d{2}$"),
-
-            ],
         },
 
         "expectedFundsSettlementAt": {
@@ -18813,10 +12802,6 @@ PAYOUT_TRANSACTION = Schema.collection(
 GET_PAYOUT_OUTPUT = Schema.collection(
     id=ShapeID("stedi.treasury#GetPayoutOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "id": {
             "target": ENTITY_ID,
@@ -18904,9 +12889,6 @@ GET_PAYOUT_OUTPUT = Schema.collection(
             "target": INTEGER,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 0,
-                    })),
 
             ],
         },
@@ -18918,141 +12900,11 @@ GET_PAYOUT = Schema(
     id=ShapeID("stedi.treasury#GetPayout"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "Treasury",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Get a pending payout",
-                    "documentation": "A payout is `PENDING` once Stedi submits a request to transfer the funds. Stedi adds `transaction.ach.submission` at submission, and `acknowledgment` and `settlement` aren't present yet.",
-                    "input": MappingProxyType({
-                        "payoutId": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
-                        "amount": "1250.00",
-                        "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                        "status": "PENDING",
-                        "transaction": MappingProxyType({
-                            "ach": MappingProxyType({
-                                "traceNumber": "021000021234565",
-                                "submission": MappingProxyType({
-                                    "effectiveDate": "2026-04-04",
-                                    "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
-                                    "expectedSettlementSchedule": "SAME_DAY",
-                                    "submittedAt": "2026-04-04T12:30:00Z",
-                                }),
-                            }),
-                        }),
-                        "createdAt": "2026-04-04T12:06:00Z",
-                        "updatedAt": "2026-04-04T12:30:00Z",
-                        "audit": MappingProxyType({
-                            "pendingAt": "2026-04-04T12:06:00Z",
-                        }),
-                        "paymentCount": 1,
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Get a paid-out payout",
-                    "documentation": "Once the funds have been transferred to the external bank account, the payout is `PAID_OUT` and contains `submission`, `acknowledgment`, and `settlement` details.",
-                    "input": MappingProxyType({
-                        "payoutId": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2912",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2912",
-                        "amount": "1042.75",
-                        "bankAccountId": "bnk_b1a2c3d5-e5f6-4a7b-8c9d-0e1f2a3b235d",
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                        "status": "PAID_OUT",
-                        "transaction": MappingProxyType({
-                            "ach": MappingProxyType({
-                                "traceNumber": "021000021234568",
-                                "submission": MappingProxyType({
-                                    "effectiveDate": "2026-04-04",
-                                    "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
-                                    "expectedSettlementSchedule": "SAME_DAY",
-                                    "submittedAt": "2026-04-04T12:30:00Z",
-                                }),
-                                "acknowledgment": MappingProxyType({
-                                    "acknowledgedAt": "2026-04-04T13:00:00Z",
-                                }),
-                                "settlement": MappingProxyType({
-                                    "settledAt": "2026-04-04T17:00:00Z",
-                                }),
-                            }),
-                        }),
-                        "createdAt": "2026-04-04T12:00:00Z",
-                        "updatedAt": "2026-04-04T17:00:00Z",
-                        "audit": MappingProxyType({
-                            "pendingAt": "2026-04-04T12:00:00Z",
-                            "inTransitAt": "2026-04-04T13:00:00Z",
-                            "paidOutAt": "2026-04-04T17:00:00Z",
-                        }),
-                        "paymentCount": 1,
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Get a failed payout",
-                    "documentation": "A payout moves to `FAILED` when the bank returns, rejects, or cancels the transfer. This can happen at any point, so `audit` keeps the earlier timestamps and `settlement` is absent.",
-                    "input": MappingProxyType({
-                        "payoutId": "pyt_c4d5e6f7-a8b9-4c0d-8e1f-2a3b4c5d6e7f",
-                    }),
-                    "output": MappingProxyType({
-                        "id": "pyt_c4d5e6f7-a8b9-4c0d-8e1f-2a3b4c5d6e7f",
-                        "amount": "312.00",
-                        "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                        "status": "FAILED",
-                        "transaction": MappingProxyType({
-                            "ach": MappingProxyType({
-                                "traceNumber": "021000021234569",
-                                "submission": MappingProxyType({
-                                    "effectiveDate": "2026-04-07",
-                                    "expectedFundsSettlementAt": "2026-04-07T17:00:00Z",
-                                    "expectedSettlementSchedule": "SAME_DAY",
-                                    "submittedAt": "2026-04-07T09:15:00Z",
-                                }),
-                                "acknowledgment": MappingProxyType({
-                                    "acknowledgedAt": "2026-04-07T09:45:00Z",
-                                }),
-                            }),
-                        }),
-                        "createdAt": "2026-04-07T09:00:00Z",
-                        "updatedAt": "2026-04-07T14:20:00Z",
-                        "audit": MappingProxyType({
-                            "pendingAt": "2026-04-07T09:00:00Z",
-                            "inTransitAt": "2026-04-07T09:45:00Z",
-                            "failedAt": "2026-04-07T14:20:00Z",
-                        }),
-                        "paymentCount": 1,
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Payout not found",
-                    "documentation": "Stedi returns `NotFoundException` when no payout has this identifier.",
-                    "input": MappingProxyType({
-                        "payoutId": "pyt_00000000-0000-4000-8000-000000000000",
-                    }),
-                    "error": MappingProxyType({
-                        "shapeId": "com.stedi.smithy.model.errors#NotFoundException",
-                        "content": MappingProxyType({
-                            "message": "Payout pyt_00000000-0000-4000-8000-000000000000 does not exist.",
-                        }),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-11-01/payouts/{payoutId}",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -19061,19 +12913,11 @@ GET_PAYOUT = Schema(
 LIST_PAYMENTS_INPUT = Schema.collection(
     id=ShapeID("stedi.treasury#ListPaymentsInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "pageSize": {
             "target": PAGE_SIZE,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#default"), value=100),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 500,
-                    })),
                 Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageSize"),
 
             ],
@@ -19114,9 +12958,6 @@ LIST_PAYMENTS_INPUT = Schema.collection(
         "checkNumber": {
             "target": STRING,
             "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                    })),
                 Trait.new(id=ShapeID("smithy.api#httpQuery"), value="checkNumber"),
 
             ],
@@ -19141,9 +12982,6 @@ LIST_PAYMENTS_INPUT = Schema.collection(
         "reassociationTraceNumber": {
             "target": STRING,
             "traits": [
-                Trait.new(id=ShapeID("smithy.api#length"), value=MappingProxyType({
-                        "min": 1,
-                    })),
                 Trait.new(id=ShapeID("smithy.api#httpQuery"), value="reassociationTraceNumber"),
 
             ],
@@ -19258,9 +13096,6 @@ PAYMENT = Schema.collection(
             "target": INTEGER,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 0,
-                    })),
 
             ],
         },
@@ -19286,10 +13121,6 @@ PAYMENTS = Schema.collection(
 LIST_PAYMENTS_OUTPUT = Schema.collection(
     id=ShapeID("stedi.treasury#ListPaymentsOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "nextPageToken": {
             "target": PAGE_TOKEN,
@@ -19310,306 +13141,11 @@ LIST_PAYMENTS = Schema(
     id=ShapeID("stedi.treasury#ListPayments"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
-                "items": "items",
-                "inputToken": "pageToken",
-                "outputToken": "nextPageToken",
-                "pageSize": "pageSize",
-            })),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "Treasury",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "List payments",
-                    "documentation": "Payments are returned newest first, ordered by creation date.",
-                    "input": MappingProxyType({
-                        "pageSize": 3,
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "pay_3a4b5c6d-7e8f-4a9b-8c0d-1e2f3a4b5c6d",
-                                "amount": "2400.00",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "payer": MappingProxyType({
-                                    "name": "Aetna",
-                                    "stediPayerId": "HPQRS",
-                                }),
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234570",
-                                        "effectiveDate": "2026-04-10",
-                                        "automaticallyResolvesAt": "2026-04-10T14:30:00Z",
-                                        "settlement": MappingProxyType({
-                                            "expectedFundsSettlementAt": "2026-04-10T14:30:00Z",
-                                            "schedule": "FUTURE_DATED",
-                                        }),
-                                    }),
-                                }),
-                                "companyName": "AETNA HEALTH INC",
-                                "description": "HCCLAIMPMT",
-                                "status": "PENDING",
-                                "transactionPurpose": "PAYMENT",
-                                "reassociationTraceNumber": "REASSO789",
-                                "reassociationTraceSegment": "TRN*1*REASSO789*1234567890~",
-                                "createdAt": "2026-04-08T08:00:00Z",
-                                "updatedAt": "2026-04-08T08:00:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-08T08:00:00Z",
-                                }),
-                                "payoutCount": 0,
-                            }),
-                            MappingProxyType({
-                                "id": "pay_1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
-                                "amount": "875.25",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "transaction": MappingProxyType({
-                                    "check": MappingProxyType({
-                                        "checkDepositId": "chk_7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
-                                        "checkNumber": "10482",
-                                    }),
-                                }),
-                                "status": "PENDING",
-                                "transactionPurpose": "PAYMENT",
-                                "reassociationTraceNumber": "10482",
-                                "createdAt": "2026-04-05T09:15:00Z",
-                                "updatedAt": "2026-04-05T09:15:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-05T09:15:00Z",
-                                }),
-                                "payoutCount": 0,
-                            }),
-                            MappingProxyType({
-                                "id": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
-                                "amount": "1250.00",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "payer": MappingProxyType({
-                                    "name": "Aetna",
-                                    "stediPayerId": "HPQRS",
-                                }),
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234567",
-                                        "effectiveDate": "2026-04-04",
-                                        "automaticallyResolvesAt": "2026-04-04T14:30:00Z",
-                                        "acceptance": MappingProxyType({
-                                            "acceptedAt": "2026-04-04T12:05:00Z",
-                                        }),
-                                        "settlement": MappingProxyType({
-                                            "expectedFundsSettlementAt": "2026-04-04T14:30:00Z",
-                                            "schedule": "SAME_DAY",
-                                        }),
-                                    }),
-                                }),
-                                "companyName": "AETNA HEALTH INC",
-                                "description": "HCCLAIMPMT",
-                                "status": "SETTLED",
-                                "transactionPurpose": "PAYMENT",
-                                "reassociationTraceNumber": "REASSO456",
-                                "reassociationTraceSegment": "TRN*1*REASSO456*1234567890~",
-                                "createdAt": "2026-04-04T12:00:00Z",
-                                "updatedAt": "2026-04-04T12:06:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-04T12:00:00Z",
-                                    "settledAt": "2026-04-04T12:05:00Z",
-                                }),
-                                "payoutCount": 1,
-                            }),
-                        ),
-                        "nextPageToken": "eyJpZCI6InBheV85ZjhlN2Q2Yy01YjRhLTRjM2QtOGUyZi0xYTBiOWM4ZDdlNmYifQ",
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "List payments for a billing entity",
-                    "documentation": "Filters combine, so this returns only the payments for one billing entity that are `SETTLED`.",
-                    "input": MappingProxyType({
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "status": "SETTLED",
-                        "pageSize": 50,
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
-                                "amount": "1250.00",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "payer": MappingProxyType({
-                                    "name": "Aetna",
-                                    "stediPayerId": "HPQRS",
-                                }),
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234567",
-                                        "effectiveDate": "2026-04-04",
-                                        "automaticallyResolvesAt": "2026-04-04T14:30:00Z",
-                                        "acceptance": MappingProxyType({
-                                            "acceptedAt": "2026-04-04T12:05:00Z",
-                                        }),
-                                        "settlement": MappingProxyType({
-                                            "expectedFundsSettlementAt": "2026-04-04T14:30:00Z",
-                                            "schedule": "SAME_DAY",
-                                        }),
-                                    }),
-                                }),
-                                "companyName": "AETNA HEALTH INC",
-                                "description": "HCCLAIMPMT",
-                                "status": "SETTLED",
-                                "transactionPurpose": "PAYMENT",
-                                "reassociationTraceNumber": "REASSO456",
-                                "reassociationTraceSegment": "TRN*1*REASSO456*1234567890~",
-                                "createdAt": "2026-04-04T12:00:00Z",
-                                "updatedAt": "2026-04-04T12:06:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-04T12:00:00Z",
-                                    "settledAt": "2026-04-04T12:05:00Z",
-                                }),
-                                "payoutCount": 1,
-                            }),
-                            MappingProxyType({
-                                "id": "pay_8b9c0d1e-2f3a-4b5c-8d6e-7f8a9b0c1d2e",
-                                "amount": "1500.00",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "transaction": MappingProxyType({
-                                    "check": MappingProxyType({
-                                        "checkDepositId": "chk_8c9d0e1f-2a3b-4c4d-8e5f-6a7b8c9d0e1f",
-                                        "checkNumber": "10483",
-                                    }),
-                                }),
-                                "status": "SETTLED",
-                                "transactionPurpose": "PAYMENT",
-                                "reassociationTraceNumber": "10483",
-                                "createdAt": "2026-04-03T09:20:00Z",
-                                "updatedAt": "2026-04-08T15:00:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-03T09:20:00Z",
-                                    "settledAt": "2026-04-08T15:00:00Z",
-                                }),
-                                "payoutCount": 1,
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "List the payments in a payout",
-                    "documentation": "Filter by `payoutId` to find the payments included in a payout.",
-                    "input": MappingProxyType({
-                        "payoutId": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
-                                "amount": "1250.00",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "payer": MappingProxyType({
-                                    "name": "Aetna",
-                                    "stediPayerId": "HPQRS",
-                                }),
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234567",
-                                        "effectiveDate": "2026-04-04",
-                                        "automaticallyResolvesAt": "2026-04-04T14:30:00Z",
-                                        "acceptance": MappingProxyType({
-                                            "acceptedAt": "2026-04-04T12:05:00Z",
-                                        }),
-                                        "settlement": MappingProxyType({
-                                            "expectedFundsSettlementAt": "2026-04-04T14:30:00Z",
-                                            "schedule": "SAME_DAY",
-                                        }),
-                                    }),
-                                }),
-                                "companyName": "AETNA HEALTH INC",
-                                "description": "HCCLAIMPMT",
-                                "status": "SETTLED",
-                                "transactionPurpose": "PAYMENT",
-                                "reassociationTraceNumber": "REASSO456",
-                                "reassociationTraceSegment": "TRN*1*REASSO456*1234567890~",
-                                "createdAt": "2026-04-04T12:00:00Z",
-                                "updatedAt": "2026-04-04T12:06:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-04T12:00:00Z",
-                                    "settledAt": "2026-04-04T12:05:00Z",
-                                }),
-                                "payoutCount": 1,
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "List verification transactions",
-                    "documentation": "The results include `VERIFICATION` transactions only when you filter for them with `transactionPurpose`.",
-                    "input": MappingProxyType({
-                        "transactionPurpose": "VERIFICATION",
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "pay_5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
-                                "amount": "0.02",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "payer": MappingProxyType({
-                                    "name": "Aetna",
-                                    "stediPayerId": "HPQRS",
-                                }),
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000029876543",
-                                        "effectiveDate": "2026-04-03",
-                                        "automaticallyResolvesAt": "2026-04-03T10:45:00Z",
-                                        "acceptance": MappingProxyType({
-                                            "acceptedAt": "2026-04-03T10:45:00Z",
-                                        }),
-                                        "settlement": MappingProxyType({
-                                            "expectedFundsSettlementAt": "2026-04-03T10:45:00Z",
-                                            "schedule": "SAME_DAY",
-                                        }),
-                                    }),
-                                }),
-                                "companyName": "AETNA HEALTH INC",
-                                "status": "SETTLED",
-                                "transactionPurpose": "VERIFICATION",
-                                "createdAt": "2026-04-03T08:00:00Z",
-                                "updatedAt": "2026-04-03T10:45:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-03T08:00:00Z",
-                                    "settledAt": "2026-04-03T10:45:00Z",
-                                }),
-                                "payoutCount": 0,
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Invalid page size",
-                    "documentation": "Stedi returns `ValidationException` when a parameter breaks its constraints, such as a `pageSize` above 500. `fieldList` names each invalid parameter.",
-                    "input": MappingProxyType({
-                        "pageSize": 1000,
-                    }),
-                    "allowConstraintErrors": True,
-                    "error": MappingProxyType({
-                        "shapeId": "smithy.framework#ValidationException",
-                        "content": MappingProxyType({
-                            "message": "1 validation error detected. Value at '/pageSize' failed to satisfy constraint: Member must be between 1 and 500, inclusive",
-                            "fieldList": (
-                                MappingProxyType({
-                                    "path": "/pageSize",
-                                    "message": "Value at '/pageSize' failed to satisfy constraint: Member must be between 1 and 500, inclusive",
-                                }),
-                            ),
-                        }),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-11-01/payments",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -19618,19 +13154,11 @@ LIST_PAYMENTS = Schema(
 LIST_PAYOUTS_INPUT = Schema.collection(
     id=ShapeID("stedi.treasury#ListPayoutsInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "pageSize": {
             "target": PAGE_SIZE,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#default"), value=100),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 500,
-                    })),
                 Trait.new(id=ShapeID("smithy.api#httpQuery"), value="pageSize"),
 
             ],
@@ -19777,9 +13305,6 @@ PAYOUT = Schema.collection(
             "target": INTEGER,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#required")),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 0,
-                    })),
 
             ],
         },
@@ -19801,10 +13326,6 @@ PAYOUTS = Schema.collection(
 LIST_PAYOUTS_OUTPUT = Schema.collection(
     id=ShapeID("stedi.treasury#ListPayoutsOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "nextPageToken": {
             "target": PAGE_TOKEN,
@@ -19825,253 +13346,11 @@ LIST_PAYOUTS = Schema(
     id=ShapeID("stedi.treasury#ListPayouts"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
-                "items": "items",
-                "inputToken": "pageToken",
-                "outputToken": "nextPageToken",
-                "pageSize": "pageSize",
-            })),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "Treasury",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "List payouts",
-                    "documentation": "Payouts are returned newest first, ordered by creation date.",
-                    "input": MappingProxyType({}),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "pyt_c4d5e6f7-a8b9-4c0d-8e1f-2a3b4c5d6e7f",
-                                "amount": "312.00",
-                                "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                                "status": "FAILED",
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234569",
-                                        "submission": MappingProxyType({
-                                            "effectiveDate": "2026-04-07",
-                                            "expectedFundsSettlementAt": "2026-04-07T17:00:00Z",
-                                            "expectedSettlementSchedule": "SAME_DAY",
-                                            "submittedAt": "2026-04-07T09:15:00Z",
-                                        }),
-                                        "acknowledgment": MappingProxyType({
-                                            "acknowledgedAt": "2026-04-07T09:45:00Z",
-                                        }),
-                                    }),
-                                }),
-                                "createdAt": "2026-04-07T09:00:00Z",
-                                "updatedAt": "2026-04-07T14:20:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-07T09:00:00Z",
-                                    "inTransitAt": "2026-04-07T09:45:00Z",
-                                    "failedAt": "2026-04-07T14:20:00Z",
-                                }),
-                                "paymentCount": 1,
-                            }),
-                            MappingProxyType({
-                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
-                                "amount": "1250.00",
-                                "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                                "status": "PENDING",
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234565",
-                                        "submission": MappingProxyType({
-                                            "effectiveDate": "2026-04-04",
-                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
-                                            "expectedSettlementSchedule": "SAME_DAY",
-                                            "submittedAt": "2026-04-04T12:30:00Z",
-                                        }),
-                                    }),
-                                }),
-                                "createdAt": "2026-04-04T12:06:00Z",
-                                "updatedAt": "2026-04-04T12:30:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-04T12:06:00Z",
-                                }),
-                                "paymentCount": 1,
-                            }),
-                            MappingProxyType({
-                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2912",
-                                "amount": "1042.75",
-                                "bankAccountId": "bnk_b1a2c3d5-e5f6-4a7b-8c9d-0e1f2a3b235d",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                                "status": "PAID_OUT",
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234568",
-                                        "submission": MappingProxyType({
-                                            "effectiveDate": "2026-04-04",
-                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
-                                            "expectedSettlementSchedule": "SAME_DAY",
-                                            "submittedAt": "2026-04-04T12:30:00Z",
-                                        }),
-                                        "acknowledgment": MappingProxyType({
-                                            "acknowledgedAt": "2026-04-04T13:00:00Z",
-                                        }),
-                                        "settlement": MappingProxyType({
-                                            "settledAt": "2026-04-04T17:00:00Z",
-                                        }),
-                                    }),
-                                }),
-                                "createdAt": "2026-04-04T12:00:00Z",
-                                "updatedAt": "2026-04-04T17:00:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-04T12:00:00Z",
-                                    "inTransitAt": "2026-04-04T13:00:00Z",
-                                    "paidOutAt": "2026-04-04T17:00:00Z",
-                                }),
-                                "paymentCount": 1,
-                            }),
-                            MappingProxyType({
-                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2910",
-                                "amount": "521.45",
-                                "bankAccountId": "bnk_b1a2c3d5-e5f6-4a7b-8c9d-0e1f2a3b235d",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                                "status": "IN_TRANSIT",
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234566",
-                                        "submission": MappingProxyType({
-                                            "effectiveDate": "2026-04-04",
-                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
-                                            "expectedSettlementSchedule": "SAME_DAY",
-                                            "submittedAt": "2026-04-04T12:30:00Z",
-                                        }),
-                                        "acknowledgment": MappingProxyType({
-                                            "acknowledgedAt": "2026-04-04T13:00:00Z",
-                                        }),
-                                    }),
-                                }),
-                                "createdAt": "2026-04-04T12:00:00Z",
-                                "updatedAt": "2026-04-04T13:00:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-04T12:00:00Z",
-                                    "inTransitAt": "2026-04-04T13:00:00Z",
-                                }),
-                                "paymentCount": 1,
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "List payouts for a billing entity",
-                    "documentation": "Filters combine, so this returns only the payouts for one billing entity that are `PAID_OUT`.",
-                    "input": MappingProxyType({
-                        "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                        "status": "PAID_OUT",
-                        "pageSize": 25,
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2912",
-                                "amount": "1042.75",
-                                "bankAccountId": "bnk_b1a2c3d5-e5f6-4a7b-8c9d-0e1f2a3b235d",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                                "status": "PAID_OUT",
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234568",
-                                        "submission": MappingProxyType({
-                                            "effectiveDate": "2026-04-04",
-                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
-                                            "expectedSettlementSchedule": "SAME_DAY",
-                                            "submittedAt": "2026-04-04T12:30:00Z",
-                                        }),
-                                        "acknowledgment": MappingProxyType({
-                                            "acknowledgedAt": "2026-04-04T13:00:00Z",
-                                        }),
-                                        "settlement": MappingProxyType({
-                                            "settledAt": "2026-04-04T17:00:00Z",
-                                        }),
-                                    }),
-                                }),
-                                "createdAt": "2026-04-04T12:00:00Z",
-                                "updatedAt": "2026-04-04T17:00:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-04T12:00:00Z",
-                                    "inTransitAt": "2026-04-04T13:00:00Z",
-                                    "paidOutAt": "2026-04-04T17:00:00Z",
-                                }),
-                                "paymentCount": 1,
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "List the payouts for a payment",
-                    "documentation": "Filter by `paymentId` to find the payouts that sent a payment's funds to the external bank account.",
-                    "input": MappingProxyType({
-                        "paymentId": "pay_9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "pyt_db6675c5-7b07-4af9-8c68-a54a336d2911",
-                                "amount": "1250.00",
-                                "bankAccountId": "bnk_a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
-                                "billingEntityId": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "externalBankAccountId": "eba_f1e2d3c4-b5a6-4f7e-8d9c-0b1a2f3e4d5c",
-                                "status": "PENDING",
-                                "transaction": MappingProxyType({
-                                    "ach": MappingProxyType({
-                                        "traceNumber": "021000021234565",
-                                        "submission": MappingProxyType({
-                                            "effectiveDate": "2026-04-04",
-                                            "expectedFundsSettlementAt": "2026-04-04T17:00:00Z",
-                                            "expectedSettlementSchedule": "SAME_DAY",
-                                            "submittedAt": "2026-04-04T12:30:00Z",
-                                        }),
-                                    }),
-                                }),
-                                "createdAt": "2026-04-04T12:06:00Z",
-                                "updatedAt": "2026-04-04T12:30:00Z",
-                                "audit": MappingProxyType({
-                                    "pendingAt": "2026-04-04T12:06:00Z",
-                                }),
-                                "paymentCount": 1,
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Invalid page size",
-                    "documentation": "Stedi returns `ValidationException` when a parameter breaks its constraints, such as a `pageSize` above 500. `fieldList` names each invalid parameter.",
-                    "input": MappingProxyType({
-                        "pageSize": 1000,
-                    }),
-                    "allowConstraintErrors": True,
-                    "error": MappingProxyType({
-                        "shapeId": "smithy.framework#ValidationException",
-                        "content": MappingProxyType({
-                            "message": "1 validation error detected. Value at '/pageSize' failed to satisfy constraint: Member must be between 1 and 500, inclusive",
-                            "fieldList": (
-                                MappingProxyType({
-                                    "path": "/pageSize",
-                                    "message": "Value at '/pageSize' failed to satisfy constraint: Member must be between 1 and 500, inclusive",
-                                }),
-                            ),
-                        }),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "GET",
                 "uri": "/2025-11-01/payouts",
                 "code": 200,
             })),
-        Trait.new(id=ShapeID("smithy.api#readonly")),
 
     ],
 
@@ -20080,10 +13359,6 @@ LIST_PAYOUTS = Schema(
 SEARCH_BILLING_ENTITIES_INPUT = Schema.collection(
     id=ShapeID("stedi.treasury#SearchBillingEntitiesInput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#input")),
-
-    ],
     members={
         "pageToken": {
             "target": PAGE_TOKEN,
@@ -20093,10 +13368,6 @@ SEARCH_BILLING_ENTITIES_INPUT = Schema.collection(
             "target": PAGE_SIZE,
             "traits": [
                 Trait.new(id=ShapeID("smithy.api#default"), value=100),
-                Trait.new(id=ShapeID("smithy.api#range"), value=MappingProxyType({
-                        "min": 1,
-                        "max": 500,
-                    })),
 
             ],
         },
@@ -20191,10 +13462,6 @@ BILLING_ENTITY_SUMMARIES = Schema.collection(
 SEARCH_BILLING_ENTITIES_OUTPUT = Schema.collection(
     id=ShapeID("stedi.treasury#SearchBillingEntitiesOutput"),
 
-    traits=[
-        Trait.new(id=ShapeID("smithy.api#output")),
-
-    ],
     members={
         "nextPageToken": {
             "target": PAGE_TOKEN,
@@ -20215,175 +13482,6 @@ SEARCH_BILLING_ENTITIES = Schema(
     id=ShapeID("stedi.treasury#SearchBillingEntities"),
     shape_type=ShapeType.OPERATION,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#paginated"), value=MappingProxyType({
-                "items": "items",
-                "inputToken": "pageToken",
-                "outputToken": "nextPageToken",
-                "pageSize": "pageSize",
-            })),
-        Trait.new(id=ShapeID("smithy.rules#staticContextParams"), value=MappingProxyType({
-                "ServiceComponent": MappingProxyType({
-                    "value": "Treasury",
-                }),
-            })),
-        Trait.new(id=ShapeID("smithy.api#examples"), value=(
-                MappingProxyType({
-                    "title": "Find a billing entity by EIN",
-                    "input": MappingProxyType({
-                        "taxId": "123456789",
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "dbaName": "Acme Family Medicine",
-                                "structure": MappingProxyType({
-                                    "organization": MappingProxyType({
-                                        "name": "Acme Medical Group LLC",
-                                    }),
-                                }),
-                                "taxId": MappingProxyType({
-                                    "ein": "123456789",
-                                }),
-                                "createdAt": "2026-03-01T10:00:00Z",
-                                "updatedAt": "2026-04-04T12:00:00Z",
-                                "capabilities": (
-                                    "PAYMENT",
-                                    "PAYOUT",
-                                ),
-                                "onboardingAttemptId": "onb_2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Find a sole proprietor by SSN",
-                    "documentation": "You search with the full SSN. The response masks all but its last 4 digits.",
-                    "input": MappingProxyType({
-                        "taxId": "987654321",
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "bil_7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a",
-                                "structure": MappingProxyType({
-                                    "soleProprietor": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                                "taxId": MappingProxyType({
-                                    "ssn": "*****4321",
-                                }),
-                                "createdAt": "2026-04-02T15:30:00Z",
-                                "updatedAt": "2026-04-02T15:30:00Z",
-                                "capabilities": (
-                                    "PAYMENT",
-                                ),
-                                "onboardingAttemptId": "onb_4d5e6f7a-8b9c-4d0e-8f1a-2b3c4d5e6f7a",
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Page through every billing entity",
-                    "documentation": "Send `pageSize` and `pageToken` in the request body, next to `taxId`. Without `taxId`, Stedi returns every billing entity in your account, newest first by creation date.",
-                    "input": MappingProxyType({
-                        "pageSize": 2,
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "bil_7d8e9f0a-1b2c-4d3e-8f4a-5b6c7d8e9f0a",
-                                "structure": MappingProxyType({
-                                    "soleProprietor": MappingProxyType({
-                                        "firstName": "Jane",
-                                        "lastName": "Doe",
-                                    }),
-                                }),
-                                "taxId": MappingProxyType({
-                                    "ssn": "*****4321",
-                                }),
-                                "createdAt": "2026-04-02T15:30:00Z",
-                                "updatedAt": "2026-04-02T15:30:00Z",
-                                "capabilities": (
-                                    "PAYMENT",
-                                ),
-                                "onboardingAttemptId": "onb_4d5e6f7a-8b9c-4d0e-8f1a-2b3c4d5e6f7a",
-                            }),
-                            MappingProxyType({
-                                "id": "bil_c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
-                                "dbaName": "Acme Family Medicine",
-                                "structure": MappingProxyType({
-                                    "organization": MappingProxyType({
-                                        "name": "Acme Medical Group LLC",
-                                    }),
-                                }),
-                                "taxId": MappingProxyType({
-                                    "ein": "123456789",
-                                }),
-                                "createdAt": "2026-03-01T10:00:00Z",
-                                "updatedAt": "2026-04-04T12:00:00Z",
-                                "capabilities": (
-                                    "PAYMENT",
-                                    "PAYOUT",
-                                ),
-                                "onboardingAttemptId": "onb_2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
-                            }),
-                        ),
-                        "nextPageToken": "McVPKfSSHLFr4wob_6Yp0GQJsEKYOf67E8cTh1Cl4Dx6yRxroalK-C3LGhv_pnjSNA3-Qc8g4-9ykBWQVPTtbmffT2L13lixPsRMWPbmL4NjDL8P",
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Get the next page of billing entities",
-                    "documentation": "Send the `nextPageToken` value from the previous response as `pageToken` in the request body. The last page has no `nextPageToken`.",
-                    "input": MappingProxyType({
-                        "pageSize": 2,
-                        "pageToken": "McVPKfSSHLFr4wob_6Yp0GQJsEKYOf67E8cTh1Cl4Dx6yRxroalK-C3LGhv_pnjSNA3-Qc8g4-9ykBWQVPTtbmffT2L13lixPsRMWPbmL4NjDL8P",
-                    }),
-                    "output": MappingProxyType({
-                        "items": (
-                            MappingProxyType({
-                                "id": "bil_3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
-                                "structure": MappingProxyType({
-                                    "organization": MappingProxyType({
-                                        "name": "Riverside Pediatrics PC",
-                                    }),
-                                }),
-                                "taxId": MappingProxyType({
-                                    "ein": "234567890",
-                                }),
-                                "createdAt": "2026-02-10T14:00:00Z",
-                                "updatedAt": "2026-02-10T14:00:00Z",
-                                "capabilities": (
-                                    "PAYMENT",
-                                ),
-                                "onboardingAttemptId": "onb_5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
-                            }),
-                        ),
-                    }),
-                }),
-                MappingProxyType({
-                    "title": "Invalid tax ID",
-                    "documentation": "Stedi returns `ValidationException` when a property breaks its constraints, such as a `taxId` that contains dashes. `fieldList` names each invalid property.",
-                    "input": MappingProxyType({
-                        "taxId": "98-7654321",
-                    }),
-                    "allowConstraintErrors": True,
-                    "error": MappingProxyType({
-                        "shapeId": "smithy.framework#ValidationException",
-                        "content": MappingProxyType({
-                            "message": "1 validation error detected. Value at '/taxId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^\\d{9}$",
-                            "fieldList": (
-                                MappingProxyType({
-                                    "path": "/taxId",
-                                    "message": "Value at '/taxId' failed to satisfy constraint: Member must satisfy regular expression pattern: ^\\d{9}$",
-                                }),
-                            ),
-                        }),
-                    }),
-                }),
-            )),
         Trait.new(id=ShapeID("smithy.api#http"), value=MappingProxyType({
                 "method": "POST",
                 "uri": "/2025-11-01/billing-entities/search",
@@ -20398,109 +13496,115 @@ STEDI = Schema(
     id=ShapeID("com.stedi.sdk#Stedi"),
     shape_type=ShapeType.SERVICE,
     traits=[
-        Trait.new(id=ShapeID("smithy.api#title"), value="Stedi"),
         Trait.new(id=ShapeID("smithy.api#httpApiKeyAuth"), value=MappingProxyType({
                 "scheme": "Key",
                 "name": "Authorization",
                 "in": "header",
             })),
-        Trait.new(id=ShapeID("smithy.rules#endpointRuleSet"), value=MappingProxyType({
+        Trait.new(id=ShapeID("smithy.rules#endpointBdd"), value=MappingProxyType({
                 "version": "1.3",
                 "parameters": MappingProxyType({
                     "Endpoint": MappingProxyType({
                         "builtIn": "SDK::Endpoint",
-                        "type": "String",
                         "required": False,
+                        "type": "string",
                     }),
                     "ServiceComponent": MappingProxyType({
-                        "type": "String",
                         "required": True,
+                        "type": "string",
                     }),
                 }),
-                "rules": (
+                "conditions": (
                     MappingProxyType({
-                        "conditions": (
+                        "fn": "isSet",
+                        "argv": (
                             MappingProxyType({
-                                "fn": "isSet",
-                                "argv": (
-                                    MappingProxyType({
-                                        "ref": "Endpoint",
-                                    }),
-                                ),
+                                "ref": "Endpoint",
                             }),
                         ),
+                    }),
+                    MappingProxyType({
+                        "fn": "stringEquals",
+                        "argv": (
+                            MappingProxyType({
+                                "ref": "ServiceComponent",
+                            }),
+                            "EventsService",
+                        ),
+                    }),
+                    MappingProxyType({
+                        "fn": "stringEquals",
+                        "argv": (
+                            MappingProxyType({
+                                "ref": "ServiceComponent",
+                            }),
+                            "SdkClaimsService",
+                        ),
+                    }),
+                    MappingProxyType({
+                        "fn": "stringEquals",
+                        "argv": (
+                            MappingProxyType({
+                                "ref": "ServiceComponent",
+                            }),
+                            "SdkEligibilityCheckService",
+                        ),
+                    }),
+                    MappingProxyType({
+                        "fn": "stringEquals",
+                        "argv": (
+                            MappingProxyType({
+                                "ref": "ServiceComponent",
+                            }),
+                            "Treasury",
+                        ),
+                    }),
+                ),
+                "results": (
+                    MappingProxyType({
+                        "conditions": (),
                         "endpoint": MappingProxyType({
                             "url": MappingProxyType({
                                 "ref": "Endpoint",
                             }),
+                            "properties": MappingProxyType({}),
+                            "headers": MappingProxyType({}),
                         }),
                         "type": "endpoint",
                     }),
                     MappingProxyType({
-                        "conditions": (
-                            MappingProxyType({
-                                "fn": "stringEquals",
-                                "argv": (
-                                    MappingProxyType({
-                                        "ref": "ServiceComponent",
-                                    }),
-                                    "EventsService",
-                                ),
-                            }),
-                        ),
+                        "conditions": (),
                         "endpoint": MappingProxyType({
                             "url": "https://events.us.stedi.com",
+                            "properties": MappingProxyType({}),
+                            "headers": MappingProxyType({}),
                         }),
                         "type": "endpoint",
                     }),
                     MappingProxyType({
-                        "conditions": (
-                            MappingProxyType({
-                                "fn": "stringEquals",
-                                "argv": (
-                                    MappingProxyType({
-                                        "ref": "ServiceComponent",
-                                    }),
-                                    "SdkClaimsService",
-                                ),
-                            }),
-                        ),
+                        "conditions": (),
                         "endpoint": MappingProxyType({
                             "url": "https://claims.us.stedi.com",
+                            "properties": MappingProxyType({}),
+                            "headers": MappingProxyType({}),
                         }),
                         "type": "endpoint",
                     }),
                     MappingProxyType({
-                        "conditions": (
-                            MappingProxyType({
-                                "fn": "stringEquals",
-                                "argv": (
-                                    MappingProxyType({
-                                        "ref": "ServiceComponent",
-                                    }),
-                                    "SdkEligibilityCheckService",
-                                ),
-                            }),
-                        ),
+                        "conditions": (),
                         "endpoint": MappingProxyType({
                             "url": "https://healthcare.us.stedi.com",
+                            "properties": MappingProxyType({}),
+                            "headers": MappingProxyType({}),
                         }),
                         "type": "endpoint",
                     }),
                     MappingProxyType({
-                        "conditions": (
-                            MappingProxyType({
-                                "fn": "stringEquals",
-                                "argv": (
-                                    MappingProxyType({
-                                        "ref": "ServiceComponent",
-                                    }),
-                                    "Treasury",
-                                ),
-                            }),
-                        ),
+                        "conditions": (),
                         "endpoint": MappingProxyType({
                             "url": "https://treasury.us.stedi.com",
+                            "properties": MappingProxyType({}),
+                            "headers": MappingProxyType({}),
                         }),
                         "type": "endpoint",
                     }),
@@ -20510,11 +13614,10 @@ STEDI = Schema(
                         "type": "error",
                     }),
                 ),
+                "root": 2,
+                "nodeCount": 6,
+                "nodes": "/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQX14QIAAAAEAAAAAgX14QMAAAAFAAAAAwX14QQAAAAGAAAABAX14QUF9eEG",
             })),
-        Trait.new(id=ShapeID("smithy.api#auth"), value=(
-                "smithy.api#httpApiKeyAuth",
-                "smithy.api#httpBearerAuth",
-            )),
         Trait.new(id=ShapeID("aws.protocols#restJson1")),
         Trait.new(id=ShapeID("smithy.api#httpBearerAuth")),
         Trait.new(id=ShapeID("smithy.api#cors"), value=MappingProxyType({

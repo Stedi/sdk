@@ -431,82 +431,6 @@ export type ProfessionalClaimSubmissionClaimFrequencyCode =
  * @public
  * @enum
  */
-export const ProfessionalClaimSubmissionGenderCode = {
-  /**
-   * Female.
-   */
-  FEMALE: "FEMALE",
-  /**
-   * Male.
-   */
-  MALE: "MALE",
-  /**
-   * Unknown. Use when the person declines to answer or does not identify as male or female. Note that some payers may reject the claim if the sex doesn't match what they have in their member records.
-   */
-  UNKNOWN: "UNKNOWN",
-} as const;
-/**
- * @public
- */
-export type ProfessionalClaimSubmissionGenderCode =
-  (typeof ProfessionalClaimSubmissionGenderCode)[keyof typeof ProfessionalClaimSubmissionGenderCode];
-
-/**
- * @public
- * @enum
- */
-export const ProfessionalClaimSubmissionInsuranceType = {
-  /**
-   * CHAMPVA, the Civilian Health and Medical Program of the Department of Veterans Affairs, which covers spouses and dependents of certain disabled or deceased veterans.
-   */
-  CHAMPVA: "CHAMPVA",
-  /**
-   * Workers' compensation, FECA, or Black Lung coverage for workers injured on the job. FECA stands for the Federal Employees' Compensation Act.
-   */
-  FECA_BLK_LUNG: "FECA_BLK_LUNG",
-  /**
-   * Medicaid.
-   */
-  MEDICAID: "MEDICAID",
-  /**
-   * Original Medicare. Don't use this for Medicare Advantage plans – use `OTHER` instead.
-   */
-  MEDICARE: "MEDICARE",
-  /**
-   * Any other plan type, including commercial payers and Medicare Advantage. Use this for most claims.
-   */
-  OTHER: "OTHER",
-  /**
-   * TRICARE, the U.S. Department of Defense's health care program for military members and their families.
-   */
-  TRICARE: "TRICARE",
-} as const;
-/**
- * @public
- */
-export type ProfessionalClaimSubmissionInsuranceType =
-  (typeof ProfessionalClaimSubmissionInsuranceType)[keyof typeof ProfessionalClaimSubmissionInsuranceType];
-
-/**
- * @public
- * @enum
- */
-export const ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = {
-  /**
-   * The payer is the primary payer for this claim.
-   */
-  PRIMARY: "PRIMARY",
-} as const;
-/**
- * @public
- */
-export type ProfessionalClaimSubmissionPaymentResponsibilityLevelCode =
-  (typeof ProfessionalClaimSubmissionPaymentResponsibilityLevelCode)[keyof typeof ProfessionalClaimSubmissionPaymentResponsibilityLevelCode];
-
-/**
- * @public
- * @enum
- */
 export const ProfessionalClaimSubmissionClaimFilingIndicator = {
   /**
    * Automobile medical coverage.
@@ -606,6 +530,82 @@ export const ProfessionalClaimSubmissionClaimFilingIndicator = {
  */
 export type ProfessionalClaimSubmissionClaimFilingIndicator =
   (typeof ProfessionalClaimSubmissionClaimFilingIndicator)[keyof typeof ProfessionalClaimSubmissionClaimFilingIndicator];
+
+/**
+ * @public
+ * @enum
+ */
+export const ProfessionalClaimSubmissionGenderCode = {
+  /**
+   * Female.
+   */
+  FEMALE: "FEMALE",
+  /**
+   * Male.
+   */
+  MALE: "MALE",
+  /**
+   * Unknown. Use when the person declines to answer or does not identify as male or female. Note that some payers may reject the claim if the sex doesn't match what they have in their member records.
+   */
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type ProfessionalClaimSubmissionGenderCode =
+  (typeof ProfessionalClaimSubmissionGenderCode)[keyof typeof ProfessionalClaimSubmissionGenderCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const ProfessionalClaimSubmissionInsuranceType = {
+  /**
+   * CHAMPVA, the Civilian Health and Medical Program of the Department of Veterans Affairs, which covers spouses and dependents of certain disabled or deceased veterans.
+   */
+  CHAMPVA: "CHAMPVA",
+  /**
+   * Workers' compensation, FECA, or Black Lung coverage for workers injured on the job. FECA stands for the Federal Employees' Compensation Act.
+   */
+  FECA_BLK_LUNG: "FECA_BLK_LUNG",
+  /**
+   * Medicaid.
+   */
+  MEDICAID: "MEDICAID",
+  /**
+   * Original Medicare. Don't use this for Medicare Advantage plans - use `OTHER` instead.
+   */
+  MEDICARE: "MEDICARE",
+  /**
+   * Any other plan type, including commercial payers and Medicare Advantage. Use this for most claims.
+   */
+  OTHER: "OTHER",
+  /**
+   * TRICARE, the U.S. Department of Defense's health care program for military members and their families.
+   */
+  TRICARE: "TRICARE",
+} as const;
+/**
+ * @public
+ */
+export type ProfessionalClaimSubmissionInsuranceType =
+  (typeof ProfessionalClaimSubmissionInsuranceType)[keyof typeof ProfessionalClaimSubmissionInsuranceType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ProfessionalClaimSubmissionPaymentResponsibilityLevelCode = {
+  /**
+   * The payer is the primary payer for this claim.
+   */
+  PRIMARY: "PRIMARY",
+} as const;
+/**
+ * @public
+ */
+export type ProfessionalClaimSubmissionPaymentResponsibilityLevelCode =
+  (typeof ProfessionalClaimSubmissionPaymentResponsibilityLevelCode)[keyof typeof ProfessionalClaimSubmissionPaymentResponsibilityLevelCode];
 
 /**
  * @public
@@ -970,7 +970,7 @@ export const ClaimStatus = {
    */
   PROCESSED: "PROCESSED",
   /**
-   * A clearinghouse or the payer received the claim but hasn't yet accepted or rejected it.
+   * The payer received the claim but hasn't yet accepted or rejected it.
    */
   RECEIVED: "RECEIVED",
   /**
@@ -978,7 +978,7 @@ export const ClaimStatus = {
    */
   REJECTED: "REJECTED",
   /**
-   * You submitted the claim. No clearinghouse or payer has acknowledged it yet.
+   * You submitted the claim. The payer hasn't acknowledged it yet.
    */
   SUBMITTED: "SUBMITTED",
   /**

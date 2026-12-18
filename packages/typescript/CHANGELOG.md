@@ -2,6 +2,28 @@
 
 All notable changes to the Stedi SDK are documented here.
 
+## [1.3.0](https://github.com/Stedi/sdk/compare/v1.2.0...v1.3.0) — 2026-12-18
+
+### Added
+
+#### Claims
+
+- Adds the `TemporarilyUnavailableException` error type to `CreateProfessionalClaimSubmission`, `GetProfessionalClaimSubmission`, `ValidateProfessionalClaimSubmission`, `GetClaim`, `GetClaimTimeline`, and `ListClaims`.
+  - `TemporarilyUnavailableException` (HTTP `503`): Stedi returns this error when the service is temporarily unable to handle the request. The SDK automatically retries it with backoff. When Stedi can estimate the wait, `retryAfterSeconds` gives the number of seconds to wait before you retry.
+- Adds `claimFilingIndicator` to `ProfessionalClaimSubmissionInsured` in `CreateProfessionalClaimSubmission`, `ValidateProfessionalClaimSubmission`, and `GetProfessionalClaimSubmission`. When `insuranceType` is `OTHER`, use it to send the plan's exact type, such as `COMMERCIAL_INSURANCE`. Without it, Stedi sends `ZZ` (Mutually Defined), which some payers reject. With any other `insuranceType`, omit it or set the value that matches `insuranceType`, or Stedi rejects the request.
+- Adds `references` to the `CreateProfessionalClaimSubmission` response. It lists the identifiers Stedi sent to the payer for each service line and attachment, including the attachment control numbers Stedi generates for files you uploaded through Stedi. Use an attachment control number to find the attachment in the payer's portal. Stedi returns `references` only when it sends the claim to the payer.
+
+### Changed
+
+#### Claims
+
+- Changes when a claim's `status` moves from `SUBMITTED` to `RECEIVED` in `GetClaim`, `GetClaimTimeline`, and `ListClaims`. Only a receipt acknowledgment from the payer moves it. A receipt acknowledgment from Stedi or an intermediary clearinghouse leaves the claim `SUBMITTED`.
+- Improves documentation for the following properties:
+  - `attachmentId` on each attachment: For [paper claims](https://www.stedi.com/docs/healthcare/submit-paper-claims), the attachment must be a PDF, or Stedi rejects the claim with an HTTP `400` error.
+  - `id` on the payer: Stedi routes a request that uses a [payer ID alias](https://www.stedi.com/docs/healthcare/supported-payers#payer-id-aliases) to the correct payer, so you don't need to maintain your own mapping of payer IDs.
+- Relaxes the format of amounts and unit counts in professional claim submissions to match the X12 decimal syntax. They can now be negative and have any number of decimal places, and Stedi rejects a value longer than 17 characters.
+- Updates the `CreateProfessionalClaimSubmission`, `GetProfessionalClaimSubmission`, and `ValidateProfessionalClaimSubmission` examples to set `claimFilingIndicator` on the insured.
+
 ## [1.2.0](https://github.com/Stedi/sdk/compare/v1.1.0...v1.2.0) — 2026-12-04
 
 ### Added

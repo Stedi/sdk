@@ -73,6 +73,25 @@ export declare class InvalidRequestException extends __BaseException {
     constructor(opts: __ExceptionOptionType<InvalidRequestException, __BaseException>);
 }
 /**
+ * The service is temporarily unable to handle the request. Retry with backoff.
+ * @public
+ */
+export declare class TemporarilyUnavailableException extends __BaseException {
+    static readonly shapeId: string;
+    readonly name: "TemporarilyUnavailableException";
+    readonly $fault: "server";
+    $retryable: {};
+    /**
+     * The number of seconds to wait before retrying. Absent when the service cannot estimate it.
+     * @public
+     */
+    retryAfterSeconds?: number | undefined;
+    /**
+     * @internal
+     */
+    constructor(opts: __ExceptionOptionType<TemporarilyUnavailableException, __BaseException>);
+}
+/**
  * The caller has exceeded a rate limit. Retry with backoff.
  * @public
  */

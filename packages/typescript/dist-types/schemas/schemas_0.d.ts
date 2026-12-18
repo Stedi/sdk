@@ -13,6 +13,7 @@ export declare var ForbiddenException$: StaticErrorSchema;
 export declare var InternalServerException$: StaticErrorSchema;
 export declare var InvalidRequestException$: StaticErrorSchema;
 export declare var NotFoundException$: StaticErrorSchema;
+export declare var TemporarilyUnavailableException$: StaticErrorSchema;
 export declare var TooManyRequestsException$: StaticErrorSchema;
 export declare var ValidationException$: StaticErrorSchema;
 /**
@@ -68,6 +69,9 @@ export declare var ProfessionalClaimSubmissionSupervisingProviderIdentifiers$: S
 export declare var ValidateProfessionalClaimSubmissionInput$: StaticStructureSchema;
 export declare var ValidateProfessionalClaimSubmissionOutput$: StaticStructureSchema;
 export declare var ClaimDateRange$: StaticStructureSchema;
+export declare var ClaimSubmissionAttachmentReference$: StaticStructureSchema;
+export declare var ClaimSubmissionReferences$: StaticStructureSchema;
+export declare var ClaimSubmissionServiceLineReference$: StaticStructureSchema;
 export declare var ClaimAcknowledgmentSummary$: StaticStructureSchema;
 export declare var ClaimPatientName$: StaticStructureSchema;
 export declare var ClaimPaymentInformationSummary$: StaticStructureSchema;

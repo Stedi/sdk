@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ProfessionalClaimSubmissionReferringProviderIdentifiers$ = exports.ProfessionalClaimSubmissionReferringProvider$ = exports.ProfessionalClaimSubmissionReferenceNumbers$ = exports.ProfessionalClaimSubmissionPurchasedServiceProviderIdentifiers$ = exports.ProfessionalClaimSubmissionPurchasedServiceProvider$ = exports.ProfessionalClaimSubmissionPurchasedService$ = exports.ProfessionalClaimSubmissionProcedureCode$ = exports.ProfessionalClaimSubmissionPersonName$ = exports.ProfessionalClaimSubmissionPayer$ = exports.ProfessionalClaimSubmissionPatientCondition$ = exports.ProfessionalClaimSubmissionPatient$ = exports.ProfessionalClaimSubmissionOtherPayer$ = exports.ProfessionalClaimSubmissionOtherInsuredAuthorization$ = exports.ProfessionalClaimSubmissionOtherInsured$ = exports.ProfessionalClaimSubmissionOrderingProviderIdentifiers$ = exports.ProfessionalClaimSubmissionOrderingProvider$ = exports.ProfessionalClaimSubmissionInsured$ = exports.ProfessionalClaimSubmissionEncounter$ = exports.ProfessionalClaimSubmissionDrugIdentification$ = exports.ProfessionalClaimSubmissionDateRange$ = exports.ProfessionalClaimSubmissionData$ = exports.ProfessionalClaimSubmissionContact$ = exports.ProfessionalClaimSubmissionClinicalDates$ = exports.ProfessionalClaimSubmissionBillingProviderIdentifiers$ = exports.ProfessionalClaimSubmissionBillingProvider$ = exports.ProfessionalClaimSubmissionBilling$ = exports.ProfessionalClaimSubmissionAuthorization$ = exports.ProfessionalClaimSubmissionAttachment$ = exports.ProfessionalClaimSubmissionAddress$ = exports.GetProfessionalClaimSubmissionOutput$ = exports.GetProfessionalClaimSubmissionInput$ = exports.CreateProfessionalClaimSubmissionOutput$ = exports.CreateProfessionalClaimSubmissionInput$ = exports.ClaimRejectionError$ = exports.errorTypeRegistries = exports.ValidationException$ = exports.TooManyRequestsException$ = exports.NotFoundException$ = exports.InvalidRequestException$ = exports.InternalServerException$ = exports.ForbiddenException$ = exports.ContentTooLargeException$ = exports.ConflictException$ = exports.AuthenticationFailedException$ = exports.EventDestinationsLimitExceededException$ = exports.EligibilityCheckThrottledException$ = exports.EligibilityCheckSerializationException$ = exports.EligibilityCheckNonUsOriginException$ = exports.EligibilityCheckInvalidParticipantException$ = exports.StediServiceException$ = void 0;
-exports.EligibilityCheckBenefitDisclaimer$ = exports.EligibilityCheckBenefitDescription$ = exports.EligibilityCheckAddress$ = exports.EligibilityCheckAdditionalInformationWithName$ = exports.EligibilityCheckRequestSubscriberPersonName$ = exports.EligibilityCheckRequestSubscriberAddress$ = exports.EligibilityCheckRequestSubscriberAdditionalInformation$ = exports.EligibilityCheckRequestSubscriber$ = exports.EligibilityCheckRequestStateLicense$ = exports.EligibilityCheckRequestService$ = exports.EligibilityCheckRequestProviderPersonName$ = exports.EligibilityCheckRequestProviderAdditionalInformation$ = exports.EligibilityCheckRequestProvider$ = exports.EligibilityCheckRequestPlaceOfService$ = exports.EligibilityCheckRequestEntityProvider$ = exports.EligibilityCheckRequestEncounterDates$ = exports.EligibilityCheckRequestEncounterAdditionalInformation$ = exports.EligibilityCheckRequestEncounter$ = exports.EligibilityCheckRequestDependentPersonName$ = exports.EligibilityCheckRequestDependentName$ = exports.EligibilityCheckRequestDependentAdditionalInformation$ = exports.EligibilityCheckRequestDependent$ = exports.EligibilityCheckRequestAddress$ = exports.EligibilityCheckWarning$ = exports.CreateEligibilityCheckOutput$ = exports.CreateEligibilityCheckInput$ = exports.ListClaimsOutput$ = exports.ListClaimsInput$ = exports.GetClaimTimelineOutput$ = exports.GetClaimTimelineInput$ = exports.GetClaimOutput$ = exports.GetClaimInput$ = exports.ClaimSummary$ = exports.ClaimSubmissionSummary$ = exports.ClaimPaymentInformationSummary$ = exports.ClaimPatientName$ = exports.ClaimAcknowledgmentSummary$ = exports.ClaimDateRange$ = exports.ValidateProfessionalClaimSubmissionOutput$ = exports.ValidateProfessionalClaimSubmissionInput$ = exports.ProfessionalClaimSubmissionSupervisingProviderIdentifiers$ = exports.ProfessionalClaimSubmissionSupervisingProvider$ = exports.ProfessionalClaimSubmissionSubmitter$ = exports.ProfessionalClaimSubmissionServiceLinePriorAuthorizationNumber$ = exports.ProfessionalClaimSubmissionServiceLine$ = exports.ProfessionalClaimSubmissionServiceFacilityIdentifiers$ = exports.ProfessionalClaimSubmissionServiceFacility$ = exports.ProfessionalClaimSubmissionResubmission$ = exports.ProfessionalClaimSubmissionRenderingProviderIdentifiers$ = exports.ProfessionalClaimSubmissionRenderingProvider$ = void 0;
-exports.EligibilityCheckSecondSurgicalOpinionRequired$ = exports.EligibilityCheckResponseError$ = exports.EligibilityCheckReserve$ = exports.EligibilityCheckRelatedEntity$ = exports.EligibilityCheckQuantity$ = exports.EligibilityCheckQualifiedPersonName$ = exports.EligibilityCheckProviderAdditionalInformation$ = exports.EligibilityCheckProvider$ = exports.EligibilityCheckPriorYearsHistory$ = exports.EligibilityCheckPrimaryCareProvider$ = exports.EligibilityCheckPreExistingCondition$ = exports.EligibilityCheckPlan$ = exports.EligibilityCheckPlaceOfService$ = exports.EligibilityCheckPersonName$ = exports.EligibilityCheckPayer$ = exports.EligibilityCheckPatientAttributeDateRanges$ = exports.EligibilityCheckOutOfPocket$ = exports.EligibilityCheckOtherSourceOfData$ = exports.EligibilityCheckOtherOrAdditionalPayer$ = exports.EligibilityCheckNotDeemedMedicalNecessity$ = exports.EligibilityCheckNonCovered$ = exports.EligibilityCheckNetwork$ = exports.EligibilityCheckMeta$ = exports.EligibilityCheckManagedCareCoordinator$ = exports.EligibilityCheckMaintenance$ = exports.EligibilityCheckLimitation$ = exports.EligibilityCheckInvalidEntryReason$ = exports.EligibilityCheckInvalidEntries$ = exports.EligibilityCheckInvalidBenefit$ = exports.EligibilityCheckHealthCareFacility$ = exports.EligibilityCheckExclusion$ = exports.EligibilityCheckEntityProvider$ = exports.EligibilityCheckEligibilityStatus$ = exports.EligibilityCheckEligibilityAndBenefitDateRanges$ = exports.EligibilityCheckEligibilityAndBenefitAdditionalInformation$ = exports.EligibilityCheckDiagnosisCode$ = exports.EligibilityCheckDiagnosis$ = exports.EligibilityCheckDependentAdditionalInformation$ = exports.EligibilityCheckDependent$ = exports.EligibilityCheckDeductible$ = exports.EligibilityCheckDateRange$ = exports.EligibilityCheckCoverageBasis$ = exports.EligibilityCheckCostContainment$ = exports.EligibilityCheckCoPayment$ = exports.EligibilityCheckContactFollowingEntityForInformation$ = exports.EligibilityCheckContact$ = exports.EligibilityCheckCoInsurance$ = exports.EligibilityCheckCardReportedStolen$ = exports.EligibilityCheckCannotProcess$ = exports.EligibilityCheckBenefits$ = void 0;
-exports.ListPayoutsOutput$ = exports.ListPayoutsInput$ = exports.ListPaymentsOutput$ = exports.ListPaymentsInput$ = exports.GetPayoutOutput$ = exports.GetPayoutInput$ = exports.GetPaymentOutput$ = exports.GetPaymentInput$ = exports.GetBillingEntityOutput$ = exports.GetBillingEntityInput$ = exports.BillingEntitySummary$ = exports.ValidationExceptionField$ = exports.ValidationFailure$ = exports.UpdateEventDestinationOutput$ = exports.UpdateEventDestinationInput$ = exports.RotateEventDestinationSecretOutput$ = exports.RotateEventDestinationSecretInput$ = exports.ListEventDestinationsOutput$ = exports.ListEventDestinationsInput$ = exports.ListEventDestinationEventsOutput$ = exports.ListEventDestinationEventsInput$ = exports.GetEventDestinationSecretOutput$ = exports.GetEventDestinationSecretInput$ = exports.GetEventDestinationOutput$ = exports.GetEventDestinationInput$ = exports.GetEventDestinationEventOutput$ = exports.GetEventDestinationEventInput$ = exports.EventDestinationsV1EventPayload$ = exports.EventDestinationsEventSummary$ = exports.EventDestinationsEventPayloadResourceRef$ = exports.EventDestinationsDestinationSummary$ = exports.DeleteEventDestinationOutput$ = exports.DeleteEventDestinationInput$ = exports.CreateEventDestinationOutput$ = exports.CreateEventDestinationInput$ = exports.EligibilityCheckUnlimited$ = exports.EligibilityCheckSubscriberTraceNumber$ = exports.EligibilityCheckSubscriberAdditionalInformation$ = exports.EligibilityCheckSubscriber$ = exports.EligibilityCheckStateLicense$ = exports.EligibilityCheckSpendDown$ = exports.EligibilityCheckServicesRestrictedToFollowingProvider$ = exports.EligibilityCheckServiceOrProcedure$ = exports.EligibilityCheckServiceDeliveryLimitQuantity$ = exports.EligibilityCheckServiceDeliveryLimitPeriod$ = exports.EligibilityCheckServiceDeliveryLimitFrequency$ = exports.EligibilityCheckServiceDeliveryLimitDelivery$ = exports.EligibilityCheckServiceDeliveryLimit$ = exports.EligibilityCheckServiceCodeRange$ = exports.EligibilityCheckServiceCode$ = void 0;
-exports.UpdateEventDestination$ = exports.RotateEventDestinationSecret$ = exports.ListEventDestinations$ = exports.ListEventDestinationEvents$ = exports.GetEventDestinationSecret$ = exports.GetEventDestinationEvent$ = exports.GetEventDestination$ = exports.DeleteEventDestination$ = exports.CreateEventDestination$ = exports.CreateEligibilityCheck$ = exports.ListClaims$ = exports.GetClaimTimeline$ = exports.GetClaim$ = exports.ValidateProfessionalClaimSubmission$ = exports.GetProfessionalClaimSubmission$ = exports.CreateProfessionalClaimSubmission$ = exports.PayoutTransaction$ = exports.PaymentTransaction$ = exports.EntityStructure$ = exports.BillingEntityTaxId$ = exports.EventDestinationsEventPayload$ = exports.EligibilityCheckServiceLimit$ = exports.EligibilityCheckPersonOrOrganizationName$ = exports.EligibilityCheckRequestSubscriberName$ = exports.EligibilityCheckRequestProviderName$ = exports.ClaimTimelineEvent$ = exports.ProfessionalClaimSubmissionTaxId$ = exports.ProfessionalClaimSubmissionQualifiedPersonName$ = exports.ProfessionalClaimSubmissionQualifiedOrganizationName$ = exports.ProfessionalClaimSubmissionQualifiedName$ = exports.ProfessionalClaimSubmissionPrescriptionOrCompoundDrugAssociationNumber$ = exports.ProfessionalClaimSubmissionOtherPayerId$ = exports.ProfessionalClaimSubmissionClaimNote$ = exports.SoleProprietorName$ = exports.SearchBillingEntitiesOutput$ = exports.SearchBillingEntitiesInput$ = exports.PayoutAudit$ = exports.PayoutAchTransaction$ = exports.PayoutAchSubmission$ = exports.PayoutAchSettlement$ = exports.PayoutAchAcknowledgment$ = exports.Payout$ = exports.PaymentPayerSummary$ = exports.PaymentCheckTransaction$ = exports.PaymentAudit$ = exports.PaymentAchTransaction$ = exports.PaymentAchSettlement$ = exports.PaymentAchAcceptance$ = exports.Payment$ = exports.OrganizationName$ = void 0;
-exports.SearchBillingEntities$ = exports.ListPayouts$ = exports.ListPayments$ = exports.GetPayout$ = exports.GetPayment$ = exports.GetBillingEntity$ = void 0;
+exports.ProfessionalClaimSubmissionReferringProvider$ = exports.ProfessionalClaimSubmissionReferenceNumbers$ = exports.ProfessionalClaimSubmissionPurchasedServiceProviderIdentifiers$ = exports.ProfessionalClaimSubmissionPurchasedServiceProvider$ = exports.ProfessionalClaimSubmissionPurchasedService$ = exports.ProfessionalClaimSubmissionProcedureCode$ = exports.ProfessionalClaimSubmissionPersonName$ = exports.ProfessionalClaimSubmissionPayer$ = exports.ProfessionalClaimSubmissionPatientCondition$ = exports.ProfessionalClaimSubmissionPatient$ = exports.ProfessionalClaimSubmissionOtherPayer$ = exports.ProfessionalClaimSubmissionOtherInsuredAuthorization$ = exports.ProfessionalClaimSubmissionOtherInsured$ = exports.ProfessionalClaimSubmissionOrderingProviderIdentifiers$ = exports.ProfessionalClaimSubmissionOrderingProvider$ = exports.ProfessionalClaimSubmissionInsured$ = exports.ProfessionalClaimSubmissionEncounter$ = exports.ProfessionalClaimSubmissionDrugIdentification$ = exports.ProfessionalClaimSubmissionDateRange$ = exports.ProfessionalClaimSubmissionData$ = exports.ProfessionalClaimSubmissionContact$ = exports.ProfessionalClaimSubmissionClinicalDates$ = exports.ProfessionalClaimSubmissionBillingProviderIdentifiers$ = exports.ProfessionalClaimSubmissionBillingProvider$ = exports.ProfessionalClaimSubmissionBilling$ = exports.ProfessionalClaimSubmissionAuthorization$ = exports.ProfessionalClaimSubmissionAttachment$ = exports.ProfessionalClaimSubmissionAddress$ = exports.GetProfessionalClaimSubmissionOutput$ = exports.GetProfessionalClaimSubmissionInput$ = exports.CreateProfessionalClaimSubmissionOutput$ = exports.CreateProfessionalClaimSubmissionInput$ = exports.ClaimRejectionError$ = exports.errorTypeRegistries = exports.ValidationException$ = exports.TooManyRequestsException$ = exports.TemporarilyUnavailableException$ = exports.NotFoundException$ = exports.InvalidRequestException$ = exports.InternalServerException$ = exports.ForbiddenException$ = exports.ContentTooLargeException$ = exports.ConflictException$ = exports.AuthenticationFailedException$ = exports.EventDestinationsLimitExceededException$ = exports.EligibilityCheckThrottledException$ = exports.EligibilityCheckSerializationException$ = exports.EligibilityCheckNonUsOriginException$ = exports.EligibilityCheckInvalidParticipantException$ = exports.StediServiceException$ = void 0;
+exports.EligibilityCheckRequestSubscriberPersonName$ = exports.EligibilityCheckRequestSubscriberAddress$ = exports.EligibilityCheckRequestSubscriberAdditionalInformation$ = exports.EligibilityCheckRequestSubscriber$ = exports.EligibilityCheckRequestStateLicense$ = exports.EligibilityCheckRequestService$ = exports.EligibilityCheckRequestProviderPersonName$ = exports.EligibilityCheckRequestProviderAdditionalInformation$ = exports.EligibilityCheckRequestProvider$ = exports.EligibilityCheckRequestPlaceOfService$ = exports.EligibilityCheckRequestEntityProvider$ = exports.EligibilityCheckRequestEncounterDates$ = exports.EligibilityCheckRequestEncounterAdditionalInformation$ = exports.EligibilityCheckRequestEncounter$ = exports.EligibilityCheckRequestDependentPersonName$ = exports.EligibilityCheckRequestDependentName$ = exports.EligibilityCheckRequestDependentAdditionalInformation$ = exports.EligibilityCheckRequestDependent$ = exports.EligibilityCheckRequestAddress$ = exports.EligibilityCheckWarning$ = exports.CreateEligibilityCheckOutput$ = exports.CreateEligibilityCheckInput$ = exports.ListClaimsOutput$ = exports.ListClaimsInput$ = exports.GetClaimTimelineOutput$ = exports.GetClaimTimelineInput$ = exports.GetClaimOutput$ = exports.GetClaimInput$ = exports.ClaimSummary$ = exports.ClaimSubmissionSummary$ = exports.ClaimPaymentInformationSummary$ = exports.ClaimPatientName$ = exports.ClaimAcknowledgmentSummary$ = exports.ClaimSubmissionServiceLineReference$ = exports.ClaimSubmissionReferences$ = exports.ClaimSubmissionAttachmentReference$ = exports.ClaimDateRange$ = exports.ValidateProfessionalClaimSubmissionOutput$ = exports.ValidateProfessionalClaimSubmissionInput$ = exports.ProfessionalClaimSubmissionSupervisingProviderIdentifiers$ = exports.ProfessionalClaimSubmissionSupervisingProvider$ = exports.ProfessionalClaimSubmissionSubmitter$ = exports.ProfessionalClaimSubmissionServiceLinePriorAuthorizationNumber$ = exports.ProfessionalClaimSubmissionServiceLine$ = exports.ProfessionalClaimSubmissionServiceFacilityIdentifiers$ = exports.ProfessionalClaimSubmissionServiceFacility$ = exports.ProfessionalClaimSubmissionResubmission$ = exports.ProfessionalClaimSubmissionRenderingProviderIdentifiers$ = exports.ProfessionalClaimSubmissionRenderingProvider$ = exports.ProfessionalClaimSubmissionReferringProviderIdentifiers$ = void 0;
+exports.EligibilityCheckQuantity$ = exports.EligibilityCheckQualifiedPersonName$ = exports.EligibilityCheckProviderAdditionalInformation$ = exports.EligibilityCheckProvider$ = exports.EligibilityCheckPriorYearsHistory$ = exports.EligibilityCheckPrimaryCareProvider$ = exports.EligibilityCheckPreExistingCondition$ = exports.EligibilityCheckPlan$ = exports.EligibilityCheckPlaceOfService$ = exports.EligibilityCheckPersonName$ = exports.EligibilityCheckPayer$ = exports.EligibilityCheckPatientAttributeDateRanges$ = exports.EligibilityCheckOutOfPocket$ = exports.EligibilityCheckOtherSourceOfData$ = exports.EligibilityCheckOtherOrAdditionalPayer$ = exports.EligibilityCheckNotDeemedMedicalNecessity$ = exports.EligibilityCheckNonCovered$ = exports.EligibilityCheckNetwork$ = exports.EligibilityCheckMeta$ = exports.EligibilityCheckManagedCareCoordinator$ = exports.EligibilityCheckMaintenance$ = exports.EligibilityCheckLimitation$ = exports.EligibilityCheckInvalidEntryReason$ = exports.EligibilityCheckInvalidEntries$ = exports.EligibilityCheckInvalidBenefit$ = exports.EligibilityCheckHealthCareFacility$ = exports.EligibilityCheckExclusion$ = exports.EligibilityCheckEntityProvider$ = exports.EligibilityCheckEligibilityStatus$ = exports.EligibilityCheckEligibilityAndBenefitDateRanges$ = exports.EligibilityCheckEligibilityAndBenefitAdditionalInformation$ = exports.EligibilityCheckDiagnosisCode$ = exports.EligibilityCheckDiagnosis$ = exports.EligibilityCheckDependentAdditionalInformation$ = exports.EligibilityCheckDependent$ = exports.EligibilityCheckDeductible$ = exports.EligibilityCheckDateRange$ = exports.EligibilityCheckCoverageBasis$ = exports.EligibilityCheckCostContainment$ = exports.EligibilityCheckCoPayment$ = exports.EligibilityCheckContactFollowingEntityForInformation$ = exports.EligibilityCheckContact$ = exports.EligibilityCheckCoInsurance$ = exports.EligibilityCheckCardReportedStolen$ = exports.EligibilityCheckCannotProcess$ = exports.EligibilityCheckBenefits$ = exports.EligibilityCheckBenefitDisclaimer$ = exports.EligibilityCheckBenefitDescription$ = exports.EligibilityCheckAddress$ = exports.EligibilityCheckAdditionalInformationWithName$ = void 0;
+exports.GetPayoutOutput$ = exports.GetPayoutInput$ = exports.GetPaymentOutput$ = exports.GetPaymentInput$ = exports.GetBillingEntityOutput$ = exports.GetBillingEntityInput$ = exports.BillingEntitySummary$ = exports.ValidationExceptionField$ = exports.ValidationFailure$ = exports.UpdateEventDestinationOutput$ = exports.UpdateEventDestinationInput$ = exports.RotateEventDestinationSecretOutput$ = exports.RotateEventDestinationSecretInput$ = exports.ListEventDestinationsOutput$ = exports.ListEventDestinationsInput$ = exports.ListEventDestinationEventsOutput$ = exports.ListEventDestinationEventsInput$ = exports.GetEventDestinationSecretOutput$ = exports.GetEventDestinationSecretInput$ = exports.GetEventDestinationOutput$ = exports.GetEventDestinationInput$ = exports.GetEventDestinationEventOutput$ = exports.GetEventDestinationEventInput$ = exports.EventDestinationsV1EventPayload$ = exports.EventDestinationsEventSummary$ = exports.EventDestinationsEventPayloadResourceRef$ = exports.EventDestinationsDestinationSummary$ = exports.DeleteEventDestinationOutput$ = exports.DeleteEventDestinationInput$ = exports.CreateEventDestinationOutput$ = exports.CreateEventDestinationInput$ = exports.EligibilityCheckUnlimited$ = exports.EligibilityCheckSubscriberTraceNumber$ = exports.EligibilityCheckSubscriberAdditionalInformation$ = exports.EligibilityCheckSubscriber$ = exports.EligibilityCheckStateLicense$ = exports.EligibilityCheckSpendDown$ = exports.EligibilityCheckServicesRestrictedToFollowingProvider$ = exports.EligibilityCheckServiceOrProcedure$ = exports.EligibilityCheckServiceDeliveryLimitQuantity$ = exports.EligibilityCheckServiceDeliveryLimitPeriod$ = exports.EligibilityCheckServiceDeliveryLimitFrequency$ = exports.EligibilityCheckServiceDeliveryLimitDelivery$ = exports.EligibilityCheckServiceDeliveryLimit$ = exports.EligibilityCheckServiceCodeRange$ = exports.EligibilityCheckServiceCode$ = exports.EligibilityCheckSecondSurgicalOpinionRequired$ = exports.EligibilityCheckResponseError$ = exports.EligibilityCheckReserve$ = exports.EligibilityCheckRelatedEntity$ = void 0;
+exports.GetEventDestinationSecret$ = exports.GetEventDestinationEvent$ = exports.GetEventDestination$ = exports.DeleteEventDestination$ = exports.CreateEventDestination$ = exports.CreateEligibilityCheck$ = exports.ListClaims$ = exports.GetClaimTimeline$ = exports.GetClaim$ = exports.ValidateProfessionalClaimSubmission$ = exports.GetProfessionalClaimSubmission$ = exports.CreateProfessionalClaimSubmission$ = exports.PayoutTransaction$ = exports.PaymentTransaction$ = exports.EntityStructure$ = exports.BillingEntityTaxId$ = exports.EventDestinationsEventPayload$ = exports.EligibilityCheckServiceLimit$ = exports.EligibilityCheckPersonOrOrganizationName$ = exports.EligibilityCheckRequestSubscriberName$ = exports.EligibilityCheckRequestProviderName$ = exports.ClaimTimelineEvent$ = exports.ProfessionalClaimSubmissionTaxId$ = exports.ProfessionalClaimSubmissionQualifiedPersonName$ = exports.ProfessionalClaimSubmissionQualifiedOrganizationName$ = exports.ProfessionalClaimSubmissionQualifiedName$ = exports.ProfessionalClaimSubmissionPrescriptionOrCompoundDrugAssociationNumber$ = exports.ProfessionalClaimSubmissionOtherPayerId$ = exports.ProfessionalClaimSubmissionClaimNote$ = exports.SoleProprietorName$ = exports.SearchBillingEntitiesOutput$ = exports.SearchBillingEntitiesInput$ = exports.PayoutAudit$ = exports.PayoutAchTransaction$ = exports.PayoutAchSubmission$ = exports.PayoutAchSettlement$ = exports.PayoutAchAcknowledgment$ = exports.Payout$ = exports.PaymentPayerSummary$ = exports.PaymentCheckTransaction$ = exports.PaymentAudit$ = exports.PaymentAchTransaction$ = exports.PaymentAchSettlement$ = exports.PaymentAchAcceptance$ = exports.Payment$ = exports.OrganizationName$ = exports.ListPayoutsOutput$ = exports.ListPayoutsInput$ = exports.ListPaymentsOutput$ = exports.ListPaymentsInput$ = void 0;
+exports.SearchBillingEntities$ = exports.ListPayouts$ = exports.ListPayments$ = exports.GetPayout$ = exports.GetPayment$ = exports.GetBillingEntity$ = exports.UpdateEventDestination$ = exports.RotateEventDestinationSecret$ = exports.ListEventDestinations$ = exports.ListEventDestinationEvents$ = void 0;
 const _AFE = "AuthenticationFailedException";
 const _BES = "BillingEntitySummary";
 const _BESi = "BillingEntitySummaries";
@@ -27,7 +27,12 @@ const _CPN = "ClaimPatientName";
 const _CRE = "ClaimRejectionError";
 const _CREl = "ClaimRejectionErrors";
 const _CS = "ClaimSummary";
+const _CSAR = "ClaimSubmissionAttachmentReference";
+const _CSARl = "ClaimSubmissionAttachmentReferences";
+const _CSR = "ClaimSubmissionReferences";
 const _CSS = "ClaimSubmissionSummary";
+const _CSSLR = "ClaimSubmissionServiceLineReference";
+const _CSSLRl = "ClaimSubmissionServiceLineReferences";
 const _CSl = "ClaimSummaries";
 const _CTE = "ClaimTimelineEvents";
 const _CTEl = "ClaimTimelineEvent";
@@ -310,6 +315,7 @@ const _PTa = "PayoutTransaction";
 const _Pa = "Payout";
 const _Pay = "Payments";
 const _Payo = "Payouts";
+const _RA = "Retry-After";
 const _REDS = "RotateEventDestinationSecret";
 const _REDSI = "RotateEventDestinationSecretInput";
 const _REDSO = "RotateEventDestinationSecretOutput";
@@ -319,6 +325,7 @@ const _SBEO = "SearchBillingEntitiesOutput";
 const _SPN = "SoleProprietorName";
 const _TIS = "TaxIdString";
 const _TMRE = "TooManyRequestsException";
+const _TUE = "TemporarilyUnavailableException";
 const _UED = "UpdateEventDestination";
 const _UEDI = "UpdateEventDestinationInput";
 const _UEDO = "UpdateEventDestinationOutput";
@@ -522,6 +529,7 @@ const _lICN = "lineItemControlNumber";
 const _lMP = "lastMenstrualPeriod";
 const _lN = "locationNumber";
 const _lNa = "lastName";
+const _lNi = "lineNumber";
 const _lS = "lastSeen";
 const _lSN = "linkSequenceNumber";
 const _lV = "latestVisit";
@@ -641,7 +649,8 @@ const _pre = "prescription";
 const _pu = "purpose";
 const _q = "quantity";
 const _qu = "qualifier";
-const _r = "resubmission";
+const _r = "references";
+const _rAS = "retryAfterSeconds";
 const _rB = "reportedBy";
 const _rC = "relinquishedCare";
 const _rE = "relatedEntities";
@@ -661,8 +670,9 @@ const _rTS = "relationToSubscriber";
 const _rTSe = "reassociationTraceSegment";
 const _rTW = "returnedToWork";
 const _ra = "range";
-const _re = "referral";
-const _ref = "reference";
+const _re = "resubmission";
+const _ref = "referral";
+const _refe = "reference";
 const _rel = "relationship";
 const _res = "reserve";
 const _reso = "resource";
@@ -829,6 +839,12 @@ exports.NotFoundException$ = [-3, n2, _NFE,
     [0], 1
 ];
 n2_registry.registerError(exports.NotFoundException$, errors_1.NotFoundException);
+exports.TemporarilyUnavailableException$ = [-3, n2, _TUE,
+    { [_e]: _se, [_hE]: 503 },
+    [_m, _rAS],
+    [0, [1, { [_hH]: _RA }]], 1
+];
+n2_registry.registerError(exports.TemporarilyUnavailableException$, errors_1.TemporarilyUnavailableException);
 exports.TooManyRequestsException$ = [-3, n2, _TMRE,
     { [_e]: _c, [_hE]: 429 },
     [_m],
@@ -874,8 +890,8 @@ exports.CreateProfessionalClaimSubmissionInput$ = [3, n4, _CPCSI,
 ];
 exports.CreateProfessionalClaimSubmissionOutput$ = [3, n4, _CPCSO,
     0,
-    [_cI, _sI, _er],
-    [0, 0, () => ClaimRejectionErrors], 2
+    [_cI, _sI, _er, _r],
+    [0, 0, () => ClaimRejectionErrors, () => exports.ClaimSubmissionReferences$], 2
 ];
 exports.GetProfessionalClaimSubmissionInput$ = [3, n4, _GPCSI,
     0,
@@ -944,13 +960,13 @@ exports.ProfessionalClaimSubmissionDrugIdentification$ = [3, n4, _PCSDI,
 ];
 exports.ProfessionalClaimSubmissionEncounter$ = [3, n4, _PCSEr,
     0,
-    [_pDC, _pPOS, _aDC, _pCa, _cC, _eRC, _cD, _rP, _pRP, _sP, _cNl, _at, _r, _rN],
+    [_pDC, _pPOS, _aDC, _pCa, _cC, _eRC, _cD, _rP, _pRP, _sP, _cNl, _at, _re, _rN],
     [0, 0, 64 | 0, () => exports.ProfessionalClaimSubmissionPatientCondition$, 64 | 0, 64 | 0, () => exports.ProfessionalClaimSubmissionClinicalDates$, [() => exports.ProfessionalClaimSubmissionReferringProvider$, 0], [() => exports.ProfessionalClaimSubmissionReferringProvider$, 0], [() => exports.ProfessionalClaimSubmissionSupervisingProvider$, 0], [() => exports.ProfessionalClaimSubmissionClaimNote$, 0], () => ProfessionalClaimSubmissionAttachmentList, () => exports.ProfessionalClaimSubmissionResubmission$, () => exports.ProfessionalClaimSubmissionReferenceNumbers$], 1
 ];
 exports.ProfessionalClaimSubmissionInsured$ = [3, n4, _PCSI,
     0,
-    [_iTn, _n, _pRLC, _mI, _ad, _pOGN, _dOB, _g, _ss, _pCCN, _pNl],
-    [0, [() => exports.ProfessionalClaimSubmissionQualifiedName$, 0], 0, [() => ProfessionalClaimSubmissionMemberId, 0], [() => exports.ProfessionalClaimSubmissionAddress$, 0], [() => ProfessionalClaimSubmissionPolicyOrGroupNumber, 0], [() => ProfessionalClaimSubmissionDateOfBirth, 0], [() => ProfessionalClaimSubmissionGenderCode, 0], [() => ProfessionalClaimSubmissionSsn, 0], [() => ProfessionalClaimSubmissionPropertyCasualtyClaimNumber, 0], [() => ProfessionalClaimSubmissionPlanName, 0]], 3
+    [_iTn, _n, _pRLC, _cFI, _mI, _ad, _pOGN, _dOB, _g, _ss, _pCCN, _pNl],
+    [0, [() => exports.ProfessionalClaimSubmissionQualifiedName$, 0], 0, 0, [() => ProfessionalClaimSubmissionMemberId, 0], [() => exports.ProfessionalClaimSubmissionAddress$, 0], [() => ProfessionalClaimSubmissionPolicyOrGroupNumber, 0], [() => ProfessionalClaimSubmissionDateOfBirth, 0], [() => ProfessionalClaimSubmissionGenderCode, 0], [() => ProfessionalClaimSubmissionSsn, 0], [() => ProfessionalClaimSubmissionPropertyCasualtyClaimNumber, 0], [() => ProfessionalClaimSubmissionPlanName, 0]], 3
 ];
 exports.ProfessionalClaimSubmissionOrderingProvider$ = [3, n4, _PCSOP,
     0,
@@ -1019,7 +1035,7 @@ exports.ProfessionalClaimSubmissionPurchasedServiceProviderIdentifiers$ = [3, n4
 ];
 exports.ProfessionalClaimSubmissionReferenceNumbers$ = [3, n4, _PCSRN,
     0,
-    [_pAr, _re, _cl, _mC],
+    [_pAr, _ref, _cl, _mC],
     [0, 0, 0, 0]
 ];
 exports.ProfessionalClaimSubmissionReferringProvider$ = [3, n4, _PCSRP,
@@ -1096,6 +1112,21 @@ exports.ClaimDateRange$ = [3, n7, _CDR,
     0,
     [_sta, _end],
     [0, 0], 1
+];
+exports.ClaimSubmissionAttachmentReference$ = [3, n7, _CSAR,
+    0,
+    [_aCN, _aI],
+    [0, 0], 1
+];
+exports.ClaimSubmissionReferences$ = [3, n7, _CSR,
+    0,
+    [_at, _sL],
+    [() => ClaimSubmissionAttachmentReferences, () => ClaimSubmissionServiceLineReferences], 2
+];
+exports.ClaimSubmissionServiceLineReference$ = [3, n7, _CSSLR,
+    0,
+    [_lNi, _lICN],
+    [1, 0], 1
 ];
 exports.ClaimAcknowledgmentSummary$ = [3, n8, _CAS,
     0,
@@ -1209,7 +1240,7 @@ exports.EligibilityCheckRequestEncounterDates$ = [3, n11, _ECRED,
 ];
 exports.EligibilityCheckRequestEntityProvider$ = [3, n11, _ECREP,
     0,
-    [_cod, _ref],
+    [_cod, _refe],
     [0, 0]
 ];
 exports.EligibilityCheckRequestPlaceOfService$ = [3, n11, _ECRPOS,
@@ -1374,7 +1405,7 @@ exports.EligibilityCheckEligibilityStatus$ = [3, n12, _ECES,
 ];
 exports.EligibilityCheckEntityProvider$ = [3, n12, _ECEP,
     0,
-    [_cod, _ref],
+    [_cod, _refe],
     [0, 0]
 ];
 exports.EligibilityCheckExclusion$ = [3, n12, _ECE,
@@ -1888,6 +1919,12 @@ var ProfessionalClaimSubmissionServiceLinePriorAuthorizationNumbers = [1, n4, _P
 var ProfessionalClaimSubmissionServiceLines = [1, n4, _PCSSLr,
     0, [() => exports.ProfessionalClaimSubmissionServiceLine$,
         0]
+];
+var ClaimSubmissionAttachmentReferences = [1, n7, _CSARl,
+    0, () => exports.ClaimSubmissionAttachmentReference$
+];
+var ClaimSubmissionServiceLineReferences = [1, n7, _CSSLRl,
+    0, () => exports.ClaimSubmissionServiceLineReference$
 ];
 var ClaimPatientControlNumbersList = 64 | 0;
 var ClaimStatusList = 64 | 0;

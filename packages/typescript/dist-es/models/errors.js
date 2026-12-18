@@ -67,6 +67,22 @@ export class InvalidRequestException extends __BaseException {
         this.errors = opts.errors;
     }
 }
+export class TemporarilyUnavailableException extends __BaseException {
+    static shapeId = "com.stedi.smithy.model.errors#TemporarilyUnavailableException";
+    name = "TemporarilyUnavailableException";
+    $fault = "server";
+    $retryable = {};
+    retryAfterSeconds;
+    constructor(opts) {
+        super({
+            name: "TemporarilyUnavailableException",
+            $fault: "server",
+            ...opts,
+        });
+        Object.setPrototypeOf(this, TemporarilyUnavailableException.prototype);
+        this.retryAfterSeconds = opts.retryAfterSeconds;
+    }
+}
 export class TooManyRequestsException extends __BaseException {
     static shapeId = "com.stedi.smithy.model.errors#TooManyRequestsException";
     name = "TooManyRequestsException";

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["stedi==1.2.0"]
+# dependencies = ["stedi==1.3.0"]
 # ///
 
 """Retrieve a payment: its status, amount, how it arrived, and how many payouts it's part of.

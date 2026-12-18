@@ -72,6 +72,7 @@ export interface CreateProfessionalClaimSubmissionCommandOutput extends CreatePr
  *   },
  *   insured: { // ProfessionalClaimSubmissionInsured
  *     insuranceType: "MEDICARE" || "MEDICAID" || "TRICARE" || "CHAMPVA" || "FECA_BLK_LUNG" || "OTHER", // required
+ *     claimFilingIndicator: "OTHER_NON_FEDERAL_PROGRAMS" || "PREFERRED_PROVIDER_ORGANIZATION" || "POINT_OF_SERVICE" || "EXCLUSIVE_PROVIDER_ORGANIZATION" || "INDEMNITY_INSURANCE" || "HMO_MEDICARE_RISK" || "DENTAL_MAINTENANCE_ORGANIZATION" || "AUTOMOBILE_MEDICAL" || "BLUE_CROSS_BLUE_SHIELD" || "TRICARE" || "COMMERCIAL_INSURANCE" || "DISABILITY" || "FEDERAL_EMPLOYEES_PROGRAM" || "HEALTH_MAINTENANCE_ORGANIZATION" || "LIABILITY_MEDICAL" || "MEDICARE_PART_A" || "MEDICARE_PART_B" || "MEDICAID" || "OTHER_FEDERAL_PROGRAM" || "TITLE_V" || "VETERANS_AFFAIRS_PLAN" || "WORKERS_COMPENSATION_HEALTH_CLAIM" || "MUTUALLY_DEFINED",
  *     memberId: "STRING_VALUE",
  *     name: {//  Union: only one key present
  *       organization: "STRING_VALUE",
@@ -400,6 +401,20 @@ export interface CreateProfessionalClaimSubmissionCommandOutput extends CreatePr
  * //       description: "STRING_VALUE", // required
  * //     },
  * //   ],
+ * //   references: { // ClaimSubmissionReferences
+ * //     attachments: [ // ClaimSubmissionAttachmentReferences // required
+ * //       { // ClaimSubmissionAttachmentReference
+ * //         attachmentControlNumber: "STRING_VALUE", // required
+ * //         attachmentId: "STRING_VALUE",
+ * //       },
+ * //     ],
+ * //     serviceLines: [ // ClaimSubmissionServiceLineReferences // required
+ * //       { // ClaimSubmissionServiceLineReference
+ * //         lineNumber: Number("int"), // required
+ * //         lineItemControlNumber: "STRING_VALUE",
+ * //       },
+ * //     ],
+ * //   },
  * // };
  *
  * ```
@@ -424,6 +439,9 @@ export interface CreateProfessionalClaimSubmissionCommandOutput extends CreatePr
  *
  * @throws {@link InvalidRequestException} (client fault)
  *  The request is not valid. Fix the request before retrying.
+ *
+ * @throws {@link TemporarilyUnavailableException} (server fault)
+ *  The service is temporarily unable to handle the request. Retry with backoff.
  *
  * @throws {@link TooManyRequestsException} (client fault)
  *  The caller has exceeded a rate limit. Retry with backoff.
@@ -547,6 +565,7 @@ export interface CreateProfessionalClaimSubmissionCommandOutput extends CreatePr
  *       postalCode: "123450000",
  *       state: "IL"
  *     },
+ *     claimFilingIndicator: "COMMERCIAL_INSURANCE",
  *     dateOfBirth: "1990-01-01",
  *     gender: "FEMALE",
  *     insuranceType: "OTHER",
@@ -784,7 +803,7 @@ export interface CreateProfessionalClaimSubmissionCommandOutput extends CreatePr
  * *\/
  * ```
  *
- * @internal
+ * @public
  */
 export class CreateProfessionalClaimSubmissionCommand extends command<CreateProfessionalClaimSubmissionCommandInput, CreateProfessionalClaimSubmissionCommandOutput>(
   _ep2,

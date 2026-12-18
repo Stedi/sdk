@@ -138,6 +138,9 @@ declare const GetClaimTimelineCommand_base: {
  * @throws {@link NotFoundException} (client fault)
  *  The requested resource does not exist.
  *
+ * @throws {@link TemporarilyUnavailableException} (server fault)
+ *  The service is temporarily unable to handle the request. Retry with backoff.
+ *
  * @throws {@link TooManyRequestsException} (client fault)
  *  The caller has exceeded a rate limit. Retry with backoff.
  *
@@ -201,7 +204,7 @@ declare const GetClaimTimelineCommand_base: {
  * *\/
  * ```
  *
- * @internal
+ * @public
  */
 export declare class GetClaimTimelineCommand extends GetClaimTimelineCommand_base {
     /** @internal type navigation helper, not in runtime. */

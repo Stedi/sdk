@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["stedi==1.2.0"]
+# dependencies = ["stedi==1.3.0"]
 # ///
 
 """Search the billing entities in the account, newest first. Set TAX_ID to find the one with

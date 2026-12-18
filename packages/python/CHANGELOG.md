@@ -2,6 +2,36 @@
 
 All notable changes to the Stedi SDK are documented here.
 
+## [1.3.0](https://github.com/Stedi/sdk/compare/v1.2.0...v1.3.0) — 2026-12-18
+
+### Added
+
+#### Claims
+
+- Adds the `TemporarilyUnavailableException` error type to `CreateProfessionalClaimSubmission`, `GetProfessionalClaimSubmission`, `ValidateProfessionalClaimSubmission`, `GetClaim`, `GetClaimTimeline`, and `ListClaims`.
+  - `TemporarilyUnavailableException` (HTTP `503`): Stedi returns this error when the service is temporarily unable to handle the request. The SDK automatically retries it with backoff. When Stedi can estimate the wait, `retry_after_seconds` gives the number of seconds to wait before you retry.
+- Adds `claim_filing_indicator` to `ProfessionalClaimSubmissionInsured` in `CreateProfessionalClaimSubmission`, `ValidateProfessionalClaimSubmission`, and `GetProfessionalClaimSubmission`. When `insurance_type` is `OTHER`, use it to send the plan's exact type, such as `COMMERCIAL_INSURANCE`. Without it, Stedi sends `ZZ` (Mutually Defined), which some payers reject. With any other `insurance_type`, omit it or set the value that matches `insurance_type`, or Stedi rejects the request.
+- Adds `references` to the `CreateProfessionalClaimSubmission` response. It lists the identifiers Stedi sent to the payer for each service line and attachment, including the attachment control numbers Stedi generates for files you uploaded through Stedi. Use an attachment control number to find the attachment in the payer's portal. Stedi returns `references` only when it sends the claim to the payer.
+
+#### Core
+
+- Adds `close()` to `Stedi`. It does the same as `aclose()`: it closes the HTTP session the SDK opened and leaves a transport you passed in open. After either one, or after `async with` exits, calls on that client raise `RuntimeError`. To send more requests, create a new `Stedi` with a new `Config`.
+- Adds `response_metadata` to every operation's output and to `CallError`. It holds the response's HTTP status code and the request ID.
+
+### Changed
+
+#### Claims
+
+- Changes when a claim's `status` moves from `SUBMITTED` to `RECEIVED` in `GetClaim`, `GetClaimTimeline`, and `ListClaims`. Only a receipt acknowledgment from the payer moves it. A receipt acknowledgment from Stedi or an intermediary clearinghouse leaves the claim `SUBMITTED`.
+- Improves documentation for the following properties:
+  - `attachment_id` on each attachment: For [paper claims](https://www.stedi.com/docs/healthcare/submit-paper-claims), the attachment must be a PDF, or Stedi rejects the claim with an HTTP `400` error.
+  - `id` on the payer: Stedi routes a request that uses a [payer ID alias](https://www.stedi.com/docs/healthcare/supported-payers#payer-id-aliases) to the correct payer, so you don't need to maintain your own mapping of payer IDs.
+- Relaxes the format of amounts and unit counts in professional claim submissions to match the X12 decimal syntax. They can now be negative and have any number of decimal places, and Stedi rejects a value longer than 17 characters.
+
+#### Core
+
+- Types enum properties as `str`, so you can pass a plain string where a property takes an enum value. Responses still return enum members, but your type checker now sees them as `str`.
+
 ## [1.2.0](https://github.com/Stedi/sdk/compare/v1.1.0...v1.2.0) — 2026-12-04
 
 ### Added
